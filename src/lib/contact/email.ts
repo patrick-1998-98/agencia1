@@ -27,7 +27,7 @@ function rows(data: ContactSubmission): [string, string][] {
         ['Empresa', data.company],
         ['Teléfono', data.phone || '—'],
         ['Área', AREA_LABELS[data.area]],
-        ['Sector', data.sector],
+        ['Sector', data.sector || '—'],
         ['Empleados', data.employees],
         ['Qué quiere mejorar', data.goals],
       ];

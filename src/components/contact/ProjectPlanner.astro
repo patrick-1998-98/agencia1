@@ -99,14 +99,13 @@ const contactFields = [
       <div class="mt-5 space-y-5">
         <div class="flex w-full flex-col items-start gap-1">
           <label for="planner-sector" class={fieldLabel}>
-            Sector
+            Sector (opcional)
           </label>
           <div class:list={[fieldShell, 'items-center px-4']}>
             <input
               id="planner-sector"
               name="sector"
               type="text"
-              required
               maxlength="120"
               placeholder="Por ejemplo: logística, salud, retail…"
               class={fieldControl}

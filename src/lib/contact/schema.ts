@@ -40,7 +40,7 @@ export const EMPLOYEE_RANGES = ['1–10', '11–50', '51–200', 'Más de 200'] 
 const project = z.object({
   flow: z.literal('project'),
   area: z.enum(PROJECT_AREAS),
-  sector: required(120),
+  sector: line(120).optional().default(''),
   employees: z.enum(EMPLOYEE_RANGES),
   goals: text(2000).pipe(z.string().min(1)),
   name: required(100),

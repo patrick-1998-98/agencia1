@@ -304,7 +304,7 @@ function initPlanner(flow: HTMLElement, form: HTMLFormElement) {
   };
   const valid = (n: number) => {
     if (n === 1) return checked('area');
-    if (n === 2) return filled('sector') && checked('employees');
+    if (n === 2) return checked('employees');
     if (n === 3) return filled('goals');
     if (n === 4) return filled('name') && filled('company') && filled('email');
     return true;
