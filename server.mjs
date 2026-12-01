@@ -52,6 +52,8 @@ const FALLBACK_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none
 const REDIRECTS = new Map([
   ['/index', '/'],
   ['/portfolios/axone-studio', '/portfolios/bamboostudio'],
+  ['/contact', '/contacto'],
+  ['/contact/sent', '/contacto/enviado'],
 ]);
 
 function canonicalPath(pathname) {

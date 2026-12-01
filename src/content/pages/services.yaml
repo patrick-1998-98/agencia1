@@ -11,5 +11,5 @@ cta:
   eyebrow: Cuando estés listo
   title: Empecemos por entender tu empresa
   description: Contanos cómo trabajan hoy, aunque no tengan claro qué necesitan. Te respondemos en 24 horas.
-  primary: { label: Mandar un brief, href: /contact }
+  primary: { label: Mandar un brief, href: /contacto }
   secondary: { label: Ver nuestro trabajo, href: /portfolios }

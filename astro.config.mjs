@@ -29,6 +29,7 @@ export default defineConfig({
     '/services/brand': '/servicios/automatizacion-de-procesos-con-ia',
     '/benefits': '/beneficios',
     '/portfolios/axone-studio': '/portfolios/bamboostudio',
+    '/contact': '/contacto',
   },
   build: { format: 'file' },
   output: 'static',

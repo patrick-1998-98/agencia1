@@ -27,6 +27,14 @@ const organization = {
   url: siteUrl.origin,
   logo: new URL('/favicon.svg', siteUrl).href,
   description,
+  email: site.email,
+  telephone: site.phone,
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.location.city,
+    addressCountry: site.location.countryCode,
+  },
+  areaServed: ['ES', 'Latinoamérica'],
   sameAs: site.sameAs,
 };
 ---

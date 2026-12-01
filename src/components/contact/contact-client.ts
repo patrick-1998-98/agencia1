@@ -1,18 +1,18 @@
 /**
- * Client behaviour for the contact flows: tabs, the 4-step planner, the
- * specialist routing preview, in-place submission (idle → sending →
- * success | error) and lazy Cloudflare Turnstile.
+ * Client behaviour for the contact flows: tabs, the 4-step diagnosis form,
+ * in-place submission (idle → sending → success | error) and lazy
+ * Cloudflare Turnstile.
  */
 import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 
 type SubmitResult =
   { ok: true; ticket: string } | { ok: false; message: string; fields?: string[] };
 
-const GENERIC_ERROR = 'Algo salió mal. Probá de nuevo.';
+const GENERIC_ERROR = 'Algo salió mal. Inténtalo de nuevo.';
 const ERRORS: Record<string, string> = {
-  invalid: 'Revisá los campos marcados y probá de nuevo.',
-  'rate-limited': 'Demasiados mensajes en poco tiempo. Probá de nuevo en unos minutos.',
-  verification: 'No pudimos verificar que seas una persona. Probá de nuevo.',
+  invalid: 'Revisa los campos marcados e inténtalo de nuevo.',
+  'rate-limited': 'Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.',
+  verification: 'No pudimos verificar que seas una persona. Inténtalo de nuevo.',
 };
 
 const $ = <T extends Element = HTMLElement>(root: ParentNode, sel: string) =>
@@ -20,7 +20,6 @@ const $ = <T extends Element = HTMLElement>(root: ParentNode, sel: string) =>
 const $$ = <T extends Element = HTMLElement>(root: ParentNode, sel: string) => [
   ...root.querySelectorAll<T & Element>(sel),
 ];
-const usd = (n: number) => `$${n.toLocaleString('es-AR')}`;
 
 /* ------------------------------------------------------------------ tabs */
 
@@ -136,7 +135,7 @@ function payload(form: HTMLFormElement): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const key of new Set(data.keys())) {
     const values = data.getAll(key).filter((v): v is string => typeof v === 'string');
-    out[key] = key === 'services' ? values : values[0];
+    out[key] = values[0];
   }
   return out;
 }
@@ -294,20 +293,20 @@ function initPlanner(flow: HTMLElement, form: HTMLFormElement) {
     const f = field(name);
     return f instanceof RadioNodeList ? f.value !== '' : false;
   };
+  /** Non-empty and passing native validation (type=email, maxlength…). */
+  const filled = (name: string) => {
+    const f = field(name);
+    return (
+      (f instanceof HTMLInputElement || f instanceof HTMLTextAreaElement) &&
+      f.value.trim() !== '' &&
+      f.checkValidity()
+    );
+  };
   const valid = (n: number) => {
-    if (n === 1) return checked('projectType');
-    if (n === 3) return checked('timeline');
-    if (n === 4) {
-      const name = field('name');
-      const email = field('email');
-      return (
-        name instanceof HTMLInputElement &&
-        email instanceof HTMLInputElement &&
-        name.value.trim() !== '' &&
-        email.checkValidity() &&
-        email.value !== ''
-      );
-    }
+    if (n === 1) return checked('area');
+    if (n === 2) return filled('sector') && checked('employees');
+    if (n === 3) return filled('goals');
+    if (n === 4) return filled('name') && filled('company') && filled('email');
     return true;
   };
 
@@ -339,25 +338,6 @@ function initPlanner(flow: HTMLElement, form: HTMLFormElement) {
   form.addEventListener('input', () => render());
   form.addEventListener('change', () => render());
 
-  // Budget slider visuals.
-  const budget = $(form, '[data-budget]');
-  const range = $<HTMLInputElement>(form, 'input[type=range]');
-  const value = $(form, '[data-budget-value]');
-  const paint = () => {
-    if (!range || !budget) return;
-    const min = Number(range.min);
-    const max = Number(range.max);
-    const v = Number(range.value);
-    budget.style.setProperty('--pct', `${((v - min) / (max - min)) * 100}%`);
-    if (value) value.textContent = usd(v);
-    range.setAttribute('aria-valuetext', usd(v));
-  };
-  range?.addEventListener('input', paint);
-  paint();
-
-  const qualifiedFrom = Number(flow.dataset['qualifiedFrom'] ?? 0);
-  const bookingUrl = flow.dataset['bookingUrl'] ?? '';
-
   wireSubmit(flow, form, {
     beforeSubmit: () => {
       if (step < count) {
@@ -370,93 +350,32 @@ function initPlanner(flow: HTMLElement, form: HTMLFormElement) {
       return true;
     },
     onIdle: () => render(),
-    render: (ticket, data) =>
-      Number(data['budget']) >= qualifiedFrom
-        ? genericSuccess(
-            'project-success',
-            ticket,
-            'Parece que encajamos muy bien',
-            'Elegí un horario para una primera llamada y vamos a llegar preparados.',
-            {
-              label: 'Agendar una llamada',
-              href: bookingUrl,
-            },
-          )
-        : genericSuccess(
-            'project-success',
-            ticket,
-            'Gracias, ya tenemos tus datos',
-            'Te vamos a mandar por email recursos acordes a tu presupuesto y plazos.',
-          ),
+    render: (ticket) =>
+      genericSuccess(
+        'project-success',
+        ticket,
+        'Gracias, recibimos tu solicitud',
+        'Te respondemos en 24 horas hábiles para coordinar una llamada de 30 minutos.',
+      ),
   });
   render();
 }
 
-/* ------------------------------------------------------------ specialist */
+/* --------------------------------------------------------------- message */
 
-function initSpecialist(flow: HTMLElement, form: HTMLFormElement) {
-  const route = $(form, '[data-specialist-route]');
-  const initial = $(form, '[data-specialist-initial]');
-  const owner = $(form, '[data-specialist-owner]');
-  const label = $(form, '[data-submit-label]');
-  const submit = $<HTMLButtonElement>(form, '[data-submit]');
-  const email = $<HTMLInputElement>(form, 'input[type=email]');
-
-  const selected = () => $<HTMLInputElement>(form, 'input[name=service]:checked');
-  const update = () => {
-    const radio = selected();
-    const lead = radio?.dataset['owner'];
-    if (route) route.hidden = !lead;
-    if (lead) {
-      if (initial) initial.textContent = lead.charAt(0).toUpperCase();
-      if (owner) owner.textContent = `el ${lead.toLowerCase()}`;
-    }
-    const idle = lead ? `Enviar al ${lead.toLowerCase()}` : 'Enviar';
-    if (label) {
-      label.dataset['idle'] = idle;
-      if (form.getAttribute('aria-busy') !== 'true') label.textContent = idle;
-    }
-    if (submit && form.getAttribute('aria-busy') !== 'true') {
-      submit.disabled = !radio || !email || email.value === '' || !email.checkValidity();
-    }
-  };
-  form.addEventListener('input', update);
-  form.addEventListener('change', update);
-  update();
-
-  wireSubmit(flow, form, {
-    onIdle: update,
-    render: (ticket, data) => {
-      const radio = selected();
-      const lead = (radio?.dataset['owner'] ?? 'Director del estudio').toLowerCase();
-      const role = radio?.dataset['role'] ?? '';
-      return genericSuccess(
-        'specialist-success',
-        ticket,
-        `Enviado al ${lead}`,
-        `El ${lead}${role ? ` (${role})` : ''} te va a responder directamente a ${String(data['email'] ?? '')}.`,
-      );
-    },
-  });
-}
-
-/* ----------------------------------------------------------------- brief */
-
-function initBrief(flow: HTMLElement, form: HTMLFormElement) {
+function initMessage(flow: HTMLElement, form: HTMLFormElement) {
   wireSubmit(flow, form, {
     render: (ticket, data) => {
-      const view = fromTemplate('brief-success');
       const first =
         String(data['name'] ?? '')
           .trim()
           .split(/\s+/)[0] || '';
-      fill(view, 'ticket', ticket);
-      fill(
-        view,
-        'title',
-        first ? `Gracias, ${first}. Esto es lo que sigue` : 'Gracias. Esto es lo que sigue',
+      return genericSuccess(
+        'message-success',
+        ticket,
+        first ? `Gracias, ${first}. Recibimos tu mensaje` : 'Gracias. Recibimos tu mensaje',
+        'Una persona del equipo lo lee y te responde en 24 horas hábiles.',
       );
-      return view;
     },
   });
 }
@@ -475,7 +394,6 @@ export function initContact() {
     if (!form) continue;
     const kind = flow.dataset['contactFlow'];
     if (kind === 'project') initPlanner(flow, form);
-    else if (kind === 'specialist') initSpecialist(flow, form);
-    else initBrief(flow, form);
+    else initMessage(flow, form);
   }
 }

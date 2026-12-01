@@ -9,7 +9,7 @@ plans:
     price: $15k
     period: proyecto
     features: [1 disciplina, Plazo de 2 semanas, 1 ronda de revisión, Liderado por seniors]
-    cta: { label: Empezar un sprint, href: /contact }
+    cta: { label: Empezar un sprint, href: /contacto }
   - name: Proyecto
     description: Ciclo creativo completo, el formato más elegido.
     price: $45k
@@ -22,7 +22,7 @@ plans:
         Entrega del sistema de diseño,
         30 días de soporte,
       ]
-    cta: { label: Hablemos de un proyecto, href: /contact }
+    cta: { label: Hablemos de un proyecto, href: /contacto }
     featured: true
   - name: Retainer
     description: Liderazgo creativo continuo para equipos internos.
@@ -35,4 +35,4 @@ plans:
         Roadmap trimestral,
         Todas las disciplinas disponibles,
       ]
-    cta: { label: Consultar retainer, href: /contact }
+    cta: { label: Consultar retainer, href: /contacto }

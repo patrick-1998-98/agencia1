@@ -45,11 +45,11 @@ const pages = defineCollection({
       }),
       cta: z
         .object({
-          eyebrow: z.string(),
+          eyebrow: z.string().optional(),
           title: z.string(),
           description: z.string(),
           primary: link,
-          secondary: link,
+          secondary: link.optional(),
         })
         .optional(),
     }),

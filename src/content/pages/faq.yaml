@@ -12,5 +12,5 @@ cta:
   eyebrow: ¿Te quedaron dudas?
   title: Hablá con una persona, no con un formulario
   description: Respondemos la mayoría de las consultas en menos de cuatro horas. Si tu pregunta no está acá, mandala directo.
-  primary: { label: Contactanos, href: /contact }
+  primary: { label: Contactanos, href: /contacto }
   secondary: { label: Ver servicios, href: /servicios }

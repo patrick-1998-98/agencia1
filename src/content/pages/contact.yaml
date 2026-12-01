@@ -1,16 +1,14 @@
 seo:
-  title: Contacto — Empezá un proyecto con Zypher
-  description: Contanos sobre tu proyecto. Respondemos la mayoría de las consultas en menos de cuatro horas y arrancamos casi todos los proyectos en menos de cuatro semanas.
+  title: Contacto — Hablemos de tu empresa
+  description: Cuéntanos cómo trabaja tu equipo hoy y solicita un diagnóstico, o escríbenos directamente. Respondemos en 24 horas hábiles.
 hero:
   eyebrow: Contacto
-  title: Empecemos algo
-  description: Contanos sobre tu proyecto. Aunque el brief esté en borrador, preferimos enterarnos temprano que tarde.
-  trust: Respuesta promedio · 4 horas
+  title: Hablemos de tu empresa
+  description: Cuéntanos cómo trabaja tu equipo hoy, aunque no tengas claro qué necesitas. Para eso está el diagnóstico.
+  trust: Respondemos en 24 horas hábiles
   background: ../../assets/images/hero-helmet-1.png
   thumbnail: ../../assets/images/hero-helmet-2.png
 cta:
-  eyebrow: ¿Preferís leer primero?
-  title: Mirá lo que entregamos
-  description: Recorré los casos de estudio antes de escribirnos; te va a ayudar a afinar el brief.
-  primary: { label: Ver portfolios, href: /portfolios }
-  secondary: { label: Leer las preguntas frecuentes, href: /faq }
+  title: ¿Prefieres ver antes lo que hacemos?
+  description: Conoce nuestros proyectos y cómo trabajamos antes de escribirnos.
+  primary: { label: Ver proyectos, href: /portfolios }

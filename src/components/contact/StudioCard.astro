@@ -1,14 +1,28 @@
 ---
-/** Contact page aside: studio details and social links. */
+/** Contact page aside: studio details (from src/data/site.ts) and social links. */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/ui/Icon.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
+import { site, whatsappUrl } from '@/data/site';
 
 interface Props {
   studio: CollectionEntry<'contact'>['data']['studio'];
 }
 
 const { studio } = Astro.props;
+
+const items: { label: string; value: string; href?: string; external?: boolean; icon: string }[] = [
+  { label: 'Email', value: site.email, href: `mailto:${site.email}`, icon: 'envelope' },
+  {
+    label: 'Teléfono / WhatsApp',
+    value: site.phone,
+    href: whatsappUrl,
+    external: true,
+    icon: 'phone',
+  },
+  { label: 'Horario', value: site.hours, icon: 'clock' },
+  { label: 'Ubicación', value: site.location.summary, icon: 'map-pin' },
+];
 ---
 
 <aside
@@ -19,12 +33,14 @@ const { studio } = Astro.props;
     {studio.title}
   </h3>
   <ul class="space-y-5">
-    {studio.items.map((item) => {
+    {items.map((item) => {
       const Tag = item.href ? 'a' : 'div';
       return (
         <li>
           <Tag
             href={item.href}
+            target={item.external ? '_blank' : undefined}
+            rel={item.external ? 'noopener noreferrer' : undefined}
             class:list={[
               'flex items-start gap-3',
               item.href && 'transition-colors hover:text-foreground',
@@ -45,7 +61,7 @@ const { studio } = Astro.props;
     })}
   </ul>
   <div class="mt-auto border-t border-border pt-5">
-    <p class="mb-3 text-xs tracking-[0.16em] text-muted-foreground uppercase">Seguinos</p>
+    <p class="mb-3 text-xs tracking-[0.16em] text-muted-foreground uppercase">Síguenos</p>
     <SocialLinks variant="plain" class="gap-2!" />
   </div>
 </aside>

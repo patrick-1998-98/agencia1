@@ -1,9 +1,9 @@
 /**
- * POST /api/contact — receives all three contact flows.
+ * POST /api/contact — receives both contact flows.
  *
  * Accepts JSON (the enhanced client) or form-encoded bodies (no-JS fallback).
- * Form posts that accept HTML get a 303 redirect to /contact/sent (success)
- * or back to /contact with an error flag, so the brief form works without JS.
+ * Form posts that accept HTML get a 303 redirect to /contacto/enviado (success)
+ * or back to /contacto with an error flag, so the forms work without JS.
  */
 import type { APIRoute } from 'astro';
 import {
@@ -46,11 +46,11 @@ const json = (body: unknown, status = 200, headers: Record<string, string> = {})
     },
   });
 
-function formToObject(form: FormData): Record<string, string | string[]> {
-  const out: Record<string, string | string[]> = {};
+function formToObject(form: FormData): Record<string, string> {
+  const out: Record<string, string> = {};
   for (const key of new Set(form.keys())) {
     const values = form.getAll(key).filter((v): v is string => typeof v === 'string');
-    out[key] = key === 'services' ? values : (values[0] ?? '');
+    out[key] = values[0] ?? '';
   }
   return out;
 }
@@ -78,7 +78,7 @@ export const POST: APIRoute = async ({ request, url, clientAddress, redirect }) 
     headers: Record<string, string> = {},
   ) =>
     wantsHtml
-      ? redirect(`/contact/sent?error=${code}`, 303)
+      ? redirect(`/contacto/enviado?error=${code}`, 303)
       : json({ error: code, ...extra }, status, headers);
 
   if (!isSameOrigin(request, url)) return fail('forbidden', 403);
@@ -126,7 +126,7 @@ export const POST: APIRoute = async ({ request, url, clientAddress, redirect }) 
   // Bots get a convincing success so they don't retry; nothing is sent.
   if (checkSpam(data) !== 'ok') {
     const ticket = createTicket();
-    return wantsHtml ? redirect(`/contact/sent?ticket=${ticket}`, 303) : json({ ticket });
+    return wantsHtml ? redirect(`/contacto/enviado?ticket=${ticket}`, 303) : json({ ticket });
   }
 
   if (TURNSTILE_SECRET_KEY && PUBLIC_TURNSTILE_SITE_KEY) {
@@ -158,7 +158,7 @@ export const POST: APIRoute = async ({ request, url, clientAddress, redirect }) 
   }
 
   return wantsHtml
-    ? redirect(`/contact/sent?ticket=${ticket}&flow=${data.flow}`, 303)
+    ? redirect(`/contacto/enviado?ticket=${ticket}&flow=${data.flow}`, 303)
     : json({ ticket });
 };
 

@@ -1,13 +1,13 @@
 section:
-  eyebrow: Antes de preguntar
-  title: Respuestas rápidas
-  description: Las tres preguntas que más escuchamos antes de arrancar un proyecto.
+  eyebrow: Respuestas rápidas
+  title: Antes de escribirnos
+  description: Las preguntas que más nos hacen antes de empezar.
 groups:
   - title: Respuestas rápidas
     items:
-      - question: ¿Qué tan rápido pueden empezar?
-        answer: La mayoría de los proyectos arrancan dentro de las cuatro semanas posteriores a la primera llamada. Para sprints, en general podemos hacerlo en dos semanas.
+      - question: ¿Qué pasa después de escribirles?
+        answer: Te respondemos en 24 horas hábiles para coordinar una llamada de 30 minutos. Si vemos que podemos ayudarte, te proponemos el diagnóstico.
       - question: ¿Firman acuerdos de confidencialidad?
-        answer: Sí, firmamos NDAs mutuos como algo habitual antes de entrar en cualquier detalle sensible.
+        answer: Sí. Firmamos un acuerdo de confidencialidad antes de acceder a cualquier información de tu empresa.
       - question: ¿Dónde están ubicados?
-        answer: En San Francisco, pero el equipo trabaja de forma remota en Norteamérica y la UE.
+        answer: En Barcelona. Trabajamos de forma presencial con empresas de la zona y en remoto con el resto.

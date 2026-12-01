@@ -1,0 +1,82 @@
+---
+/**
+ * "Escribirnos": direct message. Works without JS (POST + 303 redirect to
+ * /contacto/enviado); with JS it submits in place.
+ */
+import Icon from '@/components/ui/Icon.astro';
+import FormMeta from './FormMeta.astro';
+import SuccessCard from './SuccessCard.astro';
+import { buttonPrimary, card, errorText, fieldControl, fieldLabel, fieldShell } from './ui';
+
+const fields = [
+  { id: 'name', label: 'Nombre', type: 'text', autocomplete: 'name', max: 100 },
+  { id: 'email', label: 'Email', type: 'email', autocomplete: 'email', max: 254 },
+  { id: 'company', label: 'Empresa', type: 'text', autocomplete: 'organization', max: 120 },
+] as const;
+---
+
+<div class:list={['contact-flow w-full', card]} data-contact-flow="message">
+  <form method="post" action="/api/contact" class="grid gap-4 sm:grid-cols-2" data-contact-form>
+    <FormMeta flow="message" />
+    {fields.map((f) => (
+      <div
+        class:list={[
+          'flex w-full flex-col items-start gap-1',
+          f.id === 'company' && 'sm:col-span-2',
+        ]}
+      >
+        <label for={`message-${f.id}`} class={fieldLabel}>
+          {f.label}
+        </label>
+        <div class:list={[fieldShell, 'items-center px-4']}>
+          <input
+            id={`message-${f.id}`}
+            name={f.id}
+            type={f.type}
+            dir={f.type === 'email' ? 'ltr' : undefined}
+            autocomplete={f.autocomplete}
+            required
+            maxlength={f.max}
+            class={fieldControl}
+          />
+        </div>
+      </div>
+    ))}
+    <div class="flex w-full flex-col items-start gap-1 sm:col-span-2">
+      <label for="message-message" class={fieldLabel}>
+        Mensaje
+      </label>
+      <div class:list={[fieldShell, 'flex-col px-3']}>
+        <textarea
+          id="message-message"
+          name="message"
+          rows="6"
+          required
+          maxlength="5000"
+          class:list={[fieldControl, 'resize-y']}
+        ></textarea>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center justify-between gap-4 pt-2 sm:col-span-2">
+      <p class="text-xs text-muted-foreground">
+        Al enviar aceptas nuestros{' '}
+        <a href="/terms" class="underline">
+          términos
+        </a>
+        .
+      </p>
+      <button type="submit" class={buttonPrimary} data-submit>
+        <span
+          class="inline-flex shrink-0 items-center justify-center px-1"
+          data-submit-label
+          data-idle="Enviar mensaje"
+        >
+          Enviar mensaje
+        </span>
+        <Icon name="arrow-up-right" class="size-5 shrink-0" />
+      </button>
+    </div>
+    <p class:list={[errorText, 'mt-0 sm:col-span-2']} role="alert" data-error hidden></p>
+  </form>
+  <SuccessCard id="message-success" />
+</div>

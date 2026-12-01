@@ -17,15 +17,19 @@ const flow = params.get('flow');
 const error = params.get('error');
 
 const ERRORS: Record<string, string> = {
-  invalid: 'Faltan campos o hay datos inválidos. Volvé y revisá el formulario.',
-  'rate-limited': 'Demasiados mensajes en poco tiempo. Probá de nuevo en unos minutos.',
-  verification: 'No pudimos verificar el envío. Activá JavaScript y probá de nuevo.',
+  invalid: 'Faltan campos o hay datos inválidos. Vuelve y revisa el formulario.',
+  'rate-limited': 'Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.',
+  verification: 'No pudimos verificar el envío. Activa JavaScript e inténtalo de nuevo.',
 };
 const ok = Boolean(ticket) && !error;
-const title = ok ? (flow === 'brief' ? 'Brief recibido' : 'Mensaje enviado') : 'Algo salió mal';
+const title = ok
+  ? flow === 'project'
+    ? 'Solicitud recibida'
+    : 'Mensaje enviado'
+  : 'Algo salió mal';
 const description = ok
-  ? 'Gracias. Alguien del equipo te va a responder en un día hábil.'
-  : ((error && ERRORS[error]) ?? 'Algo salió mal. Probá de nuevo.');
+  ? 'Gracias. Una persona del equipo te responde en 24 horas hábiles.'
+  : ((error && ERRORS[error]) ?? 'Algo salió mal. Inténtalo de nuevo.');
 
 Astro.response.headers.set('Cache-Control', 'no-store');
 if (!ok) Astro.response.status = 400;
@@ -49,13 +53,13 @@ if (!ok) Astro.response.status = 400;
         <h1 class="text-2xl font-medium tracking-tight">{title}</h1>
         <p class="max-w-md text-sm text-muted-foreground">{description}</p>
         <div class="mt-3 flex flex-wrap gap-3">
-          <a href={ok ? '/' : '/contact#contact'} class={buttonPrimary}>
+          <a href={ok ? '/' : '/contacto#contact'} class={buttonPrimary}>
             <span class="px-1">{ok ? 'Volver al inicio' : 'Volver al formulario'}</span>
             <Icon name="arrow-up-right" class="size-5 shrink-0" />
           </a>
           {ok && (
             <a href="/portfolios" class={buttonSecondary}>
-              <span class="px-1">Ver nuestros trabajos</span>
+              <span class="px-1">Ver proyectos</span>
             </a>
           )}
         </div>

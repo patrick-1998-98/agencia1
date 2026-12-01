@@ -45,7 +45,7 @@ export const automations: Automation[] = [
     summary:
       'Preguntá tipo de proyecto, presupuesto, plazos y objetivos antes de la primera llamada.',
     component: 'LeadQualificationForm',
-    placement: '/contact, pestaña «Iniciar un proyecto»',
+    placement: '/contacto, pestaña «Solicitar diagnóstico»',
     trigger: 'Un visitante envía el formulario de consulta',
     settings: ['Preguntas', 'Calificado si', 'Leads no calificados'],
     stack: ['Supabase', 'Resend'],
@@ -57,7 +57,7 @@ export const automations: Automation[] = [
     title: 'Respuestas instantáneas',
     summary: 'Mandá una confirmación y los próximos pasos apenas alguien envía el formulario.',
     component: 'EnquiryReply',
-    placement: '/contact, se muestra al enviar el formulario «Enviar un brief»',
+    placement: '/contacto, se muestra al enviar cualquier formulario',
     trigger: 'Se envía cualquier formulario de consulta',
     settings: ['Email de respuesta', 'Enviar desde', 'Incluir'],
     stack: ['Resend'],
@@ -70,7 +70,7 @@ export const automations: Automation[] = [
     summary:
       'Derivá las consultas calificadas a tu bandeja, CRM, tablero de proyectos o agenda, en automático.',
     component: 'ServicePicker',
-    placement: '/contact, pestaña «Hablar con un especialista»',
+    placement: '/contacto, pestaña «Escribirnos»',
     trigger: 'Un lead se marca como calificado',
     settings: ['Enviar a', 'Reglas', 'Avisar a'],
     stack: ['Supabase', 'Resend'],

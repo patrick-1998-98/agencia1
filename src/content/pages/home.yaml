@@ -10,5 +10,5 @@ cta:
   eyebrow: Empieza con un diagnóstico
   title: ¿Sientes que tu empresa podría funcionar mejor? Hablemos.
   description: 'No hace falta que tengas claro qué necesitas: para eso está el diagnóstico. Cuéntanos cómo trabajan hoy y te decimos por dónde empezar.'
-  primary: { label: Contactanos, href: /contact }
+  primary: { label: Contactanos, href: /contacto }
   secondary: { label: Ver trabajos, href: /portfolios }

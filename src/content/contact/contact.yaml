@@ -1,58 +1,16 @@
 section:
   eyebrow: Contacto
-  title: Elegí cómo empezar
-  description: Arrancá un proyecto, hablá con la persona indicada o mandanos un brief. Cada mensaje lo lee una persona y respondemos en un día hábil. Los datos del estudio están a la derecha.
+  title: Elige cómo empezar
+  description: Solicita un diagnóstico o escríbenos directamente. Cada mensaje lo lee una persona del equipo.
 tabs:
-  - { id: project, label: Iniciar un proyecto, shortLabel: Proyecto }
-  - { id: specialist, label: Hablar con un especialista, shortLabel: Especialista }
-  - { id: brief, label: Enviar un brief, shortLabel: Brief }
+  - { id: project, label: Solicitar diagnóstico, shortLabel: Diagnóstico }
+  - { id: message, label: Escribirnos, shortLabel: Escribirnos }
 project:
-  projectTypes:
-    - { id: brand, title: Marca, description: Sistemas de identidad y tokens }
-    - { id: web, title: Web, description: Sitios institucionales y landing pages }
-    - { id: product, title: Producto, description: Diseño de producto y front-end }
-    - { id: other, title: Todavía no sé, description: Contanos abajo }
-  budget: { min: 5000, max: 150000, step: 5000, initial: 5000, qualifiedFrom: 15000 }
-  timelines: [ASAP, 1–3 months, 3–6 months, Just exploring]
-  bookingUrl: https://cal.com/your-studio/intro
-specialist:
-  services:
-    - { id: brand, label: Marca, owner: Líder de marca, role: sistemas de identidad }
-    - { id: web, label: Web, owner: Líder web, role: sitios institucionales }
-    - {
-        id: product,
-        label: Producto,
-        owner: Líder de producto,
-        role: diseño de producto y front-end,
-      }
-    - { id: other, label: Otra cosa, owner: Director del estudio, role: proyectos nuevos }
-brief:
-  budgets: [Under $15k, $15k – $45k, $45k – $120k, $120k+]
-  services: [Brand, Web, Product, Design system, Front-end build, Not sure yet]
-  submitLabel: Enviar brief
-  success:
-    steps:
-      - Leemos tu brief y lo cruzamos con el calendario del estudio.
-      - Te mandamos una respuesta breve con preguntas o un presupuesto estimado.
-      - Si encaja, agendamos una llamada de 30 minutos para definir el alcance.
-    replyWithin: un día hábil
-    bookingUrl: https://cal.com/your-studio/intro
-    caseStudies:
-      - { title: Alva Commerce — Rediseño del sitio web, href: /portfolios/alva-commerce }
-      - { title: BambooStudio — E-commerce y sistema de gestión, href: /portfolios/bamboostudio }
+  areas:
+    - { id: processes, title: Procesos y automatización }
+    - { id: software, title: Software a medida }
+    - { id: web, title: Web }
+    - { id: unknown, title: Todavía no lo sé }
+  employees: ['1–10', '11–50', '51–200', 'Más de 200']
 studio:
   title: Estudio
-  items:
-    - {
-        label: Email,
-        value: studio@zypher-agency.online,
-        href: 'mailto:studio@zypher-agency.online',
-        icon: envelope,
-      }
-    - { label: Teléfono, value: +1 (415) 555 0118, href: 'tel:+14155550118', icon: phone }
-    - { label: Horario, value: Lun – Vie · 09:00 – 18:00 PT, icon: clock }
-    - {
-        label: Dirección,
-        value: "1055 W Georgia St, Suite 2400\nVancouver, BC V6E 3P3",
-        icon: map-pin,
-      }

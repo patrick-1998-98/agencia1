@@ -3,7 +3,7 @@
  * All user text is HTML-escaped in the HTML body; header values are
  * single-line and length-capped.
  */
-import { choiceLabel, type ContactSubmission } from './schema';
+import { AREA_LABELS, type ContactSubmission } from './schema';
 import { escapeHtml, headerSafe } from './sanitize';
 
 export interface LeadEmail {
@@ -14,19 +14,9 @@ export interface LeadEmail {
 }
 
 const FLOW_LABEL = {
-  project: 'Consulta de proyecto',
-  specialist: 'Pedido de especialista',
-  brief: 'Brief de proyecto',
+  project: 'Solicitud de diagnóstico',
+  message: 'Mensaje',
 } as const;
-/** Labels for the project type / specialist service ids. */
-const AREA_LABEL: Record<string, string> = {
-  brand: 'Marca',
-  web: 'Web',
-  product: 'Producto',
-  other: 'Otro',
-};
-const area = (id: string) => AREA_LABEL[id] ?? id;
-const usd = (n: number) => `$${n.toLocaleString('es-AR')}`;
 
 function rows(data: ContactSubmission): [string, string][] {
   switch (data.flow) {
@@ -34,30 +24,25 @@ function rows(data: ContactSubmission): [string, string][] {
       return [
         ['Nombre', data.name],
         ['Email', data.email],
-        ['Tipo de proyecto', area(data.projectType)],
-        ['Presupuesto', usd(data.budget)],
-        ['Plazos', choiceLabel(data.timeline)],
-        ['Objetivos', data.goals || '—'],
+        ['Empresa', data.company],
+        ['Teléfono', data.phone || '—'],
+        ['Área', AREA_LABELS[data.area]],
+        ['Sector', data.sector],
+        ['Empleados', data.employees],
+        ['Qué quiere mejorar', data.goals],
       ];
-    case 'specialist':
-      return [
-        ['Email', data.email],
-        ['Servicio', area(data.service)],
-      ];
-    case 'brief':
+    case 'message':
       return [
         ['Nombre', data.name],
         ['Email', data.email],
-        ['Empresa', data.company || '—'],
-        ['Presupuesto', data.budget ? choiceLabel(data.budget) : '—'],
-        ['Necesidades', data.services.map(choiceLabel).join(', ') || '—'],
-        ['Brief', data.message],
+        ['Empresa', data.company],
+        ['Mensaje', data.message],
       ];
   }
 }
 
 export function buildLeadEmail(data: ContactSubmission, ticket: string): LeadEmail {
-  const who = data.flow === 'specialist' ? data.email : data.name;
+  const who = data.name;
   const subject = headerSafe(`[${ticket}] ${FLOW_LABEL[data.flow]} — ${who}`, 160);
   const list = rows(data);
   const text = [

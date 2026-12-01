@@ -25,8 +25,6 @@ const faqs = defineCollection({
   }),
 });
 
-const choice = z.object({ id: z.string(), title: z.string(), description: z.string() });
-
 /** Copy and options for the contact page forms and the studio card. */
 const contact = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/contact' }),
@@ -34,51 +32,19 @@ const contact = defineCollection({
     section: sectionHeader,
     tabs: z.array(
       z.object({
-        id: z.enum(['project', 'specialist', 'brief']),
+        id: z.enum(['project', 'message']),
         label: z.string(),
         shortLabel: z.string(),
       }),
     ),
     project: z.object({
-      projectTypes: z.array(choice),
-      budget: z.object({
-        min: z.number(),
-        max: z.number(),
-        step: z.number(),
-        initial: z.number(),
-        /** Budgets at or above this value get the "book a call" success state. */
-        qualifiedFrom: z.number(),
-      }),
-      timelines: z.array(z.string()),
-      bookingUrl: z.url(),
+      /** Step 1 options; ids must match PROJECT_AREAS in src/lib/contact/schema.ts. */
+      areas: z.array(z.object({ id: z.string(), title: z.string() })),
+      /** Step 2 options; values must match EMPLOYEE_RANGES in src/lib/contact/schema.ts. */
+      employees: z.array(z.string()),
     }),
-    specialist: z.object({
-      services: z.array(
-        z.object({ id: z.string(), label: z.string(), owner: z.string(), role: z.string() }),
-      ),
-    }),
-    brief: z.object({
-      budgets: z.array(z.string()),
-      services: z.array(z.string()),
-      submitLabel: z.string(),
-      success: z.object({
-        steps: z.array(z.string()),
-        replyWithin: z.string(),
-        bookingUrl: z.url(),
-        caseStudies: z.array(z.object({ title: z.string(), href: z.string() })),
-      }),
-    }),
-    studio: z.object({
-      title: z.string(),
-      items: z.array(
-        z.object({
-          label: z.string(),
-          value: z.string(),
-          href: z.string().optional(),
-          icon: z.string(),
-        }),
-      ),
-    }),
+    /** Email, phone, hours and location come from src/data/site.ts. */
+    studio: z.object({ title: z.string() }),
   }),
 });
 

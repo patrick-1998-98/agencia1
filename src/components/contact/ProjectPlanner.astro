@@ -1,11 +1,10 @@
 ---
 /**
- * "Start a project": 4-step planner. It is a real <form>; without JS all
+ * "Solicitar diagnóstico": 4-step form. It is a real <form>; without JS all
  * steps are shown at once and it posts to /api/contact like a normal form.
  */
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/ui/Icon.astro';
-import { choiceLabel } from '@/lib/contact/schema';
 import FormMeta from './FormMeta.astro';
 import RadioCard from './RadioCard.astro';
 import SuccessCard from './SuccessCard.astro';
@@ -26,23 +25,37 @@ interface Props {
 }
 
 const { config } = Astro.props;
-const { budget } = config;
 const steps = [
-  '¿Qué tenés en mente?',
-  '¿Cuál es tu presupuesto?',
-  '¿Cuándo querés arrancar?',
-  'Contanos sobre el proyecto',
+  '¿En qué área necesitas ayuda?',
+  'Cuéntanos sobre tu empresa',
+  '¿Qué te gustaría mejorar?',
+  'Tus datos',
 ];
-const usd = (n: number) => `$${n.toLocaleString('es-AR')}`;
-const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
+
+/** Text inputs of step 4 (label, name, type, autocomplete, required). */
+const contactFields = [
+  { id: 'name', label: 'Nombre', type: 'text', autocomplete: 'name', max: 100, required: true },
+  { id: 'email', label: 'Email', type: 'email', autocomplete: 'email', max: 254, required: true },
+  {
+    id: 'company',
+    label: 'Empresa',
+    type: 'text',
+    autocomplete: 'organization',
+    max: 120,
+    required: true,
+  },
+  {
+    id: 'phone',
+    label: 'Teléfono (opcional)',
+    type: 'tel',
+    autocomplete: 'tel',
+    max: 40,
+    required: false,
+  },
+] as const;
 ---
 
-<div
-  class:list={['contact-flow w-full', card]}
-  data-contact-flow="project"
-  data-booking-url={config.bookingUrl}
-  data-qualified-from={budget.qualifiedFrom}
->
+<div class:list={['contact-flow w-full', card]} data-contact-flow="project">
   <form
     method="post"
     action="/api/contact"
@@ -72,18 +85,10 @@ const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
       <h3 id="planner-t1" class:list={[stepTitle, 'mt-8']} tabindex="-1">
         {steps[0]}
       </h3>
-      <div class="mt-5">
-        <div class="grid gap-2 sm:grid-cols-2" role="radiogroup" aria-label="Tipo de proyecto">
-          {config.projectTypes.map((type) => (
-            <RadioCard
-              name="projectType"
-              value={type.id}
-              title={type.title}
-              description={type.description}
-              required
-            />
-          ))}
-        </div>
+      <div class="mt-5 grid gap-2 sm:grid-cols-2" role="radiogroup" aria-labelledby="planner-t1">
+        {config.areas.map((area) => (
+          <RadioCard name="area" value={area.id} title={area.title} required />
+        ))}
       </div>
     </fieldset>
 
@@ -91,41 +96,31 @@ const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
       <h3 id="planner-t2" class:list={[stepTitle, 'mt-8']} tabindex="-1">
         {steps[1]}
       </h3>
-      <div class="mt-5">
-        <div class="space-y-3">
-          <label for="planner-budget" class:list={[fieldLabel, 'block']}>
-            Presupuesto
+      <div class="mt-5 space-y-5">
+        <div class="flex w-full flex-col items-start gap-1">
+          <label for="planner-sector" class={fieldLabel}>
+            Sector
           </label>
-          <div class="budget relative mt-[42px] h-8 w-full" style={`--pct:${pct}%`} data-budget>
+          <div class:list={[fieldShell, 'items-center px-4']}>
             <input
-              id="planner-budget"
-              type="range"
-              name="budget"
-              min={budget.min}
-              max={budget.max}
-              step={budget.step}
-              value={budget.initial}
-              aria-valuetext={usd(budget.initial)}
-              class="peer budget-input absolute inset-0 z-10 m-0 h-full w-full cursor-pointer"
+              id="planner-sector"
+              name="sector"
+              type="text"
+              required
+              maxlength="120"
+              placeholder="Por ejemplo: logística, salud, retail…"
+              class={fieldControl}
             />
-            <span
-              aria-hidden="true"
-              class="budget-visual absolute inset-x-0 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-border shadow-[inset_0_1px_1px_rgb(0_0_0/0.06)]"
-            ></span>
-            <span
-              aria-hidden="true"
-              class="budget-visual absolute top-1/2 left-0 h-1.5 w-(--pct) -translate-y-1/2 rounded-full bg-linear-to-r from-[color-mix(in_oklab,var(--color-foreground)_80%,var(--color-background))] to-foreground"
-            ></span>
-            <span
-              aria-hidden="true"
-              class="budget-visual absolute top-1/2 left-(--pct) flex size-5 -translate-1/2 items-center justify-center rounded-full border border-border bg-card shadow-[0_2px_4px_rgb(0_0_0/0.10),inset_0_1px_0_rgb(255_255_255/0.8)] peer-focus-visible:ring-2 peer-focus-visible:ring-foreground peer-focus-visible:ring-offset-2"
-            >
-              <span class="pointer-events-none absolute bottom-[calc(100%+9px)] left-1/2 flex h-7 min-w-8 -translate-x-1/2 items-center justify-center rounded-lg border border-border bg-card px-2 text-xs font-medium whitespace-nowrap text-foreground shadow-xs">
-                <span data-budget-value>{usd(budget.initial)}</span>
-                <span class="absolute -bottom-[4.5px] left-1/2 size-2 -translate-x-1/2 rotate-45 border-r border-b border-border bg-card"></span>
-              </span>
-              <span class="size-2 rounded-full bg-foreground"></span>
-            </span>
+          </div>
+        </div>
+        <div class="space-y-2">
+          <p id="planner-employees" class={fieldLabel}>
+            Número de empleados
+          </p>
+          <div class="grid grid-cols-2 gap-2" role="radiogroup" aria-labelledby="planner-employees">
+            {config.employees.map((range) => (
+              <RadioCard name="employees" value={range} title={range} required />
+            ))}
           </div>
         </div>
       </div>
@@ -136,21 +131,17 @@ const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
         {steps[2]}
       </h3>
       <div class="mt-5">
-        <div class="grid gap-2.5" role="radiogroup" aria-label="Plazos">
-          {config.timelines.map((timeline) => (
-            <label class="group relative inline-flex w-fit cursor-pointer items-center gap-2 select-none">
-              <input type="radio" class="sr-only" name="timeline" value={timeline} required />
-              <span
-                aria-hidden="true"
-                class="relative flex size-4 shrink-0 items-center justify-center rounded-full group-has-focus-visible:ring-2 group-has-focus-visible:ring-foreground group-has-focus-visible:ring-offset-2"
-              >
-                <span class="absolute inset-0 rounded-full border border-border bg-card shadow-xs transition-opacity duration-200 group-has-checked:opacity-0" />
-                <span class="absolute inset-0 rounded-full bg-foreground opacity-0 transition-opacity duration-200 group-has-checked:opacity-100" />
-                <span class="absolute top-1/2 left-1/2 size-1.5 -translate-1/2 scale-0 rounded-full bg-card opacity-0 transition-[scale,opacity] duration-200 group-has-checked:scale-100 group-has-checked:opacity-100" />
-              </span>
-              <span class="text-sm font-medium text-foreground">{choiceLabel(timeline)}</span>
-            </label>
-          ))}
+        <div class:list={[fieldShell, 'flex-col px-3']}>
+          <textarea
+            id="planner-goals"
+            name="goals"
+            rows="5"
+            required
+            maxlength="2000"
+            aria-labelledby="planner-t3"
+            placeholder="Por ejemplo: tareas que le quitan tiempo a tu equipo, herramientas que no se conectan entre sí, información difícil de encontrar…"
+            class:list={[fieldControl, 'resize-y']}
+          ></textarea>
         </div>
       </div>
     </fieldset>
@@ -159,59 +150,26 @@ const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
       <h3 id="planner-t4" class:list={[stepTitle, 'mt-8']} tabindex="-1">
         {steps[3]}
       </h3>
-      <div class="mt-5">
-        <div class="space-y-3">
+      <div class="mt-5 grid gap-3 sm:grid-cols-2">
+        {contactFields.map((f) => (
           <div class="flex w-full flex-col items-start gap-1">
-            <label for="planner-goals" class={fieldLabel}>
-              Objetivos
+            <label for={`planner-${f.id}`} class={fieldLabel}>
+              {f.label}
             </label>
-            <div class:list={[fieldShell, 'flex-col px-3']}>
-              <textarea
-                id="planner-goals"
-                name="goals"
-                rows="3"
-                maxlength="2000"
-                placeholder="¿Qué tiene que lograr el proyecto?"
-                class:list={[fieldControl, 'resize-y']}
-              ></textarea>
+            <div class:list={[fieldShell, 'items-center px-4']}>
+              <input
+                id={`planner-${f.id}`}
+                name={f.id}
+                type={f.type}
+                dir={f.type === 'email' || f.type === 'tel' ? 'ltr' : undefined}
+                autocomplete={f.autocomplete}
+                required={f.required}
+                maxlength={f.max}
+                class={fieldControl}
+              />
             </div>
           </div>
-          <div class="grid gap-3 sm:grid-cols-2">
-            <div class="flex w-full flex-col items-start gap-1">
-              <label for="planner-name" class={fieldLabel}>
-                Nombre
-              </label>
-              <div class:list={[fieldShell, 'items-center px-4']}>
-                <input
-                  id="planner-name"
-                  name="name"
-                  type="text"
-                  autocomplete="name"
-                  required
-                  maxlength="100"
-                  class={fieldControl}
-                />
-              </div>
-            </div>
-            <div class="flex w-full flex-col items-start gap-1">
-              <label for="planner-email" class={fieldLabel}>
-                Email
-              </label>
-              <div class:list={[fieldShell, 'items-center px-4']}>
-                <input
-                  id="planner-email"
-                  name="email"
-                  type="email"
-                  dir="ltr"
-                  autocomplete="email"
-                  required
-                  maxlength="254"
-                  class={fieldControl}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
+        ))}
       </div>
     </fieldset>
 
@@ -226,9 +184,9 @@ const pct = ((budget.initial - budget.min) / (budget.max - budget.min)) * 100;
         <span
           class="inline-flex shrink-0 items-center justify-center px-1"
           data-submit-label
-          data-idle="Enviar consulta"
+          data-idle="Solicitar diagnóstico"
         >
-          Enviar consulta
+          Solicitar diagnóstico
         </span>
         <Icon name="arrow-up-right" class="size-5 shrink-0" />
       </button>

@@ -16,7 +16,7 @@ export const staticPages: SitemapEntry[] = [
   { path: '/servicios', changefreq: 'monthly', priority: 0.9 },
   { path: '/portfolios', changefreq: 'weekly', priority: 0.9 },
   { path: '/faq', changefreq: 'monthly', priority: 0.7 },
-  { path: '/contact', changefreq: 'monthly', priority: 0.8 },
+  { path: '/contacto', changefreq: 'monthly', priority: 0.8 },
   { path: '/privacy', changefreq: 'yearly', priority: 0.3 },
   { path: '/terms', changefreq: 'yearly', priority: 0.3 },
   { path: '/cookies', changefreq: 'yearly', priority: 0.3 },
