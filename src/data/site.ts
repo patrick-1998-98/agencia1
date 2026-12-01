@@ -63,7 +63,7 @@ export interface SocialLink extends NavLink {
 }
 
 export const socials: SocialLink[] = [
-  { label: 'Instagram', href: 'https://instagram.com', icon: 'instagram' },
+  { label: 'Instagram', href: 'https://instagram.com/zypheragency', icon: 'instagram' },
   { label: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
   { label: 'Behance', href: 'https://behance.net', icon: 'globe' },
 ];

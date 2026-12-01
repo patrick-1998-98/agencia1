@@ -1,11 +1,14 @@
 ---
 import { footerNav, legalNav, site, socials } from '@/data/site';
-import SocialLinks from '@/components/ui/SocialLinks.astro';
+import Icon from '@/components/ui/Icon.astro';
+
+/** The footer only lists Instagram (Twitter and Behance were removed). */
+const footerSocials = socials.filter((social) => social.icon === 'instagram');
 ---
 
 <footer class="px-4 pt-20 pb-4 md:pt-32">
   <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2.5rem] bg-foreground text-background">
-    <div class="grid gap-10 px-8 pt-12 pb-0 md:grid-cols-[1.4fr_repeat(2,1fr)] md:gap-12 md:px-14 md:pt-16">
+    <div class="grid gap-10 px-8 pt-12 pb-10 md:grid-cols-[1.4fr_repeat(3,1fr)] md:gap-12 md:px-14 md:pt-16">
       <div class="space-y-5">
         <p class="text-xs tracking-eyebrow text-background/50 uppercase">Email</p>
         <a
@@ -37,23 +40,24 @@ import SocialLinks from '@/components/ui/SocialLinks.astro';
       <div class="space-y-4">
         <p class="text-xs tracking-eyebrow text-background/50 uppercase">Redes</p>
         <ul class="space-y-2 text-sm">
-          {socials.map((link) => (
+          {footerSocials.map((link) => (
             <li>
               <a
                 href={link.href}
+                target="_blank"
                 rel="noopener noreferrer"
-                class="text-background/85 transition-colors hover:text-background"
+                aria-label={link.label}
+                class="group inline-flex items-center gap-3 text-background/85 transition-colors hover:text-background"
               >
+                <span class="grid h-9 w-9 place-items-center rounded-full border border-background/20 transition-colors group-hover:border-background group-hover:bg-background group-hover:text-foreground">
+                  <Icon name={link.icon} class="h-4 w-4" />
+                </span>
                 {link.label}
               </a>
             </li>
           ))}
         </ul>
       </div>
-    </div>
-
-    <div class="px-8 pb-6 md:px-14">
-      <SocialLinks variant="footer" />
     </div>
 
     <div class="px-8 pb-2 md:px-14" aria-hidden="true">
