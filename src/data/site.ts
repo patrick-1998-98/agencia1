@@ -17,7 +17,7 @@ export const site = {
   themeColor: '#ffffff',
   copyrightYear: 2026,
   /** Profiles listed in the Organization JSON-LD (`sameAs`). */
-  sameAs: ['https://x.com/zypheragency', 'https://instagram.com/zypheragency'],
+  sameAs: ['https://instagram.com/zypheragency'],
 } as const;
 
 export interface NavLink {
@@ -56,7 +56,7 @@ export const legalNav: NavLink[] = [
   { label: 'Cookies', href: '/cookies' },
 ];
 
-export type SocialIcon = 'instagram' | 'twitter' | 'globe';
+export type SocialIcon = 'instagram';
 
 export interface SocialLink extends NavLink {
   icon: SocialIcon;
@@ -64,6 +64,4 @@ export interface SocialLink extends NavLink {
 
 export const socials: SocialLink[] = [
   { label: 'Instagram', href: 'https://instagram.com/zypheragency', icon: 'instagram' },
-  { label: 'Twitter', href: 'https://twitter.com', icon: 'twitter' },
-  { label: 'Behance', href: 'https://behance.net', icon: 'globe' },
 ];
