@@ -27,15 +27,24 @@ const organization = {
   name: site.name,
   url: siteUrl.origin,
   logo: new URL('/favicon.svg', siteUrl).href,
-  description,
+  description: site.description,
   email: site.email,
   telephone: site.phone,
+  // Legal seat in Montevideo; the team works from Barcelona.
   address: {
     '@type': 'PostalAddress',
-    addressLocality: site.location.city,
-    addressCountry: site.location.countryCode,
+    addressLocality: site.location.legal.city,
+    addressCountry: site.location.legal.countryCode,
   },
-  areaServed: ['ES', 'Latinoamérica'],
+  location: {
+    '@type': 'Place',
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: site.location.office.city,
+      addressCountry: site.location.office.countryCode,
+    },
+  },
+  areaServed: ['España', 'Latinoamérica'],
   ...(site.sameAs.length > 0 && { sameAs: site.sameAs }),
 };
 ---
@@ -49,7 +58,6 @@ const organization = {
   <meta name="robots" content="noindex, nofollow" />
 ) : (
   <>
-    <meta name="keywords" content={site.keywords} />
     <meta name="author" content={site.name} />
     <link rel="canonical" href={canonical} />
     <meta property="og:type" content="website" />

@@ -1,22 +1,21 @@
 seoTitle: Política de privacidad
 seoDescription: Cómo Bhyron recopila, usa y protege tu información.
 title: Política de privacidad
-updated: 2026-05-09
+updated: 2026-12-12
 intro: Tu privacidad nos importa. Esta política explica qué datos recopilamos cuando visitás bhyron.com o nos contratás para un proyecto, por qué los recopilamos y cómo los protegemos.
 sections:
   - heading: Quiénes somos
-    body: Bhyron es una agencia de diseño y desarrollo digital con base en Barcelona. Cuando decimos "nosotros" o "nuestro", nos referimos a Bhyron Agency.
+    body: Bhyron es una agencia de automatización de procesos con IA, software a medida y web, con sede legal en Montevideo, Uruguay. Atendemos desde Barcelona a empresas de España y Latinoamérica. Cuando decimos "nosotros" o "nuestro", nos referimos a Bhyron Agency.
   - heading: Qué recopilamos
     body: 'Recopilamos solo lo necesario para operar el estudio y responder a tus briefs:'
     items:
       - Datos de contacto que enviás a través de formularios (nombre, email, empresa, mensaje)
       - Información del proyecto compartida durante la definición del alcance y el trabajo
-      - Analítica anónima (páginas vistas, país, tipo de dispositivo) para mejorar el sitio
-      - Cookies nuestras o de nuestros socios (ver Política de cookies)
+      - Tu preferencia de tema (claro u oscuro), guardada solo en tu navegador (ver Política de cookies)
   - heading: Cómo la usamos
     body: Usamos tu información para responder tus consultas, llevar adelante los proyectos, enviarte novedades y mantener segura nuestra infraestructura. No vendemos ni alquilamos datos personales a terceros.
   - heading: Dónde se guarda
-    body: Tu información se guarda en servicios de confianza (nuestras herramientas de gestión de proyectos, el proveedor de email y el de analítica). Toda la transmisión está cifrada (TLS 1.2+) y solo el equipo tiene acceso.
+    body: Tu información se guarda en servicios de confianza (nuestras herramientas de gestión de proyectos y el proveedor de email). Toda la transmisión está cifrada (TLS 1.2+) y solo el equipo tiene acceso.
   - heading: Tus derechos
     body: Puedes pedirnos en cualquier momento acceder, corregir o eliminar los datos que tenemos sobre ti. Escríbenos a [EMAIL] y te respondemos dentro de los 30 días.
   - heading: Cambios

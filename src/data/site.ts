@@ -7,10 +7,10 @@ export const site = {
   name: 'Bhyron Agency',
   shortName: 'Bhyron',
   titleSuffix: ' | Bhyron Agency',
+  /** Organization description (JSON-LD). */
   description:
-    'Bhyron es una agencia de diseño y desarrollo digital. Diseñamos y construimos sitios de producto, web apps y sistemas de marca para equipos ambiciosos.',
-  keywords: 'agencia creativa, fotografía, branding, estudio de diseño, diseño web, portfolio',
-  locale: 'es_AR',
+    'Bhyron automatiza procesos con IA y desarrolla software a medida y webs para empresas de España y Latinoamérica.',
+  locale: 'es_ES',
   lang: 'es',
   // TODO: replace the [EMAIL] / [TELÉFONO] placeholders with the real details
   // (also in src/content/legal/*.yaml) before publishing.
@@ -19,9 +19,12 @@ export const site = {
   phone: '[TELÉFONO]',
   hours: 'Lunes a viernes · 09:00 – 18:00 (CET)',
   location: {
-    city: 'Barcelona',
-    countryCode: 'ES',
-    summary: 'Barcelona. Trabajamos con empresas de España y Latinoamérica.',
+    /** Legal seat: terms, privacy and the JSON-LD address. */
+    legal: { city: 'Montevideo', countryCode: 'UY' },
+    /** Where the team works from. */
+    office: { city: 'Barcelona', countryCode: 'ES' },
+    summary:
+      'Atendemos desde Barcelona a empresas de España y Latinoamérica. Sede legal en Montevideo, Uruguay.',
   },
   defaultOgImage: '/og-image.jpg',
   themeColor: '#ffffff',
