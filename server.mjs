@@ -56,12 +56,21 @@ const REDIRECTS = new Map([
   ['/contact/sent', '/contacto/enviado'],
 ]);
 
+/**
+ * Canonical form of a path, or null when it is already canonical. Repeated
+ * slashes are collapsed first, so a request like /.//evil.example/ can never
+ * turn into a protocol-relative "//evil.example" Location.
+ */
 function canonicalPath(pathname) {
-  if (REDIRECTS.has(pathname)) return REDIRECTS.get(pathname);
-  if (pathname.endsWith('.html')) return pathname.replace(/(\/index)?\.html$/, '') || '/';
-  if (pathname.length > 1 && pathname.endsWith('/')) return pathname.replace(/\/+$/, '') || '/';
-  return null;
+  let path = pathname.replace(/\/{2,}/g, '/');
+  if (REDIRECTS.has(path)) return REDIRECTS.get(path);
+  if (path.endsWith('.html')) path = path.replace(/(\/index)?\.html$/, '') || '/';
+  else if (path.length > 1 && path.endsWith('/')) path = path.replace(/\/+$/, '') || '/';
+  return path === pathname ? null : path;
 }
+
+/** A redirect target must stay on this site: a single leading "/" and never "//" or "/\". */
+const isLocalPath = (target) => target.startsWith('/') && !/^\/[/\\]/.test(target);
 
 const server = http.createServer((req, res) => {
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) res.setHeader(key, value);
@@ -91,7 +100,12 @@ const server = http.createServer((req, res) => {
   const url = new URL(req.url ?? '/', 'http://localhost');
   if (!url.pathname.startsWith('/_astro/') && (req.method === 'GET' || req.method === 'HEAD')) {
     const target = canonicalPath(url.pathname);
-    if (target && target !== url.pathname) {
+    if (target && !isLocalPath(target)) {
+      res.writeHead(400, { 'Content-Type': 'text/plain; charset=utf-8' });
+      res.end('Bad request');
+      return;
+    }
+    if (target) {
       res.writeHead(301, { Location: target + url.search });
       res.end();
       return;

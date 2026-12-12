@@ -33,13 +33,25 @@ export default defineConfig({
   },
   build: { format: 'file' },
   output: 'static',
-  adapter: node({ mode: 'standalone', staticHeaders: true }),
+  // The contact API accepts at most 32 KB; cap every request body well below
+  // the adapter's 1 GB default so oversized uploads are cut off while streaming.
+  adapter: node({ mode: 'standalone', staticHeaders: true, bodySizeLimit: 64 * 1024 }),
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: {
     layout: 'constrained',
   },
   security: {
     checkOrigin: true,
+    /*
+     * Hosts whose Host / X-Forwarded-Proto headers Astro trusts to build the
+     * request URL. Without them every request behind Render's proxy looks like
+     * http://localhost, so the Origin checks reject the contact form.
+     */
+    allowedDomains: [
+      { protocol: 'https', hostname: 'bhyron.com' },
+      { protocol: 'https', hostname: 'www.bhyron.com' },
+      { protocol: 'https', hostname: '*.onrender.com' },
+    ],
     csp: {
       directives: [
         "default-src 'self'",
