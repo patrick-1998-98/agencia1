@@ -2,7 +2,7 @@
 import { site } from '@/data/site';
 
 export interface SeoProps {
-  /** Page title without the " | Zypher Agency" suffix (also used for og:title). */
+  /** Page title without the " | Bhyron Agency" suffix (also used for og:title). */
   title: string;
   description: string;
   /** Absolute URL or site-relative path. Must be an image (not a video). */
@@ -13,7 +13,7 @@ export interface SeoProps {
 
 const { title, description, image = site.defaultOgImage, noindex = false } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL('https://zypher-agency.online');
+const siteUrl = Astro.site ?? new URL('https://bhyron.com');
 // Build output uses the "file" format (/terms.html); public URLs never carry the extension.
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, siteUrl).href;
@@ -35,7 +35,7 @@ const organization = {
     addressCountry: site.location.countryCode,
   },
   areaServed: ['ES', 'Latinoamérica'],
-  sameAs: site.sameAs,
+  ...(site.sameAs.length > 0 && { sameAs: site.sameAs }),
 };
 ---
 

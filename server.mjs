@@ -114,5 +114,5 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-  console.warn(`Zypher listening on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
+  console.warn(`Bhyron listening on http://${HOST === '0.0.0.0' ? 'localhost' : HOST}:${PORT}`);
 });

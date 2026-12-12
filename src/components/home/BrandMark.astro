@@ -1,5 +1,5 @@
 ---
-/** Zypher "Z" mark (decorative). */
+/** Bhyron "B" mark (decorative). */
 interface Props {
   class?: string;
 }
@@ -7,5 +7,9 @@ const { class: className = 'h-4 w-4' } = Astro.props;
 ---
 
 <svg viewBox="0 0 120 120" fill="none" aria-hidden="true" class={className}>
-  <path d="M30 90 L90 30 L90 60 L60 60 L60 90 Z" fill="currentColor"></path>
+  <path
+    fill-rule="evenodd"
+    d="M30 18 H70 C84 18 92 27 92 39 C92 48 87 54 80 57 C90 60 96 68 96 79 C96 93 86 102 70 102 H30 Z M46 32 V51 H68 C74 51 77 47 77 41.5 C77 36 74 32 68 32 Z M46 65 V88 H70 C77 88 81 84 81 76.5 C81 69 77 65 70 65 Z"
+    fill="currentColor"
+  ></path>
 </svg>

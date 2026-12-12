@@ -8,7 +8,7 @@ import { loadEnv } from 'vite';
  * Canonical origin used for <link rel="canonical">, Open Graph URLs and the sitemap.
  * Override with SITE_URL at build time (see .env.example).
  */
-const site = process.env.SITE_URL ?? 'https://zypher-agency.online';
+const site = process.env.SITE_URL ?? 'https://bhyron.com';
 
 /**
  * Cloudflare Turnstile is opt-in: the CSP only allows challenges.cloudflare.com

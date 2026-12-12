@@ -5,7 +5,7 @@
  */
 import { loadSample, type AdminState } from './model';
 
-const KEY = 'zypher-admin-demo';
+const KEY = 'bhyron-admin-demo';
 
 type Listener = (state: AdminState) => void;
 

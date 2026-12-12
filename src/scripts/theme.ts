@@ -4,7 +4,7 @@
  * this module handles user toggles with a short colour cross-fade.
  */
 
-export const THEME_STORAGE_KEY = 'zypher-theme';
+export const THEME_STORAGE_KEY = 'bhyron-theme';
 
 export type Theme = 'light' | 'dark';
 

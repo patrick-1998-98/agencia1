@@ -3,7 +3,7 @@
 import type { CollectionEntry } from 'astro:content';
 import Icon from '@/components/ui/Icon.astro';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
-import { site, whatsappUrl } from '@/data/site';
+import { site, socials, whatsappUrl } from '@/data/site';
 
 interface Props {
   studio: CollectionEntry<'contact'>['data']['studio'];
@@ -60,8 +60,10 @@ const items: { label: string; value: string; href?: string; external?: boolean; 
       );
     })}
   </ul>
-  <div class="mt-auto border-t border-border pt-5">
-    <p class="mb-3 text-xs tracking-[0.16em] text-muted-foreground uppercase">Síguenos</p>
-    <SocialLinks variant="plain" class="gap-2!" />
-  </div>
+  {socials.length > 0 && (
+    <div class="mt-auto border-t border-border pt-5">
+      <p class="mb-3 text-xs tracking-[0.16em] text-muted-foreground uppercase">Síguenos</p>
+      <SocialLinks variant="plain" class="gap-2!" />
+    </div>
+  )}
 </aside>

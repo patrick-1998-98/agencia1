@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 
 /*
- * Zypher design tokens
+ * Bhyron design tokens
  * ---------------------------------------------------------------------------
  * Single source of truth for colour, type, radius and motion. Light values
  * live on :root, dark values on .dark (toggled on <html>). Tailwind utilities

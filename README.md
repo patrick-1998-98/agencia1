@@ -1,11 +1,8 @@
-# Zypher Agency — sitio web
+# Bhyron Agency — sitio web
 
-Reconstrucción desde cero de [zypher-agency.onrender.com](https://zypher-agency.onrender.com) con
-**Astro 7 + TypeScript strict + Tailwind CSS 4**. Visualmente idéntico al sitio original, con código
+Sitio de Bhyron, construido con
+**Astro 7 + TypeScript strict + Tailwind CSS 4**. Código
 mantenible, formularios que funcionan de verdad, headers de seguridad y SEO corregido.
-
-El relevamiento del sitio original (capturas, HTML, metadata, assets y la auditoría con todos los bugs
-encontrados) está en [`reference/`](reference/) — empezá por [`reference/AUDIT.md`](reference/AUDIT.md).
 
 ---
 
@@ -22,15 +19,14 @@ cp .env.example .env   # completá las variables (ver abajo)
 npm run dev            # http://localhost:4321
 ```
 
-| Script                                        | Qué hace                                                                 |
-| --------------------------------------------- | ------------------------------------------------------------------------ |
-| `npm run dev`                                 | Servidor de desarrollo con recarga en caliente                           |
-| `npm run build`                               | `astro check` (tipos) + build de producción en `dist/`                   |
-| `npm start` / `npm run preview`               | Sirve el build con `server.mjs` (headers de seguridad + redirects)       |
-| `npm run lint`                                | ESLint (TypeScript + Astro)                                              |
-| `npm run format` / `format:check`             | Prettier (con orden de clases de Tailwind)                               |
-| `node tools/visual-compare.mjs <url> [rutas]` | Compara capturas contra `reference/screenshots` (ver "Fidelidad visual") |
-| `node tools/generate-brand-assets.mjs`        | Regenera `public/og-image.jpg` y `public/favicon.ico`                    |
+| Script                                 | Qué hace                                                                       |
+| -------------------------------------- | ------------------------------------------------------------------------------ |
+| `npm run dev`                          | Servidor de desarrollo con recarga en caliente                                 |
+| `npm run build`                        | `astro check` (tipos) + build de producción en `dist/`                         |
+| `npm start` / `npm run preview`        | Sirve el build con `server.mjs` (headers de seguridad + redirects)             |
+| `npm run lint`                         | ESLint (TypeScript + Astro)                                                    |
+| `npm run format` / `format:check`      | Prettier (con orden de clases de Tailwind)                                     |
+| `node tools/generate-brand-assets.mjs` | Regenera `public/og-image.jpg`, `public/favicon.ico` y `public/apple-icon.png` |
 
 > La CSP no se aplica en `npm run dev` (limitación de Vite). Para probarla: `npm run build && npm start`.
 >
@@ -45,7 +41,7 @@ con `astro:env` y el esquema está declarado en `astro.config.mjs`.
 
 | Variable                                             | Obligatoria       | Uso                                                                                                      |
 | ---------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `SITE_URL`                                           | recomendada       | Origen canónico (canonical, Open Graph, sitemap). Default `https://zypher-agency.online`                 |
+| `SITE_URL`                                           | recomendada       | Origen canónico (canonical, Open Graph, sitemap). Default `https://bhyron.com`                           |
 | `RESEND_API_KEY`                                     | sí, en producción | Envío de los formularios por email ([Resend](https://resend.com))                                        |
 | `CONTACT_TO_EMAIL`                                   | sí, en producción | Bandeja que recibe los leads                                                                             |
 | `CONTACT_FROM_EMAIL`                                 | sí, en producción | Remitente verificado en Resend                                                                           |
@@ -57,7 +53,6 @@ con `astro:env` y el esquema está declarado en `astro.config.mjs`.
 
 ```
 ├── public/                  Archivos servidos tal cual (fuentes WOFF2, favicon, og-image, frames de la promo)
-├── reference/               Relevamiento del sitio original + AUDIT.md (no se despliega)
 ├── server.mjs               Servidor de producción: headers de seguridad, 301 canónicos, caché
 ├── render.yaml              Blueprint de Render
 ├── tools/                   Scripts de mantenimiento (comparación visual, assets de marca)
@@ -126,17 +121,6 @@ convierte a AVIF/WebP con `width`/`height` explícitos y `srcset`.
 - Sin dependencias de runtime de terceros en el cliente (ni React, ni GSAP, ni analytics).
 - `npm audit`: 0 vulnerabilidades.
 
-## Fidelidad visual
-
-```bash
-npm run build && npm start &
-node tools/visual-compare.mjs http://localhost:4321            # todas las páginas
-node tools/visual-compare.mjs http://localhost:4321 /,/faq     # algunas
-```
-
-Genera en `compare/<página>.<viewport>/` la captura nueva, el diff y una vista lado a lado, e imprime el
-porcentaje de píxeles distintos contra `reference/screenshots/`.
-
 ## Deploy (Render)
 
 El repo incluye [`render.yaml`](render.yaml):
@@ -147,18 +131,17 @@ El repo incluye [`render.yaml`](render.yaml):
    `CONTACT_FROM_EMAIL` y, si usás Turnstile, sus dos claves).
 3. Apuntá el dominio definitivo y poné ese origen en `SITE_URL`.
 
-> ⚠️ El sitio original usa `https://zypher-agency.online` como dominio canónico pero ese dominio
-> **no existe** (NXDOMAIN). Registralo y apuntalo a Render, o cambiá `SITE_URL` por el dominio real;
+> ⚠️ El dominio canónico es `https://bhyron.com`. Registralo y apuntalo a Render antes de publicar;
 > si no, Google no consolida el posicionamiento en ninguna URL.
 
 Cualquier otro host Node sirve igual (`npm run build && node server.mjs`, respeta `PORT` y `HOST`).
 
 ## Pendientes que dependen de vos
 
-Contenido heredado del sitio original que es placeholder o requiere una decisión (ver `reference/AUDIT.md`):
+Contenido heredado del sitio original que es placeholder o requiere una decisión:
 
-- **Dominio**: definir el dominio real y ponerlo en `SITE_URL` (hoy `zypher-agency.online`, que no existe).
-- **Email público**: `hello@zypher.example` (en `src/data/site.ts` y en los textos legales) es un dominio de ejemplo.
+- **Dominio**: registrar `bhyron.com` y apuntarlo a Render (`SITE_URL` ya lo usa).
+- **Email público**: `[EMAIL]` (en `src/data/site.ts` y en los textos legales) es un placeholder.
 - **Link de agenda**: los formularios ofrecen "Book a call" a `cal.com/your-studio/intro` (placeholder, en `src/content/contact/contact.yaml`).
 - **Live preview del demo admin**: abre `flux-theme.online` (sitio externo) en una pestaña nueva — decidir si se mantiene.
 - **Redes**: los links apuntan a `instagram.com`, `twitter.com` y `behance.net` genéricos, no a perfiles.

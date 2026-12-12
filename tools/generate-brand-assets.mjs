@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Regenerates public/og-image.jpg (1200×630 social card) and public/favicon.ico
+ * Regenerates public/og-image.jpg (1200×630 social card), public/favicon.ico and public/apple-icon.png
  * from the brand font and public/favicon.svg.   node tools/generate-brand-assets.mjs
  */
 import fs from 'node:fs';
@@ -28,7 +28,7 @@ h1{position:relative;font-weight:500;font-size:76px;line-height:1.02;letter-spac
 </style></head><body><div class="card">
 <div class="eyebrow"><span class="dot"></span>Digital Design &amp; Development</div>
 <h1>Marketing sites, web apps &amp; brand systems</h1>
-<div class="word">ZYPHER<span>®</span></div>
+<div class="word">BHYRON<span>®</span></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();
@@ -47,6 +47,12 @@ for (const size of [32, 16]) {
   );
   pngs.push({ size, data: await page.screenshot({ omitBackground: true }) });
 }
+// apple-icon.png = 180×180 render of favicon.svg
+await page.setViewportSize({ width: 180, height: 180 });
+await page.setContent(
+  `<style>*{margin:0}html,body{background:transparent}</style><img src="data:image/svg+xml;base64,${Buffer.from(svg).toString('base64')}" width="180" height="180">`,
+);
+await page.screenshot({ path: pub('apple-icon.png'), omitBackground: true });
 await browser.close();
 
 const header = Buffer.alloc(6 + 16 * pngs.length);
@@ -65,4 +71,4 @@ pngs.forEach(({ size, data }, i) => {
   offset += data.length;
 });
 fs.writeFileSync(pub('favicon.ico'), Buffer.concat([header, ...pngs.map((p) => p.data)]));
-console.warn('Wrote public/og-image.jpg and public/favicon.ico');
+console.warn('Wrote public/og-image.jpg, public/favicon.ico and public/apple-icon.png');

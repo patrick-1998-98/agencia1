@@ -4,11 +4,11 @@
  */
 
 export const site = {
-  name: 'Zypher Agency',
-  shortName: 'Zypher',
-  titleSuffix: ' | Zypher Agency',
+  name: 'Bhyron Agency',
+  shortName: 'Bhyron',
+  titleSuffix: ' | Bhyron Agency',
   description:
-    'Zypher es una agencia de diseño y desarrollo digital. Diseñamos y construimos sitios de producto, web apps y sistemas de marca para equipos ambiciosos.',
+    'Bhyron es una agencia de diseño y desarrollo digital. Diseñamos y construimos sitios de producto, web apps y sistemas de marca para equipos ambiciosos.',
   keywords: 'agencia creativa, fotografía, branding, estudio de diseño, diseño web, portfolio',
   locale: 'es_AR',
   lang: 'es',
@@ -27,7 +27,7 @@ export const site = {
   themeColor: '#ffffff',
   copyrightYear: 2026,
   /** Profiles listed in the Organization JSON-LD (`sameAs`). */
-  sameAs: ['https://instagram.com/zypheragency'],
+  sameAs: [] as string[],
 } as const;
 
 /** wa.me link for the studio phone (digits only, international format). */
@@ -75,6 +75,5 @@ export interface SocialLink extends NavLink {
   icon: SocialIcon;
 }
 
-export const socials: SocialLink[] = [
-  { label: 'Instagram', href: 'https://instagram.com/zypheragency', icon: 'instagram' },
-];
+/** Empty until the real accounts exist; the footer and contact card hide their social blocks meanwhile. */
+export const socials: SocialLink[] = [];

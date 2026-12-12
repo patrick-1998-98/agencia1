@@ -1,24 +1,22 @@
-seoTitle: Términos y condiciones — Zypher
-seoDescription: Condiciones que rigen el uso de zypher.agency y la contratación del estudio.
+seoTitle: Términos y condiciones — Bhyron
+seoDescription: Condiciones que regulan el uso de bhyron.com y la contratación de los servicios de Bhyron.
 title: Términos y condiciones
-updated: 2026-05-09
-intro: Estos términos rigen el uso de zypher.agency y cualquier contratación del estudio. Al usar el sitio o contratarnos, aceptás las condiciones que siguen.
+updated: 2026-12-12
+intro: Estos términos regulan el uso de bhyron.com y la contratación de los servicios de Bhyron, con sede en Montevideo, Uruguay. Al usar el sitio o contratarnos, aceptas estas condiciones.
 sections:
-  - heading: Uso del sitio
-    body: Podés navegar, compartir y enlazar zypher.agency para uso personal o comercial. No podés copiar nuestro contenido ni presentarlo como propio.
-  - heading: Propiedad intelectual
-    body: Todo el contenido de este sitio (textos, imágenes, código, marca) pertenece a Zypher Agency o a sus licenciantes. La titularidad de los entregables se transfiere según lo establecido en cada contrato.
-  - heading: Proyectos
-    body: Cada proyecto se rige por una Declaración de Trabajo (SoW) independiente. Ante cualquier conflicto relacionado con ese proyecto, la SoW prevalece sobre estos términos.
+  - heading: Servicios
+    body: Cada proyecto se define en una propuesta con alcance, plazos y precio. La propuesta aceptada o el contrato firmado prevalecen sobre estos términos.
   - heading: Pagos
-    body: Las facturas vencen a los 14 días de su emisión, salvo que la SoW indique otra cosa. Los pagos atrasados pueden generar un recargo del 1,5% mensual.
+    body: Los proyectos se facturan por fases, y las facturas vencen a los 15 días. Los cambios fuera del alcance acordado se presupuestan aparte.
+  - heading: Propiedad de los desarrollos
+    body: Lo desarrollado para un cliente pasa a ser de su propiedad una vez abonado el total del proyecto. Las herramientas y componentes propios de Bhyron se entregan con licencia de uso.
+  - heading: Herramientas de terceros
+    body: Nuestras soluciones pueden usar servicios de terceros, incluidos modelos de inteligencia artificial. Sus costos y condiciones dependen de cada proveedor.
   - heading: Confidencialidad
-    body: Tratamos la información de tu negocio como confidencial. Firmamos NDAs mutuos de forma habitual antes de abordar cualquier detalle sensible.
+    body: La información de tu empresa se trata como confidencial y solo se usa para el proyecto.
   - heading: Responsabilidad
-    body: En la máxima medida permitida por la ley, la responsabilidad de Zypher ante cualquier reclamo derivado de un proyecto se limita a los honorarios pagados por ese proyecto.
-  - heading: Rescisión
-    body: Cualquiera de las partes puede rescindir un proyecto mediante aviso por escrito según lo previsto en la SoW. Los honorarios por el trabajo ya realizado deben abonarse igual.
+    body: En la medida permitida por la ley, nuestra responsabilidad se limita al importe abonado por el proyecto.
   - heading: Ley aplicable
-    body: Estos términos se rigen por las leyes de la Columbia Británica, Canadá.
+    body: Estos términos se rigen por las leyes de Uruguay, con jurisdicción en los tribunales de Montevideo.
   - heading: Contacto
-    body: ¿Tienes preguntas sobre estos términos? Escríbenos a [EMAIL].
+    body: '[EMAIL]'

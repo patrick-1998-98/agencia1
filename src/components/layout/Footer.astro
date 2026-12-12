@@ -34,33 +34,37 @@ import SocialLinks from '@/components/ui/SocialLinks.astro';
         </div>
       ))}
 
-      <div class="space-y-4">
-        <p class="text-xs tracking-eyebrow text-background/50 uppercase">Redes</p>
-        <ul class="space-y-2 text-sm">
-          {socials.map((link) => (
-            <li>
-              <a
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                class="text-background/85 transition-colors hover:text-background"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
+      {socials.length > 0 && (
+        <div class="space-y-4">
+          <p class="text-xs tracking-eyebrow text-background/50 uppercase">Redes</p>
+          <ul class="space-y-2 text-sm">
+            {socials.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={link.label}
+                  class="text-background/85 transition-colors hover:text-background"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </div>
 
-    <div class="px-8 pb-6 md:px-14">
-      <SocialLinks variant="footer" />
-    </div>
+    {socials.length > 0 && (
+      <div class="px-8 pb-6 md:px-14">
+        <SocialLinks variant="footer" />
+      </div>
+    )}
 
     <div class="px-8 pb-2 md:px-14" aria-hidden="true">
       <p class="block max-w-full truncate text-[16vw] leading-none font-semibold tracking-tight select-none md:text-[13vw]">
-        ZYPHER<span class="text-background/40">®</span>
+        BHYRON<span class="text-background/40">®</span>
       </p>
     </div>
 
