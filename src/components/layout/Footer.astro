@@ -1,6 +1,15 @@
 ---
-import { footerNav, legalNav, site, socials } from '@/data/site';
+import { footerNav, legalNav, site, socials, type SocialLink } from '@/data/site';
 import SocialLinks from '@/components/ui/SocialLinks.astro';
+
+/**
+ * Without real accounts the social blocks still render, hidden, around a
+ * placeholder so the footer keeps the exact same size and layout.
+ */
+const hasSocials = socials.length > 0;
+const footerSocials: SocialLink[] = hasSocials
+  ? socials
+  : [{ label: 'Instagram', href: '#', icon: 'instagram' }];
 ---
 
 <footer class="px-4 pt-20 pb-4 md:pt-32">
@@ -34,33 +43,35 @@ import SocialLinks from '@/components/ui/SocialLinks.astro';
         </div>
       ))}
 
-      {socials.length > 0 && (
-        <div class="space-y-4">
-          <p class="text-xs tracking-eyebrow text-background/50 uppercase">Redes</p>
-          <ul class="space-y-2 text-sm">
-            {socials.map((link) => (
-              <li>
-                <a
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={link.label}
-                  class="text-background/85 transition-colors hover:text-background"
-                >
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
+      <div
+        class:list={['space-y-4', !hasSocials && 'invisible']}
+        aria-hidden={hasSocials ? undefined : 'true'}
+      >
+        <p class="text-xs tracking-eyebrow text-background/50 uppercase">Redes</p>
+        <ul class="space-y-2 text-sm">
+          {footerSocials.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={link.label}
+                class="text-background/85 transition-colors hover:text-background"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
     </div>
 
-    {socials.length > 0 && (
-      <div class="px-8 pb-6 md:px-14">
-        <SocialLinks variant="footer" />
-      </div>
-    )}
+    <div
+      class:list={['px-8 pb-6 md:px-14', !hasSocials && 'invisible']}
+      aria-hidden={hasSocials ? undefined : 'true'}
+    >
+      <SocialLinks variant="footer" items={footerSocials} />
+    </div>
 
     <div class="px-8 pb-2 md:px-14" aria-hidden="true">
       <p class="block max-w-full truncate text-[16vw] leading-none font-semibold tracking-tight select-none md:text-[13vw]">
