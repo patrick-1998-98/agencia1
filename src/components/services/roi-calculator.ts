@@ -15,7 +15,7 @@ export interface RoiResults {
   yearlyCost: string;
   /** Hours a year spent on repetitive tasks, e.g. "1.560 horas". */
   yearlyHours: string;
-  /** Payback time for each plan price, in weeks or months. */
+  /** Payback time for each plan price, in weeks, months or years. */
   paybacks: string[];
 }
 
@@ -23,6 +23,8 @@ const WEEKS_PER_YEAR = 52;
 const WEEKS_PER_MONTH = WEEKS_PER_YEAR / 12;
 /** Up to this many weeks the payback is shown in weeks; beyond, in months. */
 const MAX_WEEKS = 12;
+/** Up to this many months it is shown in months; beyond, in years (to the half year). */
+const MAX_MONTHS = 24;
 export const EMPTY = '—';
 
 /** Thousands with a dot, always (es-ES skips the separator for 4 digits). */
@@ -37,7 +39,11 @@ export function formatPayback(weeks: number): string {
   if (weeks < 1) return 'menos de 1 semana';
   const rounded = Math.round(weeks);
   if (rounded <= MAX_WEEKS) return plural(rounded, 'semana', 'semanas');
-  return plural(Math.round(weeks / WEEKS_PER_MONTH), 'mes', 'meses');
+  const months = Math.round(weeks / WEEKS_PER_MONTH);
+  if (months <= MAX_MONTHS) return plural(months, 'mes', 'meses');
+  const years = Math.round((weeks / WEEKS_PER_YEAR) * 2) / 2;
+  const half = years % 1 ? ',5' : '';
+  return `${group(Math.floor(years))}${half} años`;
 }
 
 export function calculate({ people, hours, rate }: RoiInputs, prices: number[]): RoiResults {
