@@ -22,7 +22,7 @@ const count = projects.length;
 ---
 
 <section class="relative overflow-x-clip px-6 py-20">
-  <div class="mx-auto max-w-6xl">
+  <div class="carousel-wrap mx-auto max-w-6xl">
     {eyebrow && (
       <p class="mb-3 text-center text-xs tracking-eyebrow text-muted-foreground uppercase">
         {eyebrow}
@@ -102,10 +102,24 @@ const count = projects.length;
     initial-value: 1;
   }
 
+  /* The wrapper is the size container, so the stage can size itself from its width. */
+  .carousel-wrap {
+    container-type: inline-size;
+  }
+
+  /*
+   * The stage is exactly as tall as the ring of cards (ring diameter + one
+   * resting card), so the top and bottom cards never overlap the title or the
+   * hint below and the section breathes like the others at every viewport.
+   * --ring is the size the ring is based on: the shorter of the available width
+   * and min(95vh, 900px) (the stage height this layout used before).
+   */
   .carousel-stage {
-    height: min(95vh, 900px);
+    --ring: min(100cqw, 95vh, 900px);
+    --card-h: min(85vh, 460px);
+    --rest-scale: 0.8; /* keep in sync with the --scale initial-value above */
+    height: calc(var(--ring) * 0.64 + var(--card-h) * var(--rest-scale));
     perspective: 2500px;
-    container-type: size;
     touch-action: pan-y;
     cursor: grab;
   }
@@ -117,11 +131,11 @@ const count = projects.length;
   }
 
   .carousel-card {
-    /* Ring radius: 32% of the stage's shorter side (as in the original). */
-    --radius: calc(min(100cqw, 100cqh) * 0.32);
+    /* Ring radius: 32% of --ring (as in the original). */
+    --radius: calc(var(--ring) * 0.32);
     --angle: calc(360deg / var(--count) * var(--i) + var(--rot));
     width: min(70vw, 320px);
-    height: min(85vh, 460px);
+    height: var(--card-h);
     top: 0;
     left: 0;
     transform: translate(-50%, -50%)

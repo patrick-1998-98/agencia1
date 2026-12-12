@@ -1,38 +1,41 @@
 type: pricing
 header:
   eyebrow: Precios
-  title: Proyectos simples y bien definidos
-  description: Tres formatos para cualquier brief. Alcances a medida para trabajos más grandes.
+  title: Formatos claros, precio cerrado antes de empezar
+  description: Cada proyecto empieza con un diagnóstico. Así sabes qué vamos a hacer y cuánto cuesta antes de comprometerte.
 plans:
-  - name: Sprint
-    description: Dos semanas intensivas, con un único entregable.
-    price: $15k
-    period: proyecto
-    features: [1 disciplina, Plazo de 2 semanas, 1 ronda de revisión, Liderado por seniors]
-    cta: { label: Empezar un sprint, href: /contacto }
-  - name: Proyecto
-    description: Ciclo creativo completo, el formato más elegido.
-    price: $45k
-    period: proyecto
+  - name: Esencial
+    description: Una mejora concreta, de principio a fin.
+    pricePrefix: Desde
+    price: 5.000 €
     features:
-      [
-        Hasta 3 disciplinas,
-        Plazo de 8–10 semanas,
-        2 rondas de revisión,
-        Entrega del sistema de diseño,
-        30 días de soporte,
-      ]
-    cta: { label: Hablemos de un proyecto, href: /contacto }
+      - Diagnóstico de procesos incluido
+      - Una automatización, integración o desarrollo puntual
+      - Plazo de 3 a 4 semanas
+      - Documentación y formación para tu equipo
+      - 30 días de soporte
+    cta: { label: Empezar con Esencial, href: /contacto }
+  - name: Proyecto
+    description: Una transformación completa de tu operación.
+    pricePrefix: Desde
+    price: 15.000 €
+    badge: Recomendado
+    features:
+      - Diagnóstico de procesos incluido
+      - Automatización, software a medida y web
+      - Desarrollo por fases, con objetivos medibles
+      - Panel de métricas para seguir los resultados
+      - 60 días de soporte
+    cta: { label: Hablemos de tu proyecto, href: /contacto }
     featured: true
-  - name: Retainer
-    description: Liderazgo creativo continuo para equipos internos.
-    price: $9k
+  - name: Partner
+    description: Mejora continua, mes a mes.
+    pricePrefix: Desde
+    price: 1.000 €
     period: mes
     features:
-      [
-        Dirección creativa integrada,
-        Sesiones de trabajo semanales,
-        Roadmap trimestral,
-        Todas las disciplinas disponibles,
-      ]
-    cta: { label: Consultar retainer, href: /contacto }
+      - Mantenimiento y soporte de tus sistemas
+      - 16 horas de mejoras al mes
+      - Reunión mensual de seguimiento y estrategia
+      - Prioridad en nuevos desarrollos
+    cta: { label: Consultar Partner, href: /contacto }

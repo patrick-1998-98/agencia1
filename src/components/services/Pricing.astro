@@ -27,7 +27,19 @@ const { header, plans } = Astro.props.pricing;
         ]}
       >
         <div>
-          <h3 class="text-lg font-medium tracking-tight">{plan.name}</h3>
+          <div class="flex items-center justify-between gap-3">
+            <h3 class="text-lg font-medium tracking-tight">{plan.name}</h3>
+            {plan.badge && (
+              <span
+                class:list={[
+                  'rounded-full px-2.5 py-1 text-xs font-medium',
+                  plan.featured ? 'bg-background text-foreground' : 'bg-foreground text-background',
+                ]}
+              >
+                {plan.badge}
+              </span>
+            )}
+          </div>
           <p
             class:list={[
               'mt-1 text-sm',
@@ -37,15 +49,29 @@ const { header, plans } = Astro.props.pricing;
             {plan.description}
           </p>
         </div>
-        <div class="flex items-end gap-1">
-          <span class="text-4xl font-medium tracking-tight">{plan.price}</span>
-          <span
-            class:list={[
-              'pb-1.5 text-sm',
-              plan.featured ? 'text-background/60' : 'text-muted-foreground',
-            ]}
-          >
-            /{plan.period}
+        <div class="flex flex-wrap items-end gap-x-1.5">
+          {plan.pricePrefix && (
+            <span
+              class:list={[
+                'pb-1.5 text-sm',
+                plan.featured ? 'text-background/70' : 'text-muted-foreground',
+              ]}
+            >
+              {plan.pricePrefix}
+            </span>
+          )}
+          <span class="text-4xl font-medium tracking-tight whitespace-nowrap">
+            {plan.price}
+            {plan.period && (
+              <span
+                class:list={[
+                  'text-sm font-normal tracking-normal',
+                  plan.featured ? 'text-background/70' : 'text-muted-foreground',
+                ]}
+              >
+                /{plan.period}
+              </span>
+            )}
           </span>
         </div>
         <ul class="space-y-2.5 text-sm">

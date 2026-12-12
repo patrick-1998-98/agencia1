@@ -141,8 +141,13 @@ const sections = defineCollection({
           z.object({
             name: z.string(),
             description: z.string(),
+            /** Small label before the price, e.g. "Desde". */
+            pricePrefix: z.string().optional(),
             price: z.string(),
-            period: z.string(),
+            /** Billing period shown after the price ("mes" → "/mes"); omit for one-off prices. */
+            period: z.string().optional(),
+            /** Pill next to the plan name, e.g. "Recomendado". */
+            badge: z.string().optional(),
             features: z.array(z.string()),
             cta: z.object({ label: z.string(), href: z.string() }),
             featured: z.boolean().default(false),
