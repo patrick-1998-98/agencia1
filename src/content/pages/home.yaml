@@ -1,10 +1,10 @@
 seo:
-  title: Bhyron — Agencia de diseño y desarrollo digital
+  title: Bhyron — Automatización con IA, software a medida y web para empresas
   description: Automatización de procesos con IA, software a medida y web para empresas. Entendemos cómo trabaja tu equipo y construimos las herramientas que lo simplifican.
 hero:
   eyebrow: Procesos, software y diseño web
   title: Sistemas para que tu empresa crezca
-  description: Primero entendemos tu negocio; después construimos lo que de verdad aporta. Auditoría de procesos, automatización, software a medida y webs que convierten.
+  description: 'Primero entendemos tu negocio. Después construimos lo que necesita: auditoría de procesos, automatización, software a medida y webs que generan clientes.'
   background: ../../assets/images/hero-helmet-1.png
 cta:
   eyebrow: Empieza con un diagnóstico

@@ -45,9 +45,8 @@ const sections = defineCollection({
         pace: z.object({ value: z.string(), label: z.string() }),
         stack: z.array(z.string()),
         stackTitle: z.string().default('Nuestro stack'),
-        stackNote: z
-          .string()
-          .default('Un stack acotado: rápido para construir, fácil de traspasar.'),
+        /** Optional line under the tool pills. */
+        stackNote: z.string().optional(),
       }),
       z.object({
         type: z.literal('showcase'),

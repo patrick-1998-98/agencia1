@@ -12,6 +12,13 @@ import ProductivityCompare from '@/components/home/ProductivityCompare.astro';
 import Testimonials from '@/components/home/Testimonials.astro';
 import { getSection } from '@/lib/sections';
 
+/*
+ * Hidden for now; their content (home-stats.yaml, testimonials) is kept.
+ * Flip to true to show them again.
+ */
+const SHOW_STATS = false;
+const SHOW_TESTIMONIALS = false;
+
 const page = await getEntry('pages', 'home');
 if (!page) throw new Error('Missing src/content/pages/home.yaml');
 const { seo, hero, cta } = page.data;
@@ -30,16 +37,12 @@ const [stats, services, process, showcaseHeader, showcase, productivity, testimo
 
 <BaseLayout title={seo.title} description={seo.description}>
   <PageHero {...hero} />
-  <StatsRow stats={stats} />
+  {SHOW_STATS && <StatsRow stats={stats} />}
   <ServicesGrid header={services} />
   <ProcessSteps process={process} />
   <FeatureShowcase header={showcaseHeader} showcase={showcase} />
-  <PortfolioCarousel
-    eyebrow="Trabajos destacados"
-    title="Proyectos recientes"
-    description="Una selección de proyectos digitales: sistemas de marca, sitios de marketing y apps de producto."
-  />
+  <PortfolioCarousel eyebrow="Trabajos destacados" title="Proyectos recientes" />
   <ProductivityCompare content={productivity} />
-  <Testimonials header={testimonials} />
+  {SHOW_TESTIMONIALS && <Testimonials header={testimonials} />}
   {cta && <CtaBanner {...cta} />}
 </BaseLayout>

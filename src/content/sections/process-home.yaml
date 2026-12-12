@@ -17,5 +17,16 @@ delivery: { step: Seguimiento, duration: Semana 8–9 }
 reliability: { percent: 100, label: de los proyectos empiezan con un diagnóstico }
 pace: { value: Semana 1–2, label: duración del diagnóstico }
 stackTitle: Trabajamos con
-stack: [Zoho, Odoo, Google Workspace, Microsoft 365, WhatsApp, Excel, Shopify, WooCommerce]
-stackNote: Nos adaptamos a las herramientas que tu equipo ya usa.
+stack:
+  - Odoo
+  - n8n
+  - OpenAI
+  - HubSpot
+  - Next.js
+  - WhatsApp Business
+  - Claude
+  - Supabase
+  - Holded
+  - React
+  - Make
+  - Vercel

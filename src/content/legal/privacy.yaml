@@ -16,6 +16,11 @@ sections:
     body: Usamos tu información para responder tus consultas, llevar adelante los proyectos, enviarte novedades y mantener segura nuestra infraestructura. No vendemos ni alquilamos datos personales a terceros.
   - heading: Dónde se guarda
     body: Tu información se guarda en servicios de confianza (nuestras herramientas de gestión de proyectos y el proveedor de email). Toda la transmisión está cifrada (TLS 1.2+) y solo el equipo tiene acceso.
+  - heading: Encargados del tratamiento
+    body: 'Para operar el sitio usamos estos proveedores, que tratan tus datos solo por cuenta nuestra y para la tarea indicada:'
+    items:
+      - Resend — envía a nuestro equipo los mensajes del formulario de contacto
+      - Render — aloja el sitio web
   - heading: Tus derechos
     body: Puedes pedirnos en cualquier momento acceder, corregir o eliminar los datos que tenemos sobre ti. Escríbenos a [EMAIL] y te respondemos dentro de los 30 días.
   - heading: Cambios

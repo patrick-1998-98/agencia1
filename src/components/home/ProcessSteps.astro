@@ -189,7 +189,7 @@ const card = 'rounded-3xl border border-border bg-card';
           </span>
         ))}
       </div>
-      <p class="text-sm text-muted-foreground">{process.stackNote}</p>
+      {process.stackNote && <p class="text-sm text-muted-foreground">{process.stackNote}</p>}
     </div>
   </div>
 </Section>
