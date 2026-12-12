@@ -5,17 +5,19 @@ import PageHero from '@/components/sections/PageHero.astro';
 import ServicesGrid from '@/components/sections/ServicesGrid.astro';
 import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Pricing from '@/components/services/Pricing.astro';
-import RoiCompare from '@/components/services/RoiCompare.astro';
+import RoiCalculator from '@/components/services/RoiCalculator.astro';
+import AiCompare from '@/components/services/AiCompare.astro';
 import { getSection } from '@/lib/sections';
 
 const page = await getEntry('pages', 'services');
 if (!page) throw new Error('Missing src/content/pages/services.yaml');
 const { seo, hero, cta } = page.data;
 
-const [services, pricing, roi] = await Promise.all([
+const [services, pricing, roiCalculator, aiCompare] = await Promise.all([
   getSection('services-page', 'header'),
   getSection('pricing', 'pricing'),
-  getSection('roi', 'roi'),
+  getSection('roi-calculator', 'roi-calculator'),
+  getSection('ai-compare', 'ai-compare'),
 ]);
 ---
 
@@ -23,6 +25,7 @@ const [services, pricing, roi] = await Promise.all([
   <PageHero {...hero} />
   <ServicesGrid header={services} />
   <Pricing pricing={pricing} />
-  <RoiCompare roi={roi} />
+  <RoiCalculator content={roiCalculator} />
+  <AiCompare content={aiCompare} />
   {cta && <CtaBanner {...cta} />}
 </BaseLayout>

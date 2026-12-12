@@ -155,17 +155,30 @@ const sections = defineCollection({
         ),
       }),
       z.object({
-        type: z.literal('roi'),
+        /** Return calculator on /servicios; runs only in the browser. */
+        type: z.literal('roi-calculator'),
         header,
-        columns: z.array(
+        fields: z.array(
           z.object({
-            icon: z.string(),
-            title: z.string(),
-            hours: z.number(),
-            points: z.array(z.string()),
-            roi: z.number(),
+            id: z.enum(['people', 'hours', 'rate']),
+            label: z.string(),
+            unit: z.string(),
+            default: z.number().positive(),
+            step: z.number().positive().default(1),
           }),
         ),
+        results: z.object({ yearlyCost: z.string(), yearlyHours: z.string() }),
+        /** Payback rows: label + plan price in euros. */
+        paybacks: z.array(z.object({ label: z.string(), price: z.number().positive() })),
+        note: z.string(),
+      }),
+      z.object({
+        /** Two columns: doing it in-house with AI vs. with an expert team (highlighted). */
+        type: z.literal('ai-compare'),
+        header,
+        columns: z
+          .array(z.object({ title: z.string(), subtitle: z.string(), points: z.array(z.string()) }))
+          .length(2),
       }),
     ]),
 });

@@ -1,0 +1,163 @@
+---
+/**
+ * "Cálculo de retorno": three numeric fields and the results they give.
+ * The results are rendered on the server with the default values (so the
+ * block reads fine without JS) and recalculated in the browser on every
+ * change. Nothing is sent anywhere. Maths in ./roi-calculator.ts.
+ */
+import Section from '@/components/ui/Section.astro';
+import type { Section as SectionData } from '@/lib/sections';
+import { calculate, type RoiInputs } from './roi-calculator';
+
+interface Props {
+  content: SectionData<'roi-calculator'>;
+}
+
+const { header, fields, results, paybacks, note } = Astro.props.content;
+
+const prices = paybacks.map((p) => p.price);
+const defaults = Object.fromEntries(fields.map((f) => [f.id, f.default])) as unknown as RoiInputs;
+const initial = calculate(defaults, prices);
+
+const label = 'text-xs tracking-eyebrow text-muted-foreground uppercase';
+const cell = 'border-r border-b border-dashed border-border bg-card p-6 md:p-8';
+---
+
+<Section
+  id="calculo-de-retorno"
+  eyebrow={header.eyebrow}
+  title={header.title}
+  description={header.description}
+>
+  <div
+    class="border-t border-l border-dashed border-border"
+    data-roi
+    data-prices={JSON.stringify(prices)}
+  >
+    <div class="grid lg:grid-cols-[2fr_3fr]" data-reveal-stagger="0.08" data-reveal-y="24">
+      <!-- Inputs -->
+      <div class={cell}>
+        <p class={label}>Tus datos</p>
+        <div class="mt-6 flex flex-col gap-5">
+          {fields.map((field) => (
+            <div>
+              <label for={`roi-${field.id}`} class="text-sm font-medium text-foreground">
+                {field.label}
+              </label>
+              <div class="relative mt-2">
+                <input
+                  id={`roi-${field.id}`}
+                  type="number"
+                  inputmode="decimal"
+                  min="0"
+                  step={field.step}
+                  value={field.default}
+                  required
+                  data-roi-field={field.id}
+                  class="w-full rounded-xl border border-border bg-background py-3 pr-24 pl-4 text-lg font-medium text-foreground tabular-nums transition-colors outline-none [appearance:textfield] hover:border-foreground/40 focus-visible:border-foreground focus-visible:ring-2 focus-visible:ring-foreground/15 aria-invalid:border-foreground/60 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+                />
+                <span
+                  class="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-sm text-muted-foreground"
+                  aria-hidden="true"
+                >
+                  {field.unit}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div class:list={[cell, 'flex flex-col']}>
+        <p class={label}>Resultado</p>
+        <div class="mt-6 flex flex-1 flex-col" aria-live="polite">
+          <dl>
+            <div>
+              <dt class="text-sm text-muted-foreground">{results.yearlyCost}</dt>
+              <dd
+                class="mt-2 text-5xl leading-none font-medium tracking-tight text-foreground tabular-nums md:text-6xl"
+                data-roi-out="yearlyCost"
+              >
+                {initial.yearlyCost}
+              </dd>
+            </div>
+            <div class="mt-6">
+              <dt class="text-sm text-muted-foreground">{results.yearlyHours}</dt>
+              <dd
+                class="mt-1.5 text-2xl font-medium tracking-tight text-foreground tabular-nums"
+                data-roi-out="yearlyHours"
+              >
+                {initial.yearlyHours}
+              </dd>
+            </div>
+          </dl>
+          <dl class="mt-8 grid gap-3 border-t border-dashed border-border pt-6 sm:grid-cols-2">
+            {paybacks.map((payback, i) => (
+              <div class="flex flex-col justify-between gap-1.5 rounded-2xl border border-border bg-background p-4">
+                <dt class="text-sm text-muted-foreground">{payback.label}</dt>
+                <dd
+                  class="text-xl font-medium tracking-tight text-foreground tabular-nums"
+                  data-roi-out={`payback-${i}`}
+                >
+                  {initial.paybacks[i]}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+        <p class="mt-6 text-xs leading-relaxed text-muted-foreground">{note}</p>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  import { calculate } from './roi-calculator';
+
+  const BLOCKED_KEYS = new Set(['-', '+', 'e', 'E']);
+
+  document.querySelectorAll<HTMLElement>('[data-roi]').forEach((root) => {
+    const prices = JSON.parse(root.dataset['prices'] ?? '[]') as number[];
+    const field = (id: string) => root.querySelector<HTMLInputElement>(`[data-roi-field="${id}"]`);
+    const out = (id: string) => root.querySelector<HTMLElement>(`[data-roi-out="${id}"]`);
+    const inputs = ['people', 'hours', 'rate'].map(field);
+    const [people, hours, rate] = inputs;
+    if (!people || !hours || !rate) return;
+
+    const set = (id: string, text: string) => {
+      const el = out(id);
+      if (el && el.textContent !== text) el.textContent = text;
+    };
+
+    const update = () => {
+      for (const input of inputs) {
+        const ok = input!.value !== '' && input!.valueAsNumber > 0;
+        input!.setAttribute('aria-invalid', String(!ok));
+      }
+      const r = calculate(
+        { people: people.valueAsNumber, hours: hours.valueAsNumber, rate: rate.valueAsNumber },
+        prices,
+      );
+      set('yearlyCost', r.yearlyCost);
+      set('yearlyHours', r.yearlyHours);
+      r.paybacks.forEach((text, i) => set(`payback-${i}`, text));
+    };
+
+    for (const input of inputs) {
+      input!.addEventListener('input', update);
+      // No signs or exponents: the fields only take plain positive numbers.
+      input!.addEventListener('keydown', (e) => {
+        if (BLOCKED_KEYS.has(e.key)) e.preventDefault();
+      });
+      // A pasted or stepped negative value is reset to 0 (shown as "—").
+      input!.addEventListener('change', () => {
+        if (input!.valueAsNumber < 0) {
+          input!.value = '0';
+          update();
+        }
+      });
+    }
+    update();
+  });
+</script>
