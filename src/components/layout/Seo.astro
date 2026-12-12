@@ -18,7 +18,8 @@ const siteUrl = Astro.site ?? new URL('https://bhyron.com');
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, siteUrl).href;
 const imageUrl = new URL(image, siteUrl).href;
-const fullTitle = `${title}${site.titleSuffix}`;
+// Titles that already name the brand (e.g. the home page) skip the " | Bhyron Agency" suffix.
+const fullTitle = title.includes(site.shortName) ? title : `${title}${site.titleSuffix}`;
 
 const organization = {
   '@context': 'https://schema.org',

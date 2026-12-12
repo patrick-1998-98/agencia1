@@ -22,6 +22,8 @@ const turnstile = Boolean(
 export default defineConfig({
   site,
   trailingSlash: 'never',
+  // Legacy URLs (301). Only URL normalisation (.html, trailing slash, /index)
+  // is handled in server.mjs.
   redirects: {
     '/services': '/servicios',
     '/services/[slug]': '/servicios/[slug]',
@@ -30,6 +32,7 @@ export default defineConfig({
     '/benefits': '/beneficios',
     '/portfolios/axone-studio': '/portfolios/bamboostudio',
     '/contact': '/contacto',
+    '/contact/sent': '/contacto/enviado',
   },
   build: { format: 'file' },
   output: 'static',

@@ -4,7 +4,8 @@
  * single-line and length-capped.
  */
 import { AREA_LABELS, type ContactSubmission } from './schema';
-import { escapeHtml, headerSafe } from './sanitize';
+import { escapeHtml } from '@/lib/escape-html';
+import { headerSafe } from './sanitize';
 
 export interface LeadEmail {
   subject: string;

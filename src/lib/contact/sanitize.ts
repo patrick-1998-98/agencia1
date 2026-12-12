@@ -14,19 +14,6 @@ export function cleanText(value: string, { multiline = false } = {}): string {
   return out.trim();
 }
 
-const HTML_ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-/** Escapes text for interpolation into HTML element content or attributes. */
-export function escapeHtml(value: string): string {
-  return value.replace(/[&<>"']/g, (ch) => HTML_ESCAPES[ch] ?? ch);
-}
-
 /** Single-line value safe for an email header (no CR/LF injection). */
 export function headerSafe(value: string, max = 120): string {
   return cleanText(value)

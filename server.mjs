@@ -48,24 +48,18 @@ const SECURITY_HEADERS = {
 /** Used when a response has no CSP of its own (API responses, assets). */
 const FALLBACK_CSP = "default-src 'none'; frame-ancestors 'none'; base-uri 'none'";
 
-/** Permanent redirects for legacy / non-canonical URLs. */
-const REDIRECTS = new Map([
-  ['/index', '/'],
-  ['/portfolios/axone-studio', '/portfolios/bamboostudio'],
-  ['/contact', '/contacto'],
-  ['/contact/sent', '/contacto/enviado'],
-]);
-
 /**
- * Canonical form of a path, or null when it is already canonical. Repeated
- * slashes are collapsed first, so a request like /.//evil.example/ can never
- * turn into a protocol-relative "//evil.example" Location.
+ * Canonical form of a path (no repeated slashes, no .html, no trailing slash,
+ * no trailing /index), or null when it is already canonical. Legacy URL
+ * redirects live in astro.config.mjs (`redirects`), not here.
+ *
+ * Repeated slashes are collapsed first, so a request like /.//evil.example/
+ * can never turn into a protocol-relative "//evil.example" Location.
  */
 function canonicalPath(pathname) {
   let path = pathname.replace(/\/{2,}/g, '/');
-  if (REDIRECTS.has(path)) return REDIRECTS.get(path);
-  if (path.endsWith('.html')) path = path.replace(/(\/index)?\.html$/, '') || '/';
-  else if (path.length > 1 && path.endsWith('/')) path = path.replace(/\/+$/, '') || '/';
+  if (path.length > 1) path = path.replace(/\/+$/, '');
+  path = path.replace(/\.html$/, '').replace(/\/index$/, '') || '/';
   return path === pathname ? null : path;
 }
 

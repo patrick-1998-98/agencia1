@@ -4,22 +4,14 @@
  * unless wrapped in `raw()` or produced by another `html` call.
  */
 
+import { escapeHtml } from '@/lib/escape-html';
+
 const SAFE = Symbol('safe-html');
 
 export interface SafeHtml {
   readonly [SAFE]: true;
   readonly value: string;
 }
-
-const ESCAPES: Record<string, string> = {
-  '&': '&amp;',
-  '<': '&lt;',
-  '>': '&gt;',
-  '"': '&quot;',
-  "'": '&#39;',
-};
-
-export const escapeHtml = (value: string) => value.replace(/[&<>"']/g, (c) => ESCAPES[c] ?? c);
 
 export const raw = (value: string): SafeHtml => ({ [SAFE]: true, value });
 
