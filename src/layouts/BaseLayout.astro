@@ -5,7 +5,6 @@ import Seo, { type SeoProps } from '@/components/layout/Seo.astro';
 import Header from '@/components/layout/Header.astro';
 import Footer from '@/components/layout/Footer.astro';
 import PageTransition from '@/components/layout/PageTransition.astro';
-import AdminPromo from '@/components/layout/AdminPromo.astro';
 import { site } from '@/data/site';
 import { THEME_STORAGE_KEY } from '@/scripts/theme';
 
@@ -60,7 +59,6 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(bootScript).di
       </main>
     </div>
     <Footer />
-    <AdminPromo />
     <script>
       import { initReveal } from '@/scripts/reveal';
       initReveal();
