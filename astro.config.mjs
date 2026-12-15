@@ -1,6 +1,6 @@
 // @ts-check
 import { defineConfig, envField } from 'astro/config';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 import tailwindcss from '@tailwindcss/vite';
 import { loadEnv } from 'vite';
 
@@ -22,8 +22,10 @@ const turnstile = Boolean(
 export default defineConfig({
   site,
   trailingSlash: 'never',
-  // Legacy URLs (301). Only URL normalisation (.html, trailing slash, /index)
-  // is handled in server.mjs.
+  // Legacy URLs (301), translated by the Vercel adapter into edge redirects.
+  // URL normalisation (.html, /index, trailing slash) lives in vercel.json
+  // (cleanUrls + trailingSlash), not here: with build.format 'file' an Astro
+  // redirect from /index would emit an index.html that overwrites the home.
   redirects: {
     '/services': '/servicios',
     '/services/[slug]': '/servicios/[slug]',
@@ -36,9 +38,11 @@ export default defineConfig({
   },
   build: { format: 'file' },
   output: 'static',
-  // The contact API accepts at most 32 KB; cap every request body well below
-  // the adapter's 1 GB default so oversized uploads are cut off while streaming.
-  adapter: node({ mode: 'standalone', staticHeaders: true, bodySizeLimit: 64 * 1024 }),
+  // Static pages + /api/contact as a Vercel Function. staticHeaders emits each
+  // prerendered page's CSP (with script hashes) as a response header; see
+  // tools/vercel-postbuild.mjs for the 404 fallback. The request body cap the
+  // Node adapter had (bodySizeLimit) is enforced in src/pages/api/contact.ts.
+  adapter: vercel({ staticHeaders: true }),
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   image: {
     layout: 'constrained',
@@ -47,13 +51,14 @@ export default defineConfig({
     checkOrigin: true,
     /*
      * Hosts whose Host / X-Forwarded-Proto headers Astro trusts to build the
-     * request URL. Without them every request behind Render's proxy looks like
+     * request URL. Without them every request behind Vercel's proxy looks like
      * http://localhost, so the Origin checks reject the contact form.
+     * *.vercel.app covers the preview and production deployment URLs.
      */
     allowedDomains: [
       { protocol: 'https', hostname: 'bhyron.com' },
       { protocol: 'https', hostname: 'www.bhyron.com' },
-      { protocol: 'https', hostname: '*.onrender.com' },
+      { protocol: 'https', hostname: '*.vercel.app' },
     ],
     csp: {
       directives: [

@@ -8,16 +8,14 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
-    "preview": "node ./server.mjs",
-    "start": "node ./server.mjs",
+    "build": "astro check && astro build && node tools/vercel-postbuild.mjs",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
+    "@astrojs/vercel": "^12.0.1",
     "@tailwindcss/vite": "^4.3.3",
     "astro": "^7.5.1",
     "sharp": "^0.35.5",

@@ -22,13 +22,12 @@ npm run dev            # http://localhost:4321
 | Script                                 | Qué hace                                                                       |
 | -------------------------------------- | ------------------------------------------------------------------------------ |
 | `npm run dev`                          | Servidor de desarrollo con recarga en caliente                                 |
-| `npm run build`                        | `astro check` (tipos) + build de producción en `dist/`                         |
-| `npm start` / `npm run preview`        | Sirve el build con `server.mjs` (headers de seguridad + redirects)             |
+| `npm run build`                        | `astro check` (tipos) + build para Vercel en `.vercel/output/`                 |
 | `npm run lint`                         | ESLint (TypeScript + Astro)                                                    |
 | `npm run format` / `format:check`      | Prettier (con orden de clases de Tailwind)                                     |
 | `node tools/generate-brand-assets.mjs` | Regenera `public/og-image.jpg`, `public/favicon.ico` y `public/apple-icon.png` |
 
-> La CSP no se aplica en `npm run dev` (limitación de Vite). Para probarla: `npm run build && npm start`.
+> La CSP no se aplica en `npm run dev` (limitación de Vite). Se aplica en los deploys de Vercel (también en los de preview).
 >
 > Astro 7 permite un solo `astro dev` por proyecto; para levantar un segundo usá
 > `VITE_CACHE_DIR=node_modules/.vite-2 npx astro dev --port 4322 --ignore-lock`.
@@ -53,8 +52,7 @@ con `astro:env` y el esquema está declarado en `astro.config.mjs`.
 
 ```
 ├── public/                  Archivos servidos tal cual (fuentes WOFF2, favicon, og-image, frames de la promo)
-├── server.mjs               Servidor de producción: headers de seguridad, 301 canónicos, caché
-├── render.yaml              Blueprint de Render
+├── vercel.json              Config de Vercel: headers de seguridad, caché, URLs limpias
 ├── tools/                   Scripts de mantenimiento (comparación visual, assets de marca)
 └── src/
     ├── assets/images/       Imágenes optimizadas por astro:assets (AVIF/WebP + srcset)
@@ -108,39 +106,56 @@ convierte a AVIF/WebP con `width`/`height` explícitos y `srcset`.
 5. Envío por Resend; responde `{ ticket }`. Sin JavaScript, el formulario clásico funciona con un POST
    normal y redirección.
 
-> El rate limit en memoria es correcto para una sola instancia (el plan actual de Render). Si se escala
-> a varias instancias, moverlo a Redis/Upstash.
+> En Vercel el rate limit en memoria no se comparte entre instancias de la función: solo frena ráfagas
+> contra una instancia caliente. Con el tráfico actual alcanza junto con el honeypot; la mejora es
+> activar Turnstile (o mover el límite a Upstash Redis).
 
 ## Seguridad
 
 - **CSP por página** generada por Astro con hashes SHA-256 de cada script (sin `unsafe-inline` en
   `script-src`); se envía como header HTTP. Incluye `frame-ancestors 'none'`, `object-src 'none'`,
   `base-uri 'self'`, `form-action 'self'`. Turnstile se agrega solo si está configurado.
-- `server.mjs` agrega `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`,
+- `vercel.json` agrega `Strict-Transport-Security`, `X-Content-Type-Options`, `X-Frame-Options`,
   `Referrer-Policy`, `Permissions-Policy` y `Cross-Origin-Opener-Policy` a todas las respuestas.
 - Sin dependencias de runtime de terceros en el cliente (ni React, ni GSAP, ni analytics).
 - `npm audit`: 0 vulnerabilidades.
 
-## Deploy (Render)
+## Deploy (Vercel)
 
-El repo incluye [`render.yaml`](render.yaml):
+El sitio se despliega en Vercel con `@astrojs/vercel`: las páginas son estáticas y `/api/contact` y
+`/contacto/enviado` corren como una Vercel Function.
 
-1. En Render: **New → Blueprint** y elegí este repositorio (o un Web Service Node con
-   build `npm ci && npm run build` y start `npm start`).
-2. Cargá las variables secretas en el dashboard (`RESEND_API_KEY`, `CONTACT_TO_EMAIL`,
-   `CONTACT_FROM_EMAIL` y, si usás Turnstile, sus dos claves).
-3. Apuntá el dominio definitivo y poné ese origen en `SITE_URL`.
+1. En Vercel: **Add New → Project**, importá este repositorio. El framework se detecta como Astro;
+   el comando de build sale de [`vercel.json`](vercel.json) (`npm run build`).
+2. Cargá las variables de entorno (ver tabla de arriba) en **Settings → Environment Variables**, para
+   _Production_ y _Preview_: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` y,
+   si usás Turnstile, `PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`. `SITE_URL` y
+   `PUBLIC_TURNSTILE_SITE_KEY` se leen al compilar: si cambian, hay que volver a desplegar.
+3. En **Settings → Domains** agregá `bhyron.com` y `www.bhyron.com` (uno redirige al otro).
 
-> ⚠️ El dominio canónico es `https://bhyron.com`. Registralo y apuntalo a Render antes de publicar;
+Qué hace cada pieza:
+
+- **`astro.config.mjs`**: adaptador, redirecciones de URLs viejas (301), `allowedDomains`
+  (`bhyron.com`, `www.bhyron.com`, `*.vercel.app`) y la CSP.
+- **`vercel.json`**: headers de seguridad para todas las respuestas, CSP de respaldo para la API y los
+  archivos estáticos, caché (`/fonts/` un año, `/videos/` e íconos un día; `/_astro/` un año
+  `immutable` lo pone el adaptador) y normalización de URLs: `cleanUrls` (`.html` e `/index` → URL
+  limpia) y `trailingSlash: false` (barra final → sin barra).
+- **`tools/vercel-postbuild.mjs`**: corre después de `astro build` y copia la CSP de la página 404 a
+  la ruta que sirve el 404 para URLs desconocidas, así ninguna página sale sin CSP.
+
+Para probar el build: `npm run build` genera `.vercel/output/` (la configuración de rutas y headers
+queda en `.vercel/output/config.json`). `vercel build` hace lo mismo pero necesita el proyecto
+vinculado (`vercel link`) y, en Windows, permisos para crear symlinks (modo desarrollador).
+
+> ⚠️ El dominio canónico es `https://bhyron.com`. Registralo y apuntalo a Vercel antes de publicar;
 > si no, Google no consolida el posicionamiento en ninguna URL.
-
-Cualquier otro host Node sirve igual (`npm run build && node server.mjs`, respeta `PORT` y `HOST`).
 
 ## Pendientes que dependen de vos
 
 Contenido heredado del sitio original que es placeholder o requiere una decisión:
 
-- **Dominio**: registrar `bhyron.com` y apuntarlo a Render (`SITE_URL` ya lo usa).
+- **Dominio**: registrar `bhyron.com` y apuntarlo a Vercel (`SITE_URL` ya lo usa).
 - **Email público**: `[EMAIL]` (en `src/data/site.ts` y en los textos legales) es un placeholder.
 - **Link de agenda**: los formularios ofrecen "Book a call" a `cal.com/your-studio/intro` (placeholder, en `src/content/contact/contact.yaml`).
 - **Live preview del demo admin**: abre `flux-theme.online` (sitio externo) en una pestaña nueva — decidir si se mantiene.

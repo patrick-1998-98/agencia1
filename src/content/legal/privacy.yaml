@@ -20,7 +20,7 @@ sections:
     body: 'Para operar el sitio usamos estos proveedores, que tratan tus datos solo por cuenta nuestra y para la tarea indicada:'
     items:
       - Resend — envía a nuestro equipo los mensajes del formulario de contacto
-      - Render — aloja el sitio web
+      - Vercel — aloja el sitio web
   - heading: Tus derechos
     body: Puedes pedirnos en cualquier momento acceder, corregir o eliminar los datos que tenemos sobre ti. Escríbenos a [EMAIL] y te respondemos dentro de los 30 días.
   - heading: Cambios

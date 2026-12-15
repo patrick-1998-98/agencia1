@@ -1,6 +1,8 @@
 /**
- * In-memory sliding-window rate limiter. Fine for a single Render instance;
- * swap for a shared store (Redis/KV) if the service is scaled horizontally.
+ * In-memory sliding-window rate limiter. On Vercel each function instance has
+ * its own memory, so this only slows down bursts that hit a warm instance; the
+ * honeypot and Turnstile (when enabled) are the real spam defence. Swap for a
+ * shared store (Upstash Redis) if that stops being enough.
  */
 export interface RateLimitResult {
   ok: boolean;
@@ -47,22 +49,19 @@ export function createRateLimiter({
 }
 
 /**
- * Client IP behind Render's proxy. Render appends the real client address as
- * the right-most X-Forwarded-For entry, so we count `trustedHops` from the
- * right; anything further left is client-controlled and ignored.
+ * Client IP on Vercel. The edge sets `x-real-ip` and overwrites
+ * `x-forwarded-for` with the client address (it does not append to a value the
+ * client sent), so the first entry is trustworthy there. Prefer `x-real-ip`.
  */
-export function clientIp(
-  forwardedFor: string | null,
-  fallback: string | undefined,
-  trustedHops = 1,
-): string {
-  if (forwardedFor && trustedHops > 0) {
-    const parts = forwardedFor
-      .split(',')
-      .map((p) => p.trim())
-      .filter(Boolean);
-    const ip = parts[parts.length - trustedHops];
+export function clientIp(headers: Headers, fallback?: string): string {
+  const candidates = [
+    headers.get('x-real-ip'),
+    headers.get('x-forwarded-for')?.split(',')[0],
+    fallback,
+  ];
+  for (const value of candidates) {
+    const ip = value?.trim();
     if (ip && ip.length <= 64) return ip;
   }
-  return fallback ?? 'unknown';
+  return 'unknown';
 }
