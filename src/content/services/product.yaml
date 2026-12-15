@@ -4,6 +4,10 @@ summary: CRMs, paneles de gestión y tableros adaptados a cómo trabaja tu empre
 intro: Trabajo de producto de punta a punta — investigación, flujos y UI fiel al detalle, con un equipo front-end que lo lleva a producción. Nos sumamos a tu equipo de ingeniería o nos encargamos de todo el stack.
 tags: [CRM, Paneles, ERP]
 image: ../../assets/images/services/product.jpg
+card:
+  title: Software a medida
+  description: CRMs, paneles de gestión y tableros adaptados a cómo trabaja tu empresa, conectados a tu ERP.
+  chips: [CRM, Paneles, ERP]
 deliverables:
   - Descubrimiento e investigación UX
   - Flujos, wireframes y prototipos

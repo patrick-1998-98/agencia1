@@ -4,6 +4,11 @@ summary: Conectamos tus herramientas y eliminamos tareas repetitivas como presup
 intro: Identificamos mejoras en el flujo de trabajo de tu empresa y, a partir de ese análisis, diseñamos automatizaciones con inteligencia artificial que hacen tu operación más eficiente y medible.
 tags: [Automatización, Integraciones, Flujos]
 image: ../../assets/images/services/web.jpg
+card:
+  title: Automatización de procesos con IA
+  description: Eliminamos tareas repetitivas y conectamos tus herramientas para que tu equipo se enfoque en lo importante.
+  chips: [Integraciones, Agentes IA]
+  badge: IA
 deliverables:
   - Diagnóstico de procesos y plan de mejoras priorizado
   - Integración entre tus sistemas y herramientas

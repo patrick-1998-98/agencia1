@@ -17,6 +17,16 @@ const serviceCollection = defineCollection({
       intro: z.string(),
       tags: z.array(z.string()),
       image: image(),
+      /** Home "Lo que construimos" card on mobile (stacked cards). */
+      card: z
+        .object({
+          title: z.string(),
+          description: z.string(),
+          chips: z.array(z.string()),
+          /** Small label in the top-right corner, e.g. "IA". */
+          badge: z.string().optional(),
+        })
+        .optional(),
       deliverables: z.array(z.string()),
       process: z.array(z.object({ step: z.string(), description: z.string() })),
     }),
