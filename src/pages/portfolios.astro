@@ -14,12 +14,15 @@ const highlights = (await getEntry('portfolioPage', 'highlights'))!.data;
 ---
 
 <BaseLayout title={page.seo.title} description={page.seo.description}>
-  <PageHero {...page.hero} />
+  <PageHero {...page.hero} mobileSimple />
   <ToolsMarquee label={tools.label ?? ''} items={tools.items ?? []} />
   <PortfolioCarousel
     eyebrow={carousel.eyebrow}
     title={carousel.title}
     description={carousel.description}
+    mobileCards
+    mobileFirst="bamboostudio"
+    mobileDots
   />
   <HighlightCards
     eyebrow={highlights.eyebrow ?? ''}
