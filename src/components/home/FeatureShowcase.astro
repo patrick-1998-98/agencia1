@@ -7,9 +7,17 @@ import BrandMark from './BrandMark.astro';
 interface Props {
   header: SectionData<'header'>;
   showcase: SectionData<'showcase'>;
+  /**
+   * Which cells show below 768 px. 'chat' (home): only the chat, whose title
+   * and text replace the section header. 'chat-code' (/beneficios): the chat
+   * and "from chaos to a system", each with its own title, under the section
+   * header. Desktop is the same either way.
+   */
+  mobileCells?: 'chat' | 'chat-code';
 }
 
-const { header, showcase } = Astro.props;
+const { header, showcase, mobileCells = 'chat' } = Astro.props;
+const chatOnly = mobileCells === 'chat';
 const { team, brief, handoff, code, stack } = showcase.cells;
 
 /** Orbit slots (top, right, bottom, left, then diagonals) for the integrations cell. */
@@ -28,6 +36,7 @@ const tilt = ['-rotate-3', 'rotate-2 translate-x-3', '-rotate-1 -translate-x-1']
 const cell = 'flex flex-col border-b border-r border-dashed border-border bg-card p-6 md:p-8';
 /** Below 768 px only the chat block is shown; the other cells are hidden. */
 const desktopCell = `${cell} max-md:hidden`;
+const codeCell = chatOnly ? desktopCell : cell;
 const tile = 'grid place-items-center border border-border bg-card shadow-sm';
 ---
 
@@ -36,20 +45,28 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
   eyebrow={header.eyebrow}
   title={header.title}
   description={header.description}
-  headerClass="max-md:hidden"
+  headerClass={chatOnly ? 'max-md:hidden' : undefined}
 >
   {/* Mobile header: the chat block's title and text lead the section. */}
-  <div class="mb-8 flex flex-col items-center gap-4 text-center md:hidden">
-    {header.eyebrow && (
-      <span class="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
-        {header.eyebrow}
-      </span>
-    )}
-    <h2 class="max-w-3xl text-3xl font-medium tracking-tight">{brief.title}</h2>
-    <p class="max-w-2xl text-base text-muted-foreground">{brief.description}</p>
-  </div>
+  {chatOnly && (
+    <div class="mb-8 flex flex-col items-center gap-4 text-center md:hidden">
+      {header.eyebrow && (
+        <span class="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+          {header.eyebrow}
+        </span>
+      )}
+      <h2 class="max-w-3xl text-3xl font-medium tracking-tight">{brief.title}</h2>
+      <p class="max-w-2xl text-base text-muted-foreground">{brief.description}</p>
+    </div>
+  )}
 
-  <div class="md:border-t md:border-l md:border-dashed md:border-border">
+  <div
+    class:list={[
+      chatOnly
+        ? 'md:border-t md:border-l md:border-dashed md:border-border'
+        : 'border-t border-l border-dashed border-border',
+    ]}
+  >
     <div class="grid md:grid-cols-3" data-reveal-stagger="0.08" data-reveal-y="24">
       <!-- One team -->
       <div class={desktopCell}>
@@ -87,14 +104,30 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- Starts with a conversation (chat) -->
-      <div class="flex flex-col md:row-span-2 md:border-r md:border-b md:border-dashed md:border-border md:bg-card md:p-8">
-        <h3 class="text-xl font-medium tracking-tight text-foreground max-md:hidden">
+      <div
+        class:list={[
+          chatOnly
+            ? 'flex flex-col md:row-span-2 md:border-r md:border-b md:border-dashed md:border-border md:bg-card md:p-8'
+            : `${cell} md:row-span-2`,
+        ]}
+      >
+        <h3
+          class:list={[
+            'text-xl font-medium tracking-tight text-foreground',
+            chatOnly && 'max-md:hidden',
+          ]}
+        >
           {brief.title}
         </h3>
-        <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground max-md:hidden">
+        <p
+          class:list={[
+            'mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground',
+            chatOnly && 'max-md:hidden',
+          ]}
+        >
           {brief.description}
         </p>
-        <div class="flex-1 md:mt-6">
+        <div class:list={['flex-1', chatOnly ? 'md:mt-6' : 'mt-6']}>
           <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background md:min-h-[420px]">
             <div class="flex items-center gap-2.5 border-b border-border px-4 py-3 max-md:bg-card">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background">
@@ -195,7 +228,7 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- From chaos to a system in production -->
-      <div class={desktopCell}>
+      <div class={codeCell}>
         <h3 class="text-xl font-medium tracking-tight text-foreground">{code.title}</h3>
         <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
           {code.description}

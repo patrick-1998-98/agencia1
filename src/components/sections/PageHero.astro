@@ -41,10 +41,7 @@ const corner = 'absolute h-5 w-5 border-white/40';
 ---
 
 <div class="px-4 pt-4">
-  <div
-    class="hero relative mx-auto max-w-360 overflow-hidden rounded-[2.5rem] bg-hero-bg"
-    data-hero
-  >
+  <div class="hero relative mx-auto max-w-360 overflow-hidden rounded-[2.5rem] bg-hero-bg">
     <div class:list={['absolute inset-0', !isHome && 'hero-bg']}>
       <Image
         src={background}
@@ -119,7 +116,6 @@ const corner = 'absolute h-5 w-5 border-white/40';
             <a
               href={mobileActions.primary.href}
               class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-sm font-medium text-black"
-              data-hero-cta
             >
               {mobileActions.primary.label}
               <Icon name="arrow-right" class="h-4 w-4" />

@@ -12,10 +12,10 @@ cells:
   brief:
     title: Empieza con una conversación
     description: Cuéntanos qué te frena. Antes de proponerte nada, analizamos cómo trabaja tu empresa y te decimos qué conviene hacer, y qué no.
-    studio: Bhyron Studio
+    studio: Bhyron
     status: Responde en un día
     request:
-      text: Llevamos los pedidos en Excel y WhatsApp, facturamos a mano y nunca sabemos bien cómo vamos. ¿Nos podéis ayudar?
+      text: Llevamos los pedidos en Excel y WhatsApp, facturamos a mano y nunca sabemos bien cómo vamos. ¿Nos pueden ayudar?
       time: Mar 9:14
     reply: 'Claro. Primero hacemos un diagnóstico; esto es lo que encontramos:'
     plan:

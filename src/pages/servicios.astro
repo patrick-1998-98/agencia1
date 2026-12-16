@@ -7,7 +7,6 @@ import CtaBanner from '@/components/sections/CtaBanner.astro';
 import Pricing from '@/components/services/Pricing.astro';
 import RoiCalculator from '@/components/services/RoiCalculator.astro';
 import AiCompare from '@/components/services/AiCompare.astro';
-import MobileStickyCta from '@/components/sections/MobileStickyCta.astro';
 import { getSection } from '@/lib/sections';
 
 const page = await getEntry('pages', 'services');
@@ -29,5 +28,4 @@ const [services, pricing, roiCalculator, aiCompare] = await Promise.all([
   <RoiCalculator content={roiCalculator} />
   <AiCompare content={aiCompare} />
   {cta && <CtaBanner {...cta} />}
-  {cta && <MobileStickyCta slot="fixed" label={cta.primary.label} href={cta.primary.href} />}
 </BaseLayout>

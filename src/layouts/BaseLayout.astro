@@ -59,12 +59,6 @@ Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(bootScript).di
       </main>
     </div>
     <Footer />
-    {/*
-     * Fixed-position UI (e.g. the home's mobile CTA bar). It lives outside
-     * .page-content, whose entrance animation leaves a transform that would
-     * make position: fixed relative to it instead of the viewport.
-     */}
-    <slot name="fixed" />
     <script>
       import { initReveal } from '@/scripts/reveal';
       initReveal();
