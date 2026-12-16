@@ -47,6 +47,15 @@ const sections = defineCollection({
         stackTitle: z.string().default('Nuestro stack'),
         /** Optional line under the tool pills. */
         stackNote: z.string().optional(),
+        /** Below 768 px the bento is replaced by these steps and facts. */
+        mobile: z
+          .object({
+            steps: z.array(
+              z.object({ title: z.string(), meta: z.string().optional(), description: z.string() }),
+            ),
+            facts: z.array(z.object({ value: z.string(), label: z.string() })),
+          })
+          .optional(),
       }),
       z.object({
         type: z.literal('showcase'),
@@ -125,6 +134,13 @@ const sections = defineCollection({
           caption: z.string(),
         }),
         closing: z.object({ lead: z.string(), rest: z.string() }),
+        /** Below 768 px the diagrams are replaced by a two-column comparison. */
+        mobile: z
+          .object({
+            individual: z.object({ label: z.string(), points: z.array(z.string()) }),
+            company: z.object({ label: z.string(), points: z.array(z.string()) }),
+          })
+          .optional(),
       }),
       z.object({
         type: z.literal('quote'),

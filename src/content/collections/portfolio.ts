@@ -35,6 +35,8 @@ const projects = defineCollection({
       year: z.number().int(),
       role: z.string(),
       description: z.string(),
+      /** One-line summary for compact cards (home on mobile). Falls back to description. */
+      summary: z.string().optional(),
       /** Lead visual: shown in the carousel and at the top of the case study. */
       cover: media,
       gallery: z.array(media).default([]),

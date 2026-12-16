@@ -16,3 +16,10 @@ company:
 closing:
   lead: Las personas cambian.
   rest: El conocimiento tiene que quedarse en la empresa.
+mobile:
+  individual:
+    label: Individual
+    points: [No integrada, No escala, Impacto marginal, Conocimiento local]
+  company:
+    label: Empresarial
+    points: [Integrada, Escala, Alto impacto, Conocimiento global]

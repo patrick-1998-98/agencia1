@@ -42,6 +42,8 @@ const pages = defineCollection({
         trust: z.string().optional(),
         background: image(),
         thumbnail: image().optional(),
+        /** Full-width buttons under the description, shown below 768 px only. */
+        mobileActions: z.object({ primary: link, secondary: link.optional() }).optional(),
       }),
       cta: z
         .object({

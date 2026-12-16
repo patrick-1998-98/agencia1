@@ -13,9 +13,14 @@ interface Props {
   eyebrow?: string | undefined;
   title?: string | undefined;
   description?: string | undefined;
+  /**
+   * Below 768 px, replace the 3D ring with plain cards that scroll
+   * horizontally (scroll-snap) when there is more than one project.
+   */
+  mobileCards?: boolean;
 }
 
-const { eyebrow, title, description } = Astro.props;
+const { eyebrow, title, description, mobileCards = false } = Astro.props;
 
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
 const count = projects.length;
@@ -39,8 +44,50 @@ const count = projects.length;
       </p>
     )}
 
+    {mobileCards && (
+      <div class="-mx-6 mt-8 md:hidden">
+        <ul
+          class="mobile-cards flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2"
+          aria-label="Casos de estudio"
+        >
+          {projects.map((project) => (
+            <li class:list={['shrink-0 snap-start', count > 1 ? 'w-[85%]' : 'w-full']}>
+              <a
+                href={`/portfolios/${project.id}`}
+                class="block h-full overflow-hidden rounded-3xl border border-border bg-card"
+              >
+                <div class="relative aspect-[16/10] overflow-hidden bg-muted">
+                  <MediaFrame
+                    media={project.data.cover}
+                    alt=""
+                    widths={[400, 800]}
+                    sizes="85vw"
+                    class="absolute inset-0 block h-full w-full object-cover"
+                  />
+                </div>
+                <div class="p-5">
+                  <p class="text-[10px] tracking-label text-muted-foreground uppercase">
+                    {project.data.category}
+                  </p>
+                  <h3 class="mt-2 text-xl leading-tight font-medium tracking-tight text-foreground">
+                    {project.data.title}
+                  </h3>
+                  <p class="mt-1.5 line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                    {project.data.summary ?? project.data.description}
+                  </p>
+                  <span class="mt-4 inline-block border-b border-foreground pb-px text-sm font-medium text-foreground">
+                    Ver caso completo
+                  </span>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )}
+
     <div
-      class="carousel-stage relative mt-12 select-none"
+      class:list={['carousel-stage relative mt-12 select-none', mobileCards && 'max-md:hidden']}
       role="group"
       aria-roledescription="carrusel"
       aria-label="Casos de estudio: arrastrá o usá las flechas del teclado para girar"
@@ -77,7 +124,10 @@ const count = projects.length;
     </div>
 
     <p
-      class="mt-6 text-center text-xs tracking-eyebrow text-muted-foreground uppercase"
+      class:list={[
+        'mt-6 text-center text-xs tracking-eyebrow text-muted-foreground uppercase',
+        mobileCards && 'max-md:hidden',
+      ]}
       aria-hidden="true"
     >
       Arrastrá para girar
@@ -100,6 +150,13 @@ const count = projects.length;
     syntax: '<number>';
     inherits: false;
     initial-value: 1;
+  }
+
+  .mobile-cards {
+    scrollbar-width: none;
+  }
+  .mobile-cards::-webkit-scrollbar {
+    display: none;
   }
 
   /* The wrapper is the size container, so the stage can size itself from its width. */

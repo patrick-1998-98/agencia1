@@ -6,9 +6,12 @@ hero:
   title: Sistemas para que tu empresa crezca
   description: 'Primero entendemos tu negocio. Después construimos lo que necesita: auditoría de procesos, automatización, software a medida y webs que generan clientes.'
   background: ../../assets/images/hero-helmet-1.png
+  mobileActions:
+    primary: { label: Solicitar diagnóstico, href: /contacto }
+    secondary: { label: Ver servicios, href: /servicios }
 cta:
   eyebrow: Empieza con un diagnóstico
   title: Sientes que tu empresa podría funcionar mejor? Hablemos.
   description: 'No hace falta que tengas claro qué necesitas: para eso está el diagnóstico. Cuéntanos cómo trabajan hoy y te decimos por dónde empezar.'
-  primary: { label: Contactanos, href: /contacto }
-  secondary: { label: Ver trabajos, href: /portfolios }
+  primary: { label: Solicitar diagnóstico, href: /contacto }
+  secondary: { label: Ver proyectos, href: /portfolios }

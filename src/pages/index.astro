@@ -10,6 +10,8 @@ import ProcessSteps from '@/components/home/ProcessSteps.astro';
 import FeatureShowcase from '@/components/home/FeatureShowcase.astro';
 import ProductivityCompare from '@/components/home/ProductivityCompare.astro';
 import Testimonials from '@/components/home/Testimonials.astro';
+import ToolsList from '@/components/home/ToolsList.astro';
+import MobileStickyCta from '@/components/home/MobileStickyCta.astro';
 import { getSection } from '@/lib/sections';
 
 /*
@@ -41,8 +43,17 @@ const [stats, services, process, showcaseHeader, showcase, productivity, testimo
   <ServicesGrid header={services} />
   <ProcessSteps process={process} />
   <FeatureShowcase header={showcaseHeader} showcase={showcase} />
-  <PortfolioCarousel eyebrow="Trabajos destacados" title="Proyectos recientes" />
+  <PortfolioCarousel eyebrow="Trabajos destacados" title="Proyectos recientes" mobileCards />
   <ProductivityCompare content={productivity} />
   {SHOW_TESTIMONIALS && <Testimonials header={testimonials} />}
+  {/* Mobile only: the bento's tool list becomes its own section. */}
+  <ToolsList title={process.stackTitle} tools={process.stack} />
   {cta && <CtaBanner {...cta} />}
+  {hero.mobileActions && (
+    <MobileStickyCta
+      slot="fixed"
+      label={hero.mobileActions.primary.label}
+      href={hero.mobileActions.primary.href}
+    />
+  )}
 </BaseLayout>

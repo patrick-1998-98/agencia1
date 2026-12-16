@@ -1,0 +1,27 @@
+---
+/**
+ * "Trabajamos con" as its own section on mobile (< 768 px), before the final
+ * CTA. On desktop the same list lives inside the process bento.
+ */
+interface Props {
+  title: string;
+  tools: string[];
+}
+
+const { title, tools } = Astro.props;
+---
+
+<section class="px-6 pt-4 pb-8 md:hidden" aria-label={title}>
+  <div class="flex flex-col items-center gap-5" data-reveal data-reveal-y="20">
+    <span class="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+      {title}
+    </span>
+    <ul class="flex flex-wrap justify-center gap-2">
+      {tools.map((tool) => (
+        <li class="rounded-full border border-border bg-card px-3 py-1.5 text-sm font-medium text-foreground">
+          {tool}
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

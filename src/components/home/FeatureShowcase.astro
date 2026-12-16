@@ -26,6 +26,8 @@ const orbit = stack.tools
   .map((tool, i) => ({ ...tool, ...orbitSlots[i] }));
 const tilt = ['-rotate-3', 'rotate-2 translate-x-3', '-rotate-1 -translate-x-1'];
 const cell = 'flex flex-col border-b border-r border-dashed border-border bg-card p-6 md:p-8';
+/** Below 768 px only the chat block is shown; the other cells are hidden. */
+const desktopCell = `${cell} max-md:hidden`;
 const tile = 'grid place-items-center border border-border bg-card shadow-sm';
 ---
 
@@ -34,11 +36,23 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
   eyebrow={header.eyebrow}
   title={header.title}
   description={header.description}
+  headerClass="max-md:hidden"
 >
-  <div class="border-t border-l border-dashed border-border">
+  {/* Mobile header: the chat block's title and text lead the section. */}
+  <div class="mb-8 flex flex-col items-center gap-4 text-center md:hidden">
+    {header.eyebrow && (
+      <span class="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+        {header.eyebrow}
+      </span>
+    )}
+    <h2 class="max-w-3xl text-3xl font-medium tracking-tight">{brief.title}</h2>
+    <p class="max-w-2xl text-base text-muted-foreground">{brief.description}</p>
+  </div>
+
+  <div class="md:border-t md:border-l md:border-dashed md:border-border">
     <div class="grid md:grid-cols-3" data-reveal-stagger="0.08" data-reveal-y="24">
       <!-- One team -->
-      <div class={cell}>
+      <div class={desktopCell}>
         <h3 class="text-xl font-medium tracking-tight text-foreground">{team.title}</h3>
         <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
           {team.description}
@@ -73,14 +87,16 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- Starts with a conversation (chat) -->
-      <div class={`${cell} md:row-span-2`}>
-        <h3 class="text-xl font-medium tracking-tight text-foreground">{brief.title}</h3>
-        <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
+      <div class="flex flex-col md:row-span-2 md:border-r md:border-b md:border-dashed md:border-border md:bg-card md:p-8">
+        <h3 class="text-xl font-medium tracking-tight text-foreground max-md:hidden">
+          {brief.title}
+        </h3>
+        <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground max-md:hidden">
           {brief.description}
         </p>
-        <div class="mt-6 flex-1">
-          <div class="flex h-full min-h-[420px] flex-col overflow-hidden rounded-2xl border border-border bg-background">
-            <div class="flex items-center gap-2.5 border-b border-border px-4 py-3">
+        <div class="flex-1 md:mt-6">
+          <div class="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-background md:min-h-[420px]">
+            <div class="flex items-center gap-2.5 border-b border-border px-4 py-3 max-md:bg-card">
               <span class="grid h-8 w-8 place-items-center rounded-full bg-foreground text-background">
                 <BrandMark class="h-3.5 w-3.5" />
               </span>
@@ -151,7 +167,7 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- Handoff kit -->
-      <div class={cell}>
+      <div class={desktopCell}>
         <h3 class="text-xl font-medium tracking-tight text-foreground">{handoff.title}</h3>
         <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
           {handoff.description}
@@ -179,7 +195,7 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- From chaos to a system in production -->
-      <div class={cell}>
+      <div class={desktopCell}>
         <h3 class="text-xl font-medium tracking-tight text-foreground">{code.title}</h3>
         <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
           {code.description}
@@ -235,7 +251,7 @@ const tile = 'grid place-items-center border border-border bg-card shadow-sm';
       </div>
 
       <!-- Stack orbit -->
-      <div class={cell}>
+      <div class={desktopCell}>
         <h3 class="text-xl font-medium tracking-tight text-foreground">{stack.title}</h3>
         <p class="mt-2 max-w-[46ch] text-sm leading-relaxed text-muted-foreground">
           {stack.description}

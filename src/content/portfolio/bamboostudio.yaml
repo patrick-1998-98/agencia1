@@ -5,6 +5,7 @@ client: BambooStudio
 year: 2026
 role: 'Diagnóstico de procesos, e-commerce, software de gestión, integraciones e IA'
 description: 'BambooStudio vende pisos, revestimientos y mobiliario de bambú en tiendas físicas, online y en retail. Construimos su tienda online y, detrás de ella, el sistema con el que gestiona el negocio: presupuestos, pedidos, compras a proveedores, CRM, facturación conectada a su ERP y un panel con los números para decidir. Además, un asistente de ventas con IA atiende a los clientes con el catálogo real.'
+summary: 'E-commerce y sistema de gestión: pedidos, presupuestos, CRM y facturación conectada.'
 cover:
   image: ../../assets/images/portfolio/bamboostudio-cover.png
   video: /videos/bamboostudio.mp4

@@ -30,3 +30,16 @@ stack:
   - React
   - Make
   - Vercel
+mobile:
+  steps:
+    - title: Diagnóstico
+      meta: 1–2 semanas
+      description: Analizamos procesos y herramientas, y te decimos qué ordenar, automatizar o dejar como está.
+    - title: Implementación
+      meta: por fases
+      description: Construimos empezando por lo de mayor impacto, con un objetivo medible en cada fase.
+    - title: Seguimiento
+      description: Medimos resultados y seguimos mejorando el sistema con tu equipo.
+  facts:
+    - { value: 100%, label: de los proyectos empiezan con un diagnóstico }
+    - { value: '1', label: único interlocutor de principio a fin }

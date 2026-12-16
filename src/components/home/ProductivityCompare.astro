@@ -20,7 +20,7 @@ interface Props {
   content: SectionData<'productivity'>;
 }
 
-const { header, individual, company, closing } = Astro.props.content;
+const { header, individual, company, closing, mobile } = Astro.props.content;
 
 /* ---- Diagram geometry (viewBox 0 0 480 330) ---------------------------- */
 const W = 480;
@@ -132,7 +132,53 @@ const captionAt = (x: number, y: number) => ({
   title={header.title}
   description={header.description}
 >
-  <div class="border-t border-l border-dashed border-border" data-productivity>
+  {/* Mobile (< 768 px): side-by-side comparison instead of the diagrams. */}
+  {mobile && (
+    <div
+      class="grid grid-cols-2 overflow-hidden rounded-3xl border border-border md:hidden"
+      data-reveal
+      data-reveal-y="24"
+    >
+      <div class="bg-card p-4">
+        <p class={`${label} text-muted-foreground`}>{mobile.individual.label}</p>
+        <ul class="mt-3">
+          {mobile.individual.points.map((point) => (
+            <li class="flex items-start gap-2 border-t border-border py-2 text-sm leading-snug text-foreground">
+              <svg
+                viewBox="0 0 12 12"
+                class="mt-1 h-2.5 w-2.5 shrink-0 text-muted-foreground"
+                aria-hidden="true"
+              >
+                <path
+                  d="M3 3l6 6M9 3l-6 6"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                />
+              </svg>
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="bg-foreground p-4 text-background">
+        <p class={`${label} text-background/60`}>{mobile.company.label}</p>
+        <ul class="mt-3">
+          {mobile.company.points.map((point) => (
+            <li class="flex items-start gap-2 border-t border-background/15 py-2 text-sm leading-snug">
+              <Icon name="check" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-background/70" />
+              {point}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  )}
+
+  <div
+    class:list={['border-t border-l border-dashed border-border', mobile && 'max-md:hidden']}
+    data-productivity
+  >
     <div class="grid md:grid-cols-2" data-reveal-stagger="0.08" data-reveal-y="24">
       <!-- Individual -->
       <div class="flex flex-col border-r border-b border-dashed border-border bg-card p-6 md:p-8">

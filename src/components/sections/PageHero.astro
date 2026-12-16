@@ -1,6 +1,12 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import Icon from '@/components/ui/Icon.astro';
+
+interface HeroLink {
+  label: string;
+  href: string;
+}
 
 interface Props {
   eyebrow: string;
@@ -11,9 +17,11 @@ interface Props {
   background: ImageMetadata;
   /** Small square image bottom-left (inner pages). Omit for the home layout. */
   thumbnail?: ImageMetadata | undefined;
+  /** Full-width buttons under the description, below 768 px only. */
+  mobileActions?: { primary: HeroLink; secondary?: HeroLink | undefined } | undefined;
 }
 
-const { eyebrow, title, description, trust, background, thumbnail } = Astro.props;
+const { eyebrow, title, description, trust, background, thumbnail, mobileActions } = Astro.props;
 const isHome = !thumbnail;
 const corner = 'absolute h-5 w-5 border-white/40';
 ---
@@ -88,6 +96,26 @@ const corner = 'absolute h-5 w-5 border-white/40';
           </p>
           {trust && <p class="hero-trust text-sm text-white/85">{trust}</p>}
         </div>
+        {mobileActions && (
+          <div class="hero-actions flex w-full flex-col gap-3 pt-2 md:hidden">
+            <a
+              href={mobileActions.primary.href}
+              class="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white text-sm font-medium text-black"
+              data-hero-cta
+            >
+              {mobileActions.primary.label}
+              <Icon name="arrow-right" class="h-4 w-4" />
+            </a>
+            {mobileActions.secondary && (
+              <a
+                href={mobileActions.secondary.href}
+                class="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/40 text-sm font-medium text-white"
+              >
+                {mobileActions.secondary.label}
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </div>
   </div>
@@ -109,6 +137,10 @@ const corner = 'absolute h-5 w-5 border-white/40';
       --rise: 18px;
     }
     .hero-trust {
+      animation: hero-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.15s both;
+      --rise: 14px;
+    }
+    .hero-actions {
       animation: hero-rise 0.6s cubic-bezier(0.215, 0.61, 0.355, 1) 1.15s both;
       --rise: 14px;
     }
