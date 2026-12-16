@@ -1,38 +1,82 @@
 /**
- * Stacked service cards (home, < 768 px). Each card is position: sticky; as
- * the next one slides over it, the card behind shrinks (to scale 0.94) and
- * darkens (to brightness 0.65). This only writes a 0–1 `--cover` value per
- * card; the scale and filter are derived from it in CSS.
+ * Stacked service cards (mobile, < 768 px). Each card's <li> is
+ * position: sticky; as the next card slides over it, the card behind scales
+ * down (to 0.94) and a black overlay fades in (to opacity 0.35).
  *
- * Runs only while the stack is on screen, at most once per frame, and not at
- * all on wider screens or with prefers-reduced-motion.
+ * Only the inner [data-stack-scale] container gets a transform and only the
+ * [data-stack-dim] overlay gets an opacity, so the sticky element is never
+ * touched. Each frame reads every position first, then writes, and skips
+ * writes whose rounded value did not change.
+ *
+ * Runs only while the stack is on screen and not at all on wider screens or
+ * with prefers-reduced-motion.
  */
+const MIN_SCALE = 0.94;
+const MAX_DIM = 0.35;
+
+interface Layer {
+  item: HTMLElement;
+  scale: HTMLElement | null;
+  dim: HTMLElement | null;
+  /** Sticky `top` in px, cached (it only changes on resize). */
+  top: number;
+  lastScale: string;
+  lastDim: string;
+}
+
 export function initServiceStack(root: ParentNode = document): void {
   const stack = root.querySelector<HTMLElement>('[data-service-stack]');
   if (!stack) return;
-  const cards = [...stack.querySelectorAll<HTMLElement>('[data-stack-card]')];
-  if (cards.length < 2) return;
+  const layers: Layer[] = [...stack.querySelectorAll<HTMLElement>('[data-stack-card]')].map(
+    (item) => ({
+      item,
+      scale: item.querySelector<HTMLElement>('[data-stack-scale]'),
+      dim: item.querySelector<HTMLElement>('[data-stack-dim]'),
+      top: 0,
+      lastScale: '',
+      lastDim: '',
+    }),
+  );
+  if (layers.length < 2) return;
 
   const mobile = window.matchMedia('(max-width: 767.98px)');
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const active = () => mobile.matches && !reduced.matches;
 
   let frame = 0;
   let visible = false;
+  let topsStale = true;
 
   const update = () => {
     frame = 0;
-    for (let i = 0; i < cards.length - 1; i++) {
-      const card = cards[i]!;
-      const next = cards[i + 1]!;
-      const rect = card.getBoundingClientRect();
-      const nextTop = next.getBoundingClientRect().top;
-      // How far the next card has travelled over this one: 0 when it sits just
-      // below, 1 when it rests in its own sticky slot.
-      const resting = parseFloat(getComputedStyle(next).top) || 0;
-      const start = rect.bottom;
-      const travel = Math.max(1, start - resting);
-      const cover = Math.min(1, Math.max(0, (start - nextTop) / travel));
-      card.style.setProperty('--cover', cover.toFixed(3));
+    if (!active()) return;
+
+    // --- Read phase: layout values only, no style writes. ---
+    if (topsStale) {
+      for (const layer of layers) layer.top = parseFloat(getComputedStyle(layer.item).top) || 0;
+      topsStale = false;
+    }
+    const rects = layers.map((layer) => layer.item.getBoundingClientRect());
+
+    // --- Compute + write phase. ---
+    for (let i = 0; i < layers.length - 1; i++) {
+      const layer = layers[i]!;
+      const bottom = rects[i]!.bottom;
+      const nextTop = rects[i + 1]!.top;
+      // 0 while the next card sits below this one, 1 once it rests in its slot.
+      const travel = Math.max(1, bottom - layers[i + 1]!.top);
+      const cover = Math.min(1, Math.max(0, (bottom - nextTop) / travel));
+
+      const scale = (1 - (1 - MIN_SCALE) * cover).toFixed(3);
+      const dim = (MAX_DIM * cover).toFixed(2);
+      if (scale !== layer.lastScale && layer.scale) {
+        layer.scale.style.transform = scale === '1.000' ? '' : `scale(${scale})`;
+        layer.lastScale = scale;
+      }
+      if (dim !== layer.lastDim && layer.dim) {
+        layer.dim.style.opacity = dim === '0.00' ? '' : dim;
+        layer.lastDim = dim;
+      }
     }
   };
 
@@ -41,24 +85,33 @@ export function initServiceStack(root: ParentNode = document): void {
   };
 
   const reset = () => {
-    for (const card of cards) card.style.removeProperty('--cover');
+    for (const layer of layers) {
+      layer.scale?.style.removeProperty('transform');
+      layer.dim?.style.removeProperty('opacity');
+      layer.lastScale = '';
+      layer.lastDim = '';
+    }
   };
 
-  const active = () => mobile.matches && !reduced.matches;
-
-  const onScroll = () => {
-    if (visible && active()) schedule();
-  };
-
-  const observer = new IntersectionObserver((entries) => {
+  new IntersectionObserver((entries) => {
     visible = entries.some((entry) => entry.isIntersecting);
     if (visible && active()) schedule();
-  });
-  observer.observe(stack);
+  }).observe(stack);
 
-  const onChange = () => (active() ? schedule() : reset());
+  const onChange = () => {
+    topsStale = true;
+    if (active()) schedule();
+    else reset();
+  };
   mobile.addEventListener('change', onChange);
   reduced.addEventListener('change', onChange);
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
+  window.addEventListener('scroll', () => visible && active() && schedule(), { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      topsStale = true;
+      if (visible && active()) schedule();
+    },
+    { passive: true },
+  );
 }
