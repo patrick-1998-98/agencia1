@@ -81,8 +81,6 @@ const projects = defineCollection({
                 title: z.string(),
                 text: z.string(),
                 image: image(),
-                /** Point the slow zoom moves towards (CSS transform-origin). */
-                focus: z.string().default('50% 50%'),
               }),
             )
             .min(2),

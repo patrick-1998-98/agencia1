@@ -62,26 +62,27 @@ modules:
       title: Una tienda que vende sola
       text: Catálogo, cotizador por m² y checkout con pago online.
       image: ../../assets/images/portfolio/bamboostudio/modulo-tienda.jpg
-      focus: 78% 70%
     # Crop of the dashboard in BambooStudio-3.png.
     - label: Panel
       title: Todo el negocio en un panel
       text: Ventas, pedidos y métricas en tiempo real.
       image: ../../assets/images/portfolio/bamboostudio/modulo-panel.jpg
-      focus: 55% 25%
-    # Crop of the CRM in BambooStudio-3.png (stand-in until there is a
-    # capture of the quotes / orders screens).
-    - label: Gestión
-      title: Presupuestos y pedidos en minutos
-      text: Y la factura se genera sola en Odoo.
+    # Crop of the CRM in BambooStudio-3.png.
+    - label: CRM y gestión
+      title: Seguimiento, presupuestos y pedidos en minutos
+      text: Cada lead con seguimiento, y la factura se genera sola en Odoo.
       image: ../../assets/images/portfolio/bamboostudio/modulo-gestion.jpg
-      focus: 40% 35%
+    # Provisional: the CRM crop again, until there is a capture of the
+    # imports screen (importaciones.png).
+    - label: Importaciones
+      title: Importaciones bajo control
+      text: Qué está pagado, cuándo llega la mercadería y qué ya está reservado para clientes.
+      image: ../../assets/images/portfolio/bamboostudio/modulo-gestion.jpg
     # Live capture of bamboostudiodesign.com with the assistant open.
     - label: IA
       title: Un vendedor que no duerme
       text: Un asistente que responde con el catálogo real, a cualquier hora.
       image: ../../assets/images/portfolio/bamboostudio/modulo-asistente.jpg
-      focus: 85% 55%
 
 results:
   eyebrow: El resultado
