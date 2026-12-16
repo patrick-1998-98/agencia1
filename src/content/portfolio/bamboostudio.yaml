@@ -56,10 +56,11 @@ story:
 
 modules:
   eyebrow: Lo que construimos
-  # Captures share one ratio (~2.085:1), the laptop screen's, so they show whole.
+  # Captures are trimmed of light borders (2.05–2.1:1) and stretched to the
+  # laptop screen (1.9:1), at most ~10 %.
   items:
     # Live capture of bamboostudiodesign.com (product page with the m² quote),
-    # header joined to the title-to-total block to fit the ratio.
+    # header joined to the title-to-total block.
     - label: E-commerce
       title: Una tienda que vende sola
       text: Catálogo, cotizador por m² y checkout con pago online.
@@ -67,19 +68,19 @@ modules:
     - label: Panel
       title: Todo el negocio en un panel
       text: Ventas, pedidos y métricas en tiempo real.
-      image: ../../assets/images/portfolio/panel.png
+      image: ../../assets/images/portfolio/bamboostudio/panel.png
     - label: CRM y gestión
       title: Seguimiento, presupuestos y pedidos en minutos
       text: Cada lead con seguimiento, y la factura se genera sola en Odoo.
-      image: ../../assets/images/portfolio/crm.png
+      image: ../../assets/images/portfolio/bamboostudio/crm.png
     - label: Importaciones
       title: Importaciones bajo control
       text: Qué está pagado, cuándo llega la mercadería y qué ya está reservado para clientes.
-      image: ../../assets/images/portfolio/importaciones.png
+      image: ../../assets/images/portfolio/bamboostudio/importaciones.png
     - label: IA
       title: Un vendedor que no duerme
       text: Un asistente que responde con el catálogo real, a cualquier hora.
-      image: ../../assets/images/portfolio/asistente.png
+      image: ../../assets/images/portfolio/bamboostudio/asistente.png
 
 results:
   eyebrow: El resultado

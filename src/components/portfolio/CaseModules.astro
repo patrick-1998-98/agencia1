@@ -9,7 +9,7 @@
  *   transform is animated, never the image.
  * - As you scroll through, the active module changes: the new capture fades
  *   in while rising 12 px, the previous one fades out; the caption changes.
- * Captures always show whole (contain, never scaled). They are deferred:
+ * Captures always show whole, stretched to fill the screen (never cropped). They are deferred:
  * added only once the section is about to come in.
  * Mobile: laptop above the caption. Desktop: side by side.
  * Reduced motion: laptop straight, instant changes. Without JS: straight,
@@ -49,8 +49,11 @@ const pad = (n: number) => String(n).padStart(2, '0');
         <div class="laptop-glow" aria-hidden="true"></div>
         <div class="laptop-frame" data-laptop-frame>
           <div class="laptop-lid relative">
-            {/* Same ratio as the captures (~2.085:1), so they show whole. */}
-            <div class="relative aspect-[2.085] overflow-hidden rounded-[4px] bg-[#f2efe9]">
+            {/*
+             * 1.9:1. The captures (2.05–2.1:1, trimmed of light borders) are
+             * shown whole, stretched to fill: at most ~10 % narrower.
+             */}
+            <div class="relative aspect-[1.9] overflow-hidden rounded-[4px] bg-[#0b0b0c]">
               {items.map((item, index) => (
                 <div
                   class="module-shot"
@@ -62,7 +65,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     alt={`${item.label}: ${item.title}`}
                     widths={[480, 720, 960, 1280]}
                     sizes="(min-width: 1072px) 560px, (min-width: 768px) 55vw, calc(100vw - 4.25rem)"
-                    fit="contain"
+                    fit="fill"
                     defer
                   />
                 </div>
