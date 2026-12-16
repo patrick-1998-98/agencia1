@@ -59,12 +59,11 @@ modules:
   # Captures are trimmed of light borders (2.05–2.1:1) and stretched to the
   # laptop screen (1.9:1), at most ~10 %.
   items:
-    # Live capture of bamboostudiodesign.com (product page with the m² quote),
-    # header joined to the title-to-total block.
+    # Product page with the m² quote.
     - label: E-commerce
       title: Una tienda que vende sola
       text: Catálogo, cotizador por m² y checkout con pago online.
-      image: ../../assets/images/portfolio/bamboostudio/modulo-tienda.jpg
+      image: ../../assets/images/portfolio/bamboostudio/ecommerce.png
     - label: Panel
       title: Todo el negocio en un panel
       text: Ventas, pedidos y métricas en tiempo real.
