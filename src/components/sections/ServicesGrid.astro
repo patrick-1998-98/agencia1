@@ -62,7 +62,11 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
       const title = card?.title ?? service.data.title;
       const chips = card?.chips ?? service.data.tags;
       return (
-        <li class="stack-item" style={`--i: ${index}`} data-stack-card>
+        <li
+          class="stack-item"
+          style={`--i: ${index}; --cover-timeline: ${index < services.length - 1 ? `--stack-cover-${index + 1}` : 'none'}`}
+          data-stack-card
+        >
           {/*
            * Layers, outermost first: sticky <li> (never transformed) → entrance
            * reveal → scaled container → card content + dim overlay. Keeping
@@ -120,6 +124,18 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
         </li>
       );
     })}
+    {/*
+     * Invisible, non-sticky stand-ins for cards 2…n at their in-flow position.
+     * Their view timelines drive the scale/dim of the card before them in CSS
+     * (a sticky element can't serve as its own scroll reference).
+     */}
+    {services.slice(1).map((_, k) => (
+      <li
+        class="stack-marker"
+        style={`--k: ${k + 1}; view-timeline-name: --stack-cover-${k + 1}`}
+        aria-hidden="true"
+      />
+    ))}
   </ol>
 </Section>
 
@@ -169,10 +185,33 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
    */
   .service-stack {
     --stack-top: 80px;
+    --stack-step: 14px;
+    --stack-card-h: 26.25rem; /* h-105 */
+    --stack-gap: 1.5rem; /* gap-6 */
+    position: relative;
+    timeline-scope: --stack-cover-1, --stack-cover-2, --stack-cover-3, --stack-cover-4;
   }
   .stack-item {
     position: sticky;
-    top: calc(var(--stack-top) + var(--i) * 14px);
+    top: calc(var(--stack-top) + var(--i) * var(--stack-step));
+  }
+  .stack-marker {
+    position: absolute;
+    top: calc(var(--k) * (var(--stack-card-h) + var(--stack-gap)));
+    left: 0;
+    width: 1px;
+    height: var(--stack-card-h);
+    pointer-events: none;
+    visibility: hidden;
+    /*
+     * Move the timeline's bottom edge up to where the covered card's bottom
+     * rests (its sticky top + card height): progress 0 when this card's top
+     * reaches it, 1 after (card height − step) px more, when it rests in its
+     * own slot.
+     */
+    view-timeline-axis: block;
+    view-timeline-inset: 0px
+      calc(100% - (var(--stack-top) + (var(--k) - 1) * var(--stack-step) + var(--stack-card-h)));
   }
   .stack-scale {
     position: relative;
@@ -217,6 +256,40 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
     }
     .stack-dim {
       will-change: opacity;
+    }
+  }
+
+  /*
+   * Scroll-driven version: runs on the compositor, in step with the scroll
+   * (no main-thread lag during touch/momentum scrolling). Browsers without
+   * support fall back to src/scripts/service-stack.ts.
+   */
+  @supports (animation-timeline: view()) and (timeline-scope: --a) {
+    @media (prefers-reduced-motion: no-preference) {
+      .stack-scale,
+      .stack-dim {
+        animation-duration: 1ms; /* required by some engines; the timeline sets progress */
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: var(--cover-timeline);
+        animation-range: cover 0px cover calc(var(--stack-card-h) - var(--stack-step));
+      }
+      .stack-scale {
+        animation-name: stack-shrink;
+      }
+      .stack-dim {
+        animation-name: stack-dim;
+      }
+    }
+  }
+  @keyframes stack-shrink {
+    to {
+      transform: scale(0.94);
+    }
+  }
+  @keyframes stack-dim {
+    to {
+      opacity: 0.35;
     }
   }
 </style>

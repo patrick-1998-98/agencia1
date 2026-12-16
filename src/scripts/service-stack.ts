@@ -8,8 +8,10 @@
  * touched. Each frame reads every position first, then writes, and skips
  * writes whose rounded value did not change.
  *
- * Runs only while the stack is on screen and not at all on wider screens or
- * with prefers-reduced-motion.
+ * Fallback only: where CSS scroll-driven animations are supported, the same
+ * effect runs in CSS on the compositor (see ServicesGrid.astro), which keeps
+ * it in step with touch and momentum scrolling. Runs only while the stack is
+ * on screen and not at all on wider screens or with prefers-reduced-motion.
  */
 const MIN_SCALE = 0.94;
 const MAX_DIM = 0.35;
@@ -27,6 +29,7 @@ interface Layer {
 export function initServiceStack(root: ParentNode = document): void {
   const stack = root.querySelector<HTMLElement>('[data-service-stack]');
   if (!stack) return;
+  if (CSS.supports('animation-timeline: view()') && CSS.supports('timeline-scope: --a')) return;
   const layers: Layer[] = [...stack.querySelectorAll<HTMLElement>('[data-stack-card]')].map(
     (item) => ({
       item,
@@ -67,14 +70,15 @@ export function initServiceStack(root: ParentNode = document): void {
       const travel = Math.max(1, bottom - layers[i + 1]!.top);
       const cover = Math.min(1, Math.max(0, (bottom - nextTop) / travel));
 
-      const scale = (1 - (1 - MIN_SCALE) * cover).toFixed(3);
-      const dim = (MAX_DIM * cover).toFixed(2);
+      // Fine rounding (sub-pixel on a ~350 px card) so changes never step.
+      const scale = (1 - (1 - MIN_SCALE) * cover).toFixed(4);
+      const dim = (MAX_DIM * cover).toFixed(3);
       if (scale !== layer.lastScale && layer.scale) {
-        layer.scale.style.transform = scale === '1.000' ? '' : `scale(${scale})`;
+        layer.scale.style.transform = scale === '1.0000' ? '' : `scale(${scale})`;
         layer.lastScale = scale;
       }
       if (dim !== layer.lastDim && layer.dim) {
-        layer.dim.style.opacity = dim === '0.00' ? '' : dim;
+        layer.dim.style.opacity = dim === '0.000' ? '' : dim;
         layer.lastDim = dim;
       }
     }
