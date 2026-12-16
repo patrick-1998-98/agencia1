@@ -26,7 +26,10 @@ const projects = defineCollection({
         .string()
         .regex(/^#[0-9a-fA-F]{6}$/)
         .optional(),
+      /** Line under the image on the case-study page: bold title · detail. */
+      caption: z.object({ title: z.string(), text: z.string() }).optional(),
     });
+    const link = z.object({ label: z.string(), href: z.string() });
     return z.object({
       order: z.number().int(),
       title: z.string(),
@@ -40,6 +43,65 @@ const projects = defineCollection({
       /** Lead visual: shown in the carousel and at the top of the case study. */
       cover: media,
       gallery: z.array(media).default([]),
+
+      /*
+       * Optional case-study sections (see src/pages/portfolios/[slug].astro).
+       * When `story` is set it replaces the long description on the page.
+       */
+      /** Case-study h1 (defaults to `title`), with a smaller grey line under it. */
+      heading: z.string().optional(),
+      subtitle: z.string().optional(),
+      /** "Del problema a la solución": problem → solution cards. */
+      story: z
+        .object({
+          eyebrow: z.string(),
+          title: z.string(),
+          text: z.string(),
+          items: z
+            .array(
+              z.object({
+                problem: z.string(),
+                title: z.string(),
+                text: z.string(),
+                /** Module that solved it, e.g. "CRM · IA". */
+                tag: z.string(),
+              }),
+            )
+            .min(1),
+        })
+        .optional(),
+      /** Laptop scrollytelling: one screen capture and caption per module. */
+      modules: z
+        .object({
+          eyebrow: z.string().optional(),
+          items: z
+            .array(
+              z.object({
+                label: z.string(),
+                title: z.string(),
+                text: z.string(),
+                image: image(),
+                /** Point the slow zoom moves towards (CSS transform-origin). */
+                focus: z.string().default('50% 50%'),
+              }),
+            )
+            .min(2),
+        })
+        .optional(),
+      results: z
+        .object({
+          eyebrow: z.string(),
+          title: z.string(),
+          items: z.array(z.object({ value: z.string(), label: z.string() })).min(1),
+        })
+        .optional(),
+      galleryTitle: z.string().optional(),
+      /** "Tecnología" chips. */
+      stack: z.object({ title: z.string(), items: z.array(z.string()).min(1) }).optional(),
+      /** Closing dark card. */
+      cta: z
+        .object({ title: z.string(), text: z.string(), primary: link, secondary: link.optional() })
+        .optional(),
     });
   },
 });

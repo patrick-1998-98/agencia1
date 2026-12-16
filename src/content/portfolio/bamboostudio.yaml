@@ -12,8 +12,93 @@ cover:
   background: '#ffffff'
 gallery:
   - image: ../../assets/images/portfolio/bamboostudio-manual-mobile.png
+    caption: { title: Ficha técnica, text: manual del producto y tienda en el celular }
   - image: ../../assets/images/portfolio/BambooStudio-odoo.png
+    caption: { title: Integración con Odoo, text: presupuestos y contabilidad conectados }
   - image: ../../assets/images/portfolio/bamboostudio-mobile.png
+    caption: { title: Tienda online, text: portada en el celular }
   - image: ../../assets/images/portfolio/bamboostudio-desktop.png
+    caption: { title: Revestimientos, text: catálogo en escritorio }
   - image: ../../assets/images/portfolio/BambooStudio-2.png
+    caption: { title: Ficha de producto, text: cotizador por m² con merma incluida }
   - image: ../../assets/images/portfolio/BambooStudio-3.png
+    caption: { title: Panel de gestión, text: 'ventas, pedidos y métricas' }
+
+# ---- Case-study page ------------------------------------------------------
+heading: BambooStudio
+subtitle: E-commerce y sistema de gestión
+
+story:
+  eyebrow: Del problema a la solución
+  title: Vendía bien, pero no controlaba su operación
+  text: 'BambooStudio crecía en tres canales, pero el negocio dependía de que los socios tuvieran todo en la cabeza. Esto es lo que cambiamos:'
+  items:
+    - problem: Información dispersa entre Odoo, Zoho, planillas, WhatsApp y mail, con datos que no coincidían.
+      title: Todo en un solo sistema
+      text: 'sincronizado con Odoo y Zoho: las facturas se generan solas.'
+      tag: Integraciones
+    - problem: 'Ventas perdidas: leads sin responder y presupuestos que nadie seguía.'
+      title: Ningún contacto sin respuesta
+      text: bandeja única de leads, CRM con seguimiento y un asistente IA que atiende el chat.
+      tag: CRM · IA
+    - problem: Un equipo comercial sin objetivos ni visibilidad de qué hacía cada uno.
+      title: El negocio, medible
+      text: panel con ventas y actividad comercial al día.
+      tag: Panel de métricas
+    - problem: Presupuestos y compras a mano, sin claridad sobre pagos, llegadas y reservas.
+      title: Cotizar y comprar en minutos
+      text: cotizador, presupuestos con kits y control de importaciones.
+      tag: Cotizador · Compras
+    - problem: Proyectos grandes gestionados por fuera, sin registro ni vínculo con las compras.
+      title: Los proyectos, dentro del sistema
+      text: registrados y vinculados a las compras.
+      tag: Proyectos
+
+modules:
+  eyebrow: Lo que construimos
+  items:
+    # Live capture of bamboostudiodesign.com (product page with the m² quote).
+    - label: E-commerce
+      title: Una tienda que vende sola
+      text: Catálogo, cotizador por m² y checkout con pago online.
+      image: ../../assets/images/portfolio/bamboostudio/modulo-tienda.jpg
+      focus: 78% 70%
+    # Crop of the dashboard in BambooStudio-3.png.
+    - label: Panel
+      title: Todo el negocio en un panel
+      text: Ventas, pedidos y métricas en tiempo real.
+      image: ../../assets/images/portfolio/bamboostudio/modulo-panel.jpg
+      focus: 55% 25%
+    # Crop of the CRM in BambooStudio-3.png (stand-in until there is a
+    # capture of the quotes / orders screens).
+    - label: Gestión
+      title: Presupuestos y pedidos en minutos
+      text: Y la factura se genera sola en Odoo.
+      image: ../../assets/images/portfolio/bamboostudio/modulo-gestion.jpg
+      focus: 40% 35%
+    # Live capture of bamboostudiodesign.com with the assistant open.
+    - label: IA
+      title: Un vendedor que no duerme
+      text: Un asistente que responde con el catálogo real, a cualquier hora.
+      image: ../../assets/images/portfolio/bamboostudio/modulo-asistente.jpg
+      focus: 85% 55%
+
+results:
+  eyebrow: El resultado
+  title: Menos horas operando, más tiempo vendiendo
+  items:
+    - { value: 3 min, label: para armar un presupuesto (antes 50 min) }
+    - { value: 100%, label: de las facturas generadas automáticamente }
+    - { value: 100%, label: de los leads con seguimiento (antes el 40 %) }
+
+galleryTitle: Galería
+
+stack:
+  title: Tecnología
+  items: [Next.js, Sanity, Supabase, Vercel, Claude, Odoo, Zoho]
+
+cta:
+  title: ¿Quieres algo así para tu empresa?
+  text: Empezamos por un diagnóstico de cómo trabajan hoy.
+  primary: { label: Solicitar diagnóstico, href: /contacto }
+  secondary: { label: ← Ver todos los proyectos, href: /portfolios }

@@ -1,7 +1,9 @@
 /**
- * Stacked service cards (mobile, < 768 px). Each card's <li> is
- * position: sticky; as the next card slides over it, the card behind scales
- * down (to 0.94) and a black overlay fades in (to opacity 0.35).
+ * Stacked sticky cards (mobile, < 768 px): the service cards and the
+ * problem → solution cards of a case study. Each card's <li>
+ * ([data-stack-card]) is position: sticky; as the next card slides over it,
+ * the card behind scales down (to `minScale`) and a black overlay fades in
+ * (to `maxDim`).
  *
  * Only the inner [data-stack-scale] container gets a transform and only the
  * [data-stack-dim] overlay gets an opacity, so the sticky element is never
@@ -9,12 +11,16 @@
  * writes whose rounded value did not change.
  *
  * Fallback only: where CSS scroll-driven animations are supported, the same
- * effect runs in CSS on the compositor (see ServicesGrid.astro), which keeps
+ * effect runs in CSS on the compositor (ServicesGrid.astro, CaseStory.astro), which keeps
  * it in step with touch and momentum scrolling. Runs only while the stack is
  * on screen and not at all on wider screens or with prefers-reduced-motion.
  */
-const MIN_SCALE = 0.94;
-const MAX_DIM = 0.35;
+export interface StickyStackOptions {
+  /** Scale of a fully covered card, e.g. 0.94. */
+  minScale: number;
+  /** Overlay opacity of a fully covered card, e.g. 0.35. */
+  maxDim: number;
+}
 
 interface Layer {
   item: HTMLElement;
@@ -26,9 +32,16 @@ interface Layer {
   lastDim: string;
 }
 
+/** The services grid's stack (home and /servicios). */
 export function initServiceStack(root: ParentNode = document): void {
   const stack = root.querySelector<HTMLElement>('[data-service-stack]');
-  if (!stack) return;
+  if (stack) initStickyStack(stack, { minScale: 0.94, maxDim: 0.35 });
+}
+
+export function initStickyStack(
+  stack: HTMLElement,
+  { minScale, maxDim }: StickyStackOptions,
+): void {
   if (CSS.supports('animation-timeline: view()') && CSS.supports('timeline-scope: --a')) return;
   const layers: Layer[] = [...stack.querySelectorAll<HTMLElement>('[data-stack-card]')].map(
     (item) => ({
@@ -71,8 +84,8 @@ export function initServiceStack(root: ParentNode = document): void {
       const cover = Math.min(1, Math.max(0, (bottom - nextTop) / travel));
 
       // Fine rounding (sub-pixel on a ~350 px card) so changes never step.
-      const scale = (1 - (1 - MIN_SCALE) * cover).toFixed(4);
-      const dim = (MAX_DIM * cover).toFixed(3);
+      const scale = (1 - (1 - minScale) * cover).toFixed(4);
+      const dim = (maxDim * cover).toFixed(3);
       if (scale !== layer.lastScale && layer.scale) {
         layer.scale.style.transform = scale === '1.0000' ? '' : `scale(${scale})`;
         layer.lastScale = scale;

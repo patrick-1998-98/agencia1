@@ -1,0 +1,164 @@
+---
+/**
+ * Responsive image with a blurred placeholder.
+ *
+ * - AVIF <source> with a WebP <img> fallback, from astro:assets, with srcset.
+ * - A ~1 KB blurred LQIP sits in the same box; the sharp image fades in over
+ *   it once loaded (src/scripts/progressive-image.ts). Without JS the image
+ *   just shows.
+ *
+ * - `defer`: the sharp image is kept in a <template> and only added to the
+ *   page when it is about to scroll into view (closer control than the
+ *   browser's own lazy loading, which may fetch well ahead). Without JS a
+ *   <noscript> copy shows instead.
+ *
+ * Fills its parent, which must be `relative overflow-hidden` and reserve the
+ * space (aspect-ratio or fixed size) so nothing moves while loading.
+ */
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { getLqip } from '@/lib/lqip';
+
+interface Props {
+  src: ImageMetadata;
+  alt: string;
+  widths: number[];
+  sizes: string;
+  /** 'eager' also sets fetchpriority="high" (use it only for the LCP image). */
+  loading?: 'eager' | 'lazy';
+  fit?: 'cover' | 'contain';
+  /** CSS object-position. */
+  position?: string;
+  /** Extra classes for the sharp <img>. */
+  class?: string;
+  /** Add the sharp image only when it is about to come into view. */
+  defer?: boolean;
+}
+
+const {
+  src,
+  alt,
+  widths,
+  sizes,
+  loading = 'lazy',
+  fit = 'cover',
+  position = '50% 50%',
+  class: className,
+  defer = false,
+} = Astro.props;
+
+const lqip = await getLqip(src);
+const usable = widths.filter((w) => w <= src.width);
+const srcWidths = usable.length ? usable : [src.width];
+const box = { objectFit: fit, objectPosition: position };
+---
+
+{lqip && (
+  <img
+    src={lqip}
+    alt=""
+    aria-hidden="true"
+    class:list={['lqip', fit === 'contain' && 'lqip-contain']}
+    style={box}
+  />
+)}
+{defer ? (
+  <>
+    <template data-progressive-defer>
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={srcWidths}
+        sizes={sizes}
+        loading={loading}
+        decoding="async"
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
+        class={className}
+        style={box}
+        pictureAttributes={{ class: 'contents' }}
+        data-progressive
+      />
+    </template>
+    <noscript>
+      <Picture
+        src={src}
+        alt={alt}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={srcWidths}
+        sizes={sizes}
+        loading={loading}
+        decoding="async"
+        fetchpriority={loading === 'eager' ? 'high' : undefined}
+        class={className}
+        style={box}
+        pictureAttributes={{ class: 'contents' }}
+        data-progressive
+      />
+    </noscript>
+  </>
+) : (
+  <Picture
+    src={src}
+    alt={alt}
+    formats={['avif']}
+    fallbackFormat="webp"
+    widths={srcWidths}
+    sizes={sizes}
+    loading={loading}
+    decoding="async"
+    fetchpriority={loading === 'eager' ? 'high' : undefined}
+    class={className}
+    style={box}
+    pictureAttributes={{ class: 'contents' }}
+    data-progressive
+  />
+)}
+
+<style>
+  /*
+   * The sharp <img> is rendered by <Picture>, outside this component's scope,
+   * so it is styled through its data attribute.
+   */
+  .lqip,
+  :global(img[data-progressive]) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* Blur the 24 px placeholder; the slight scale hides the blurred edges. */
+  .lqip {
+    filter: blur(14px);
+    transform: scale(1.12);
+    transition: opacity 0.6s ease;
+  }
+  /*
+   * Letterboxed images: no scale, and the placeholder goes away once the
+   * sharp image is in, so its blur never shows in the bands around it.
+   */
+  .lqip-contain {
+    transform: none;
+  }
+  .lqip:has(~ picture > img[data-loaded]) {
+    opacity: 0;
+  }
+  :global(img[data-progressive]) {
+    transition: opacity 0.6s ease;
+  }
+  :global(.js img[data-progressive]:not([data-loaded])) {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :global(img[data-progressive]) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  import { initProgressiveImages } from '@/scripts/progressive-image';
+  initProgressiveImages();
+</script>

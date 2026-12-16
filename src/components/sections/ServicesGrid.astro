@@ -140,7 +140,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
 </Section>
 
 <script>
-  import { initServiceStack } from '@/scripts/service-stack';
+  import { initServiceStack } from '@/scripts/sticky-stack';
   initServiceStack();
 </script>
 
@@ -262,7 +262,7 @@ const number = (index: number) => String(index + 1).padStart(2, '0');
   /*
    * Scroll-driven version: runs on the compositor, in step with the scroll
    * (no main-thread lag during touch/momentum scrolling). Browsers without
-   * support fall back to src/scripts/service-stack.ts.
+   * support fall back to src/scripts/sticky-stack.ts.
    */
   @supports (animation-timeline: view()) and (timeline-scope: --a) {
     @media (prefers-reduced-motion: no-preference) {

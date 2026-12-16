@@ -8,6 +8,7 @@
  */
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import ProgressiveImage from '@/components/ui/ProgressiveImage.astro';
 
 interface Props {
   media: { image: ImageMetadata; video?: string | undefined };
@@ -17,6 +18,13 @@ interface Props {
   loading?: 'eager' | 'lazy';
   /** Show the round play/pause button (case-study pages). */
   toggle?: boolean;
+  /**
+   * Case-study pages: the still is AVIF/WebP with a blurred placeholder that
+   * fades to the sharp image (ProgressiveImage). `class` is then ignored for
+   * the still; use `fit`.
+   */
+  progressive?: boolean;
+  fit?: 'cover' | 'contain';
   class?: string;
 }
 
@@ -27,6 +35,8 @@ const {
   sizes,
   loading = 'lazy',
   toggle = false,
+  progressive = false,
+  fit = 'cover',
   class: className = 'block h-full w-full object-cover',
 } = Astro.props;
 
@@ -41,7 +51,18 @@ const still = {
 
 {media.video ? (
   <div class="relative h-full w-full overflow-hidden" data-video-frame>
-    <Image {...still} alt="" class:list={[className, 'absolute inset-0']} />
+    {progressive ? (
+      <ProgressiveImage
+        src={media.image}
+        alt=""
+        widths={widths}
+        sizes={sizes}
+        loading={loading}
+        fit={fit}
+      />
+    ) : (
+      <Image {...still} alt="" class:list={[className, 'absolute inset-0']} />
+    )}
     <video
       src={media.video}
       muted
@@ -80,6 +101,17 @@ const still = {
         </svg>
       </button>
     )}
+  </div>
+) : progressive ? (
+  <div class="relative h-full w-full overflow-hidden">
+    <ProgressiveImage
+      src={media.image}
+      alt={alt}
+      widths={widths}
+      sizes={sizes}
+      loading={loading}
+      fit={fit}
+    />
   </div>
 ) : (
   <Image {...still} alt={alt} class={className} />
