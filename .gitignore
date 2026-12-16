@@ -31,3 +31,6 @@ Thumbs.db
 
 # original (uncompressed) source videos
 video-original/
+
+# UX review screenshots (local only)
+capturas-mobile/
