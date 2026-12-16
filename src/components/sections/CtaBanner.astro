@@ -19,7 +19,7 @@ type Props = CtaBannerProps;
 const { eyebrow, title, description, primary, secondary } = Astro.props;
 ---
 
-<section class="px-6 py-20" data-final-cta>
+<section class="px-6 py-10 md:py-20" data-final-cta>
   <div class="mx-auto max-w-6xl">
     <div
       class="relative overflow-hidden rounded-[2.5rem] bg-foreground px-8 py-16 text-background md:px-16 md:py-24"
@@ -34,11 +34,15 @@ const { eyebrow, title, description, primary, secondary } = Astro.props;
           <h2 class="text-3xl font-medium tracking-tight text-balance md:text-5xl">{title}</h2>
           <p class="mt-4 max-w-md text-sm text-background/70 md:text-base">{description}</p>
         </div>
-        {/* Below 768 px the buttons stack at full width. */}
-        <div class="flex w-full flex-col gap-3 md:w-auto md:flex-row">
+        {/*
+         * Below 768 px the buttons stack at full width. From 768 to 1023 px
+         * they stack beside the text (side by side they would wrap their
+         * labels); from 1024 px they sit in a row.
+         */}
+        <div class="flex w-full flex-col gap-3 md:w-auto md:shrink-0 lg:flex-row">
           <a
             href={primary.href}
-            class="inline-flex items-center justify-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-medium text-foreground transition-transform hover:-translate-y-0.5 max-md:h-12"
+            class="inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap bg-background px-6 py-3 text-sm font-medium text-foreground transition-transform hover:-translate-y-0.5 max-md:h-12"
           >
             {primary.label}
             <Icon name="arrow-right" class="h-4 w-4 md:hidden" />
@@ -47,7 +51,7 @@ const { eyebrow, title, description, primary, secondary } = Astro.props;
           {secondary && (
             <a
               href={secondary.href}
-              class="inline-flex items-center justify-center gap-2 rounded-full border border-background/30 px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-background/10 max-md:h-12"
+              class="inline-flex items-center justify-center gap-2 rounded-full whitespace-nowrap border border-background/30 px-6 py-3 text-sm font-medium text-background transition-colors hover:bg-background/10 max-md:h-12"
             >
               {secondary.label}
             </a>

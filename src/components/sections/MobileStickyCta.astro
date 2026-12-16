@@ -1,7 +1,8 @@
 ---
 /**
- * Fixed "Solicitar diagnóstico" button at the bottom of the screen (home,
- * < 768 px). It shows once the hero's own diagnosis button ([data-hero-cta])
+ * Fixed "Solicitar diagnóstico" button at the bottom of the screen
+ * (< 768 px). It shows once the hero's own diagnosis button ([data-hero-cta])
+ * — or, on pages whose hero has no button, the whole hero ([data-hero]) —
  * has scrolled out of view and hides again as soon as the final CTA
  * ([data-final-cta]) reaches the screen, so two diagnosis buttons are never
  * visible at once. Without JS it stays hidden.
@@ -60,7 +61,9 @@ const { label, href } = Astro.props;
 
 <script>
   const bar = document.querySelector<HTMLElement>('[data-sticky-cta]');
-  const hero = document.querySelector<HTMLElement>('[data-hero-cta]');
+  const hero =
+    document.querySelector<HTMLElement>('[data-hero-cta]') ??
+    document.querySelector<HTMLElement>('[data-hero]');
   const final = document.querySelector<HTMLElement>('[data-final-cta]');
 
   if (bar && hero && final && 'IntersectionObserver' in window) {

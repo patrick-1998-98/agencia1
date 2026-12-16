@@ -17,6 +17,9 @@ const { header, columns } = Astro.props.content;
 const [inHouse, expert] = columns as [(typeof columns)[number], (typeof columns)[number]];
 
 const delay = (i: number) => (0.2 + i * 0.06).toFixed(2);
+/** Points left out of the column's `mobilePoints` are hidden below 768 px. */
+const mobileOnlyHidden = (column: typeof inHouse, point: string) =>
+  column.mobilePoints && !column.mobilePoints.includes(point) ? 'max-md:hidden' : undefined;
 ---
 
 <Section
@@ -36,7 +39,10 @@ const delay = (i: number) => (0.2 + i * 0.06).toFixed(2);
         <ul class="mt-8 space-y-3.5">
           {inHouse.points.map((point, i) => (
             <li
-              class="flex items-start gap-3 text-sm leading-relaxed text-muted-foreground md:text-base"
+              class:list={[
+                'flex items-start gap-3 text-sm leading-relaxed text-muted-foreground md:text-base',
+                mobileOnlyHidden(inHouse, point),
+              ]}
               data-reveal
               data-reveal-delay={delay(i)}
               data-reveal-y="8"
@@ -67,7 +73,10 @@ const delay = (i: number) => (0.2 + i * 0.06).toFixed(2);
         <ul class="mt-8 space-y-3.5">
           {expert.points.map((point, i) => (
             <li
-              class="flex items-start gap-3 text-sm leading-relaxed text-background/85 md:text-base"
+              class:list={[
+                'flex items-start gap-3 text-sm leading-relaxed text-background/85 md:text-base',
+                mobileOnlyHidden(expert, point),
+              ]}
               data-reveal
               data-reveal-delay={delay(i)}
               data-reveal-y="8"

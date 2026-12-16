@@ -6,17 +6,21 @@ header:
 fields:
   - id: people
     label: Personas que hacen tareas repetitivas
+    shortLabel: Personas
     unit: personas
     default: 3
   - id: hours
     label: Horas por semana que le dedica cada una
+    shortLabel: Horas por semana
     unit: h/semana
     default: 10
     step: 0.5
   - id: rate
     label: Costo por hora de cada persona (€)
+    shortLabel: Costo por hora
     unit: €/h
     default: 25
+    range: { min: 10, max: 100, step: 1 }
 results:
   yearlyCost: Costo anual del trabajo manual
   yearlyHours: Horas al año dedicadas a tareas repetitivas

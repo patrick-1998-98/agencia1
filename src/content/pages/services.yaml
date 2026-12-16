@@ -8,8 +8,8 @@ hero:
   background: ../../assets/images/hero-helmet-3.png
   thumbnail: ../../assets/images/hero-helmet-1.png
 cta:
-  eyebrow: Cuando estés listo
-  title: Empecemos por entender tu empresa
-  description: Contanos cómo trabajan hoy, aunque no tengan claro qué necesitan. Te respondemos en 24 horas.
-  primary: { label: Mandar un brief, href: /contacto }
-  secondary: { label: Ver nuestro trabajo, href: /portfolios }
+  eyebrow: Empieza con un diagnóstico
+  title: ¿Sientes que tu empresa podría funcionar mejor?
+  description: No hace falta que tengas claro qué necesitas. Cuéntanos cómo trabajan hoy y te decimos por dónde empezar.
+  primary: { label: Solicitar diagnóstico, href: /contacto }
+  secondary: { label: Ver proyectos, href: /portfolios }

@@ -12,6 +12,10 @@ columns:
       - Agujeros de seguridad que nadie revisó
       - Todo depende de la persona que lo armó
       - Termina rehaciéndose a los pocos meses
+    mobilePoints:
+      - Funciona en la demo, pero falla con datos y usuarios reales
+      - Agujeros de seguridad que nadie revisó
+      - Termina rehaciéndose a los pocos meses
   - title: Con un equipo experto
     subtitle: Bien hecho desde el inicio.
     points:
@@ -20,3 +24,7 @@ columns:
       - Seguridad y protección de datos revisadas
       - Documentado y con soporte, sin depender de una persona
       - Usamos IA donde acelera, con criterio técnico en cada decisión
+    mobilePoints:
+      - Arquitectura sólida, pensada para crecer
+      - Seguridad y protección de datos revisadas
+      - Documentado y con soporte, sin depender de una persona

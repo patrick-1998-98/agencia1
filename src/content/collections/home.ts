@@ -181,6 +181,12 @@ const sections = defineCollection({
             unit: z.string(),
             default: z.number().positive(),
             step: z.number().positive().default(1),
+            /** Short label for the compact mobile rows (< 768 px). */
+            shortLabel: z.string().optional(),
+            /** On mobile, edit this field with a slider over this range instead of − / +. */
+            range: z
+              .object({ min: z.number(), max: z.number(), step: z.number().positive() })
+              .optional(),
           }),
         ),
         results: z.object({ yearlyCost: z.string(), yearlyHours: z.string() }),
@@ -193,7 +199,19 @@ const sections = defineCollection({
         type: z.literal('ai-compare'),
         header,
         columns: z
-          .array(z.object({ title: z.string(), subtitle: z.string(), points: z.array(z.string()) }))
+          .array(
+            z
+              .object({
+                title: z.string(),
+                subtitle: z.string(),
+                points: z.array(z.string()),
+                /** Below 768 px only these points (copied from `points`) are shown. */
+                mobilePoints: z.array(z.string()).optional(),
+              })
+              .refine((c) => (c.mobilePoints ?? []).every((p) => c.points.includes(p)), {
+                message: 'mobilePoints must be copied exactly from points',
+              }),
+          )
           .length(2),
       }),
     ]),

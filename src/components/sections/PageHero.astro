@@ -19,15 +19,32 @@ interface Props {
   thumbnail?: ImageMetadata | undefined;
   /** Full-width buttons under the description, below 768 px only. */
   mobileActions?: { primary: HeroLink; secondary?: HeroLink | undefined } | undefined;
+  /**
+   * Below 768 px: hide the thumbnail and darken the photo behind the text so
+   * it stays legible.
+   */
+  mobileSimple?: boolean | undefined;
 }
 
-const { eyebrow, title, description, trust, background, thumbnail, mobileActions } = Astro.props;
+const {
+  eyebrow,
+  title,
+  description,
+  trust,
+  background,
+  thumbnail,
+  mobileActions,
+  mobileSimple = false,
+} = Astro.props;
 const isHome = !thumbnail;
 const corner = 'absolute h-5 w-5 border-white/40';
 ---
 
 <div class="px-4 pt-4">
-  <div class="hero relative mx-auto max-w-360 overflow-hidden rounded-[2.5rem] bg-hero-bg">
+  <div
+    class="hero relative mx-auto max-w-360 overflow-hidden rounded-[2.5rem] bg-hero-bg"
+    data-hero
+  >
     <div class:list={['absolute inset-0', !isHome && 'hero-bg']}>
       <Image
         src={background}
@@ -45,6 +62,7 @@ const corner = 'absolute h-5 w-5 border-white/40';
           isHome ? 'from-black/15 to-black/35' : 'from-black/10 to-black/30',
         ]}
       ></div>
+      {mobileSimple && <div class="hero-scrim absolute inset-0 md:hidden" />}
     </div>
 
     <div class="relative grid min-h-[640px] grid-rows-[auto_1fr_auto] gap-10 p-8 md:min-h-[720px] md:p-14">
@@ -72,7 +90,7 @@ const corner = 'absolute h-5 w-5 border-white/40';
         ]}
       >
         {thumbnail && (
-          <div class="hero-thumb relative">
+          <div class:list={['hero-thumb relative', mobileSimple && 'max-md:hidden']}>
             <div class="h-32 w-32 overflow-hidden rounded-2xl border border-white/30 bg-white/10 backdrop-blur-sm md:h-36 md:w-36">
               <Image
                 src={thumbnail}
@@ -122,6 +140,17 @@ const corner = 'absolute h-5 w-5 border-white/40';
 </div>
 
 <style>
+  /* Mobile text scrim: darker at the top (title) and bottom (description). */
+  .hero-scrim {
+    background: linear-gradient(
+      to bottom,
+      rgb(0 0 0 / 0.5),
+      rgb(0 0 0 / 0.2) 40%,
+      rgb(0 0 0 / 0.25) 60%,
+      rgb(0 0 0 / 0.7)
+    );
+  }
+
   /* Entrance sequence (matches the original GSAP timeline). */
   @media (prefers-reduced-motion: no-preference) {
     .hero-eyebrow {
