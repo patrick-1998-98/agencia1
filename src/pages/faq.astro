@@ -11,7 +11,7 @@ const { seo, hero, cta } = page.data;
 ---
 
 <BaseLayout title={seo.title} description={seo.description}>
-  <PageHero {...hero} mobileSimple mobileShort />
+  <PageHero {...hero} mobileSimple />
   <FaqList id="faq-page" openFirst mobileCompact />
   {cta && <CtaBanner {...cta} />}
 </BaseLayout>
