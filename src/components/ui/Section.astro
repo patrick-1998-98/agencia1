@@ -13,6 +13,8 @@ interface Props {
   containerClass?: string;
   /** Extra classes for the eyebrow/title/description block (e.g. to hide it below md). */
   headerClass?: string | undefined;
+  /** Extra classes for the eyebrow and the title only (the description keeps showing). */
+  headingClass?: string | undefined;
 }
 
 const {
@@ -24,6 +26,7 @@ const {
   class: className,
   containerClass = 'max-w-6xl',
   headerClass,
+  headingClass,
 } = Astro.props;
 
 const alignment = {
@@ -38,12 +41,21 @@ const alignment = {
     {(eyebrow || title || description) && (
       <div class:list={['mb-12 flex flex-col gap-4', alignment, headerClass]}>
         {eyebrow && (
-          <span class="inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground">
+          <span
+            class:list={[
+              'inline-flex items-center rounded-full border border-border bg-card px-3 py-1 text-xs font-medium text-muted-foreground',
+              headingClass,
+            ]}
+          >
             {eyebrow}
           </span>
         )}
         {title && (
-          <h2 class="max-w-3xl text-3xl font-medium tracking-tight md:text-5xl">{title}</h2>
+          <h2
+            class:list={['max-w-3xl text-3xl font-medium tracking-tight md:text-5xl', headingClass]}
+          >
+            {title}
+          </h2>
         )}
         {description && (
           <p class="max-w-2xl text-base text-muted-foreground md:text-lg">{description}</p>

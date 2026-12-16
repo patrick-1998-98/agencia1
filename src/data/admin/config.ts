@@ -43,7 +43,7 @@ export const automations: Automation[] = [
     tag: 'Agencia',
     title: 'Calificación de leads',
     summary:
-      'Preguntá tipo de proyecto, presupuesto, plazos y objetivos antes de la primera llamada.',
+      'Pregunta tipo de proyecto, presupuesto, plazos y objetivos antes de la primera llamada.',
     component: 'LeadQualificationForm',
     placement: '/contacto, pestaña «Solicitar diagnóstico»',
     trigger: 'Un visitante envía el formulario de consulta',
@@ -55,7 +55,7 @@ export const automations: Automation[] = [
     category: 'agency',
     tag: 'Agencia',
     title: 'Respuestas instantáneas',
-    summary: 'Mandá una confirmación y los próximos pasos apenas alguien envía el formulario.',
+    summary: 'Manda una confirmación y los próximos pasos apenas alguien envía el formulario.',
     component: 'EnquiryReply',
     placement: '/contacto, se muestra al enviar cualquier formulario',
     trigger: 'Se envía cualquier formulario de consulta',
@@ -68,7 +68,7 @@ export const automations: Automation[] = [
     tag: 'Agencia',
     title: 'Derivación de leads',
     summary:
-      'Derivá las consultas calificadas a tu bandeja, CRM, tablero de proyectos o agenda, en automático.',
+      'Deriva las consultas calificadas a tu bandeja, CRM, tablero de proyectos o agenda, en automático.',
     component: 'ServicePicker',
     placement: '/contacto, pestaña «Escribirnos»',
     trigger: 'Un lead se marca como calificado',
@@ -81,7 +81,7 @@ export const automations: Automation[] = [
     tag: 'Agencia',
     title: 'Onboarding de clientes',
     summary:
-      'Enviá un email de bienvenida, el cuestionario del proyecto y el link para agendar apenas firma un cliente.',
+      'Envía un email de bienvenida, el cuestionario del proyecto y el link para agendar apenas firma un cliente.',
     component: 'OnboardingQuestionnaire',
     placement: '/onboarding, la página privada enlazada en el email de bienvenida',
     trigger: 'Un cliente se marca como firmado',
@@ -94,7 +94,7 @@ export const automations: Automation[] = [
     tag: 'Agencia',
     title: 'Recordatorios de seguimiento',
     summary:
-      'Creá recordatorios para propuestas, pedidos de feedback, hitos del proyecto y controles post-lanzamiento.',
+      'Crea recordatorios para propuestas, pedidos de feedback, hitos del proyecto y controles post-lanzamiento.',
     component: 'FeedbackRequest',
     placement: '/feedback, la página privada a la que enlazan tus emails de seguimiento',
     trigger: 'Vence una propuesta, un hito o una fecha de lanzamiento',

@@ -4,13 +4,12 @@ seo:
 hero:
   eyebrow: FAQ
   title: Preguntas, respondidas
-  description: Todo lo que los equipos suelen preguntar antes de arrancar un proyecto. Si no encontrás tu pregunta, escribinos.
-  trust: Respuesta promedio · 4 horas
+  description: Todo lo que suelen preguntarnos antes de empezar un proyecto. Si no encuentras tu pregunta, escríbenos.
   background: ../../assets/images/hero-helmet-3.png
   thumbnail: ../../assets/images/hero-helmet-2.png
 cta:
   eyebrow: ¿Te quedaron dudas?
-  title: Hablá con una persona, no con un formulario
-  description: Respondemos la mayoría de las consultas en menos de cuatro horas. Si tu pregunta no está acá, mandala directo.
-  primary: { label: Contactanos, href: /contacto }
+  title: Habla con una persona, no con un formulario
+  description: Respondemos todas las consultas en 24 horas hábiles. Si tu pregunta no está aquí, escríbenos directamente.
+  primary: { label: Contáctanos, href: /contacto }
   secondary: { label: Ver servicios, href: /servicios }

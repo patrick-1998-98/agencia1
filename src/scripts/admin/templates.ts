@@ -212,8 +212,8 @@ export function ticketBoard(tickets: Ticket[], total: number, now: number): Safe
       ? html`${list.map((t) => ticketCard(t, now))}`
       : empty(
           col.id === 'new' && total === 0
-            ? 'Todavía no hay tickets. Cada envío desde el sitio abre uno acá.'
-            : 'Arrastrá un ticket acá',
+            ? 'Todavía no hay tickets. Cada envío desde el sitio abre uno aquí.'
+            : 'Arrastra un ticket aquí',
         );
     return column(col, list.length, body, true);
   })}`;
@@ -232,7 +232,7 @@ export const assigneeOptions: SelectOption[] = [
 
 export function ticketToolbar(f: TicketFilters): SafeHtml {
   const filtered = f.automation !== 'all' || f.assignee !== 'anyone' || f.query.trim() !== '';
-  return html`${searchField('Buscar tickets', 'Buscá tickets, nombres, emails…', f.query)}
+  return html`${searchField('Buscar tickets', 'Busca tickets, nombres, emails…', f.query)}
     ${select({ label: 'Tipo de solicitud', name: 'automation', value: f.automation, options: automationOptions })}
     ${select({ label: 'Responsable', name: 'assignee', value: f.assignee, options: assigneeOptions })}
     <button
@@ -304,7 +304,7 @@ export function setupBoard(list: Automation[], state: AdminState, now: number): 
     const items = list.filter((a) => (state.board[a.slug]?.stage ?? 'backlog') === col.id);
     const body = items.length
       ? html`${items.map((a) => setupCard(a, state, now))}`
-      : empty('Arrastrá un tipo de solicitud acá');
+      : empty('Arrastra un tipo de solicitud aquí');
     return column(col, items.length, body, false);
   })}`;
 }
@@ -431,7 +431,7 @@ export function ticketPanel(t: Ticket, now: number, confirming = false): SafeHtm
           id="admin-note-input"
           name="note"
           rows="2"
-          placeholder="Agregá una nota…"
+          placeholder="Agrega una nota…"
           maxlength="2000"
         ></textarea>
         <button type="submit" class="admin-button">Agregar nota</button>
@@ -588,7 +588,7 @@ export function setupPanel(
           id="admin-note-input"
           name="note"
           rows="2"
-          placeholder="Agregá una nota…"
+          placeholder="Agrega una nota…"
           maxlength="2000"
         ></textarea>
         <button type="submit" class="admin-button">Agregar nota</button>

@@ -24,6 +24,8 @@ interface Props {
    * it stays legible.
    */
   mobileSimple?: boolean | undefined;
+  /** Below 768 px, a shorter hero so the content after it shows sooner. */
+  mobileShort?: boolean | undefined;
 }
 
 const {
@@ -35,6 +37,7 @@ const {
   thumbnail,
   mobileActions,
   mobileSimple = false,
+  mobileShort = false,
 } = Astro.props;
 const isHome = !thumbnail;
 const corner = 'absolute h-5 w-5 border-white/40';
@@ -62,7 +65,12 @@ const corner = 'absolute h-5 w-5 border-white/40';
       {mobileSimple && <div class="hero-scrim absolute inset-0 md:hidden" />}
     </div>
 
-    <div class="relative grid min-h-[640px] grid-rows-[auto_1fr_auto] gap-10 p-8 md:min-h-[720px] md:p-14">
+    <div
+      class:list={[
+        'relative grid grid-rows-[auto_1fr_auto] gap-10 p-8 md:min-h-[720px] md:p-14',
+        mobileShort ? 'min-h-[440px]' : 'min-h-[640px]',
+      ]}
+    >
       <span class={`${corner} top-6 left-6 rounded-tl border-t border-l`}></span>
       <span class={`${corner} top-6 right-6 rounded-tr border-t border-r`}></span>
       <span class={`${corner} bottom-6 left-6 rounded-bl border-b border-l`}></span>

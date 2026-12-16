@@ -12,9 +12,17 @@ interface Props {
   id: string;
   /** Open the first question of the first group on load. */
   openFirst?: boolean;
+  /**
+   * Below 768 px: hide the section's eyebrow and title (they repeat the page
+   * hero) and use a compact accordion: small grey number above an 18 px
+   * question, full-width 15 px answers. Desktop is unchanged.
+   */
+  mobileCompact?: boolean;
 }
 
-const { id, openFirst = false } = Astro.props;
+const { id, openFirst = false, mobileCompact = false } = Astro.props;
+/** Adds mobile-only classes when mobileCompact is on. */
+const m = (classes: string) => (mobileCompact ? classes : undefined);
 const entry = await getEntry('faqs', id);
 if (!entry) throw new Error(`FAQ set "${id}" not found in src/content/faq`);
 const { section, groups } = entry.data;
@@ -27,6 +35,8 @@ const pad = (n: number) => String(n).padStart(2, '0');
   title={section.title}
   description={section.description}
   containerClass="max-w-3xl"
+  headingClass={m('max-md:hidden')}
+  headerClass={m('max-md:mb-8')}
 >
   <div class="space-y-12" data-reveal-stagger="0.05" data-reveal-y="20">
     {groups.map((group, g) => (
@@ -39,7 +49,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
             const key = `${id}-${g}-${i}`;
             const open = openFirst && g === 0 && i === 0;
             return (
-              <div class="faq-item" data-faq-item data-open={open ? '' : undefined}>
+              <div
+                class="faq-item"
+                data-faq-item
+                data-open={open ? '' : undefined}
+                data-compact={mobileCompact ? '' : undefined}
+              >
                 <h4>
                   <button
                     type="button"
@@ -48,16 +63,37 @@ const pad = (n: number) => String(n).padStart(2, '0');
                     aria-expanded={open ? 'true' : 'false'}
                     class="group relative w-full cursor-pointer text-left focus:outline-none focus-visible:rounded-2xl focus-visible:ring-2 focus-visible:ring-foreground"
                   >
-                    <span class="flex items-center gap-6 px-1 py-5">
-                      <span class="relative grid h-10 w-10 shrink-0 place-items-center">
+                    <span
+                      class:list={[
+                        'flex items-center gap-6 px-1 py-5',
+                        m('max-md:min-h-11 max-md:gap-3 max-md:py-4'),
+                      ]}
+                    >
+                      <span
+                        class:list={[
+                          'relative grid h-10 w-10 shrink-0 place-items-center',
+                          m('max-md:hidden'),
+                        ]}
+                      >
                         <span class="faq-dot absolute inset-0 rounded-full bg-foreground" />
                         <span class="faq-num relative z-10 text-sm font-medium tracking-wide">
                           {pad(i + 1)}
                         </span>
                       </span>
-                      <span class="faq-q flex-1 text-2xl font-medium tracking-tight">
-                        {item.question}
-                      </span>
+                      {mobileCompact ? (
+                        <span class="flex-1">
+                          <span class="mb-1 block text-xs font-medium text-muted-foreground tabular-nums md:hidden">
+                            {pad(i + 1)}
+                          </span>
+                          <span class="faq-q block text-2xl font-medium tracking-tight max-md:text-lg max-md:leading-snug max-md:font-semibold">
+                            {item.question}
+                          </span>
+                        </span>
+                      ) : (
+                        <span class="faq-q flex-1 text-2xl font-medium tracking-tight">
+                          {item.question}
+                        </span>
+                      )}
                       <span class="ml-auto shrink-0">
                         <span class="faq-plus grid h-8 w-8 place-items-center">
                           <svg
@@ -87,7 +123,12 @@ const pad = (n: number) => String(n).padStart(2, '0');
                   class="faq-panel"
                 >
                   <div class="overflow-hidden">
-                    <p class="py-6 pr-12 pl-16 leading-relaxed text-muted-foreground">
+                    <p
+                      class:list={[
+                        'py-6 pr-12 pl-16 leading-relaxed text-muted-foreground',
+                        m('max-md:px-1 max-md:pt-0 max-md:pb-5 max-md:text-[15px]'),
+                      ]}
+                    >
                       {item.answer}
                     </p>
                   </div>
@@ -186,6 +227,14 @@ const pad = (n: number) => String(n).padStart(2, '0');
     transform: none;
     transition-timing-function: var(--ease-out);
     transition-duration: 0.5s;
+  }
+
+  /* Compact mobile layout: the number sits above the question, so the
+     question must not slide sideways when open or hovered. */
+  @media (width < 48rem) {
+    .faq-item[data-compact] button .faq-q {
+      transform: none;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
