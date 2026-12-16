@@ -4,7 +4,7 @@ seo:
 hero:
   eyebrow: Procesos, software y diseño web
   title: Sistemas para que tu empresa crezca
-  description: 'Primero entendemos tu negocio. Después construimos lo que necesita: auditoría de procesos, automatización, software a medida y webs que generan clientes.'
+  description: 'Primero entendemos tu negocio. Después construimos lo que necesita: auditoría de procesos, automatización, software a medida y sitios web que generan clientes.'
   background: ../../assets/images/hero-helmet-1.png
   mobileActions:
     primary: { label: Solicitar diagnóstico, href: /contacto }

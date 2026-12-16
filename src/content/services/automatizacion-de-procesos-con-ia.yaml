@@ -13,7 +13,7 @@ deliverables:
   - Diagnóstico de procesos y plan de mejoras priorizado
   - Integración entre tus sistemas y herramientas
   - Agentes de IA para tareas específicas de tu operación
-  - Documentación y formación para tu equipo
+  - Documentación y capacitación para tu equipo
   - Indicadores para medir el impacto de cada mejora
 process:
   - { step: Diagnóstico, description: Análisis de los procesos actuales y de las oportunidades de mejora. }

@@ -9,7 +9,7 @@ export const site = {
   titleSuffix: ' | Bhyron Agency',
   /** Organization description (JSON-LD). */
   description:
-    'Bhyron automatiza procesos con IA y desarrolla software a medida y webs para empresas de España y Latinoamérica.',
+    'Bhyron automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
   locale: 'es_ES',
   lang: 'es',
   // TODO: replace the [EMAIL] / [TELÉFONO] placeholders with the real details

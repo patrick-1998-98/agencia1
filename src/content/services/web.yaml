@@ -1,12 +1,12 @@
 order: 3
 title: Web
-summary: Diseño y desarrollo de webs rápidas y cuidadas, conectadas a tus procesos para que cada contacto o venta entre directo a tu sistema.
+summary: Diseño y desarrollo de sitios web rápidos y cuidados, conectados a tus procesos para que cada contacto o venta entre directo a tu sistema.
 intro: Sitios de marketing que cargan rápido, posicionan bien y se sienten parte de la marca. Astro para la velocidad, React para la interactividad y un CMS que tu equipo realmente pueda usar.
 tags: [Diseño, Desarrollo, Integraciones]
 image: ../../assets/images/services/brand.jpg
 card:
   title: Desarrollo web
-  description: Webs rápidas y cuidadas, conectadas a tus procesos para que cada contacto llegue a tu sistema.
+  description: Sitios web rápidos y cuidados, conectados a tus procesos para que cada contacto llegue a tu sistema.
   chips: [Diseño, E-commerce]
 deliverables:
   - Arquitectura de información
