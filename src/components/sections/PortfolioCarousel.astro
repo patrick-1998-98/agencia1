@@ -18,26 +18,14 @@ interface Props {
    * horizontally (scroll-snap) when there is more than one project.
    */
   mobileCards?: boolean;
-  /** Slug of the project shown first in the mobile cards (the ring keeps `order`). */
-  mobileFirst?: string | undefined;
   /** Position dots under the mobile cards, updated while swiping. */
   mobileDots?: boolean;
 }
 
-const {
-  eyebrow,
-  title,
-  description,
-  mobileCards = false,
-  mobileFirst,
-  mobileDots = false,
-} = Astro.props;
+const { eyebrow, title, description, mobileCards = false, mobileDots = false } = Astro.props;
 
 const projects = (await getCollection('portfolio')).sort((a, b) => a.data.order - b.data.order);
 const count = projects.length;
-const mobileProjects = mobileFirst
-  ? [...projects].sort((a, b) => Number(b.id === mobileFirst) - Number(a.id === mobileFirst))
-  : projects;
 const showDots = mobileDots && count > 1;
 ---
 
@@ -65,7 +53,7 @@ const showDots = mobileDots && count > 1;
           class="mobile-cards flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-2"
           aria-label="Casos de estudio"
         >
-          {mobileProjects.map((project) => (
+          {projects.map((project) => (
             <li class:list={['shrink-0 snap-start', count > 1 ? 'w-[85%]' : 'w-full']}>
               <a
                 href={`/portfolios/${project.id}`}
@@ -100,7 +88,7 @@ const showDots = mobileDots && count > 1;
         </ul>
         {showDots && (
           <div class="mt-4 flex justify-center gap-1" data-mobile-dots>
-            {mobileProjects.map((project, i) => (
+            {projects.map((project, i) => (
               <button
                 type="button"
                 class="group grid h-6 w-6 place-items-center"
