@@ -12,7 +12,7 @@ const pub = (f) => path.join(ROOT, 'public', f);
 const font = (w) =>
   `data:font/woff2;base64,${fs.readFileSync(pub(`fonts/neue-haas-grotesk-display-${w}.woff2`)).toString('base64')}`;
 
-const ogHtml = `<!doctype html><html><head><style>
+const ogHtml = `<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
 @font-face{font-family:NHG;src:url(${font(400)});font-weight:400}
 @font-face{font-family:NHG;src:url(${font(500)});font-weight:500}
 @font-face{font-family:NHG;src:url(${font(700)});font-weight:700}
@@ -22,13 +22,13 @@ body{width:1200px;height:630px;background:#f4f6fb;font-family:NHG;padding:24px}
 .card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 30% 40%,#ffffff1f,#0000 60%),radial-gradient(circle at 75% 70%,#ffc8b41a,#0000 60%)}
 .eyebrow{position:relative;display:flex;gap:10px;align-items:center;font-size:18px;letter-spacing:.18em;text-transform:uppercase;color:#f4f6fbb3}
 .dot{width:8px;height:8px;border-radius:50%;background:#f4f6fbcc}
-h1{position:relative;font-weight:500;font-size:76px;line-height:1.02;letter-spacing:-.025em;max-width:820px}
+h1{position:relative;font-weight:500;font-size:64px;line-height:1.02;letter-spacing:-.025em;max-width:1008px;text-wrap:balance}
 .word{position:relative;font-weight:700;font-size:180px;line-height:.8;letter-spacing:-.025em}
 .word span{color:#f4f6fb66}
 </style></head><body><div class="card">
-<div class="eyebrow"><span class="dot"></span>Digital Design &amp; Development</div>
-<h1>Marketing sites, web apps &amp; brand systems</h1>
-<div class="word">BHYRON<span>®</span></div>
+<div class="eyebrow"><span class="dot"></span>Procesos, software y diseño web</div>
+<h1>Automatización con IA, software a medida y web para empresas</h1>
+<div class="word">QOOK<span>®</span></div>
 </div></body></html>`;
 
 const browser = await chromium.launch();

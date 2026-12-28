@@ -4,12 +4,12 @@
  */
 
 export const site = {
-  name: 'Bhyron Agency',
-  shortName: 'Bhyron',
-  titleSuffix: ' | Bhyron Agency',
+  name: 'Qook Agency',
+  shortName: 'Qook',
+  titleSuffix: ' | Qook Agency',
   /** Organization description (JSON-LD). */
   description:
-    'Bhyron automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
+    'Qook automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
   locale: 'es_ES',
   lang: 'es',
   // TODO: replace the [EMAIL] / [TELÉFONO] placeholders with the real details

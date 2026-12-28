@@ -5,7 +5,7 @@
  */
 import { loadSample, type AdminState } from './model';
 
-const KEY = 'bhyron-admin-demo';
+const KEY = 'qook-admin-demo';
 
 type Listener = (state: AdminState) => void;
 

@@ -1,6 +1,6 @@
-# Bhyron Agency — sitio web
+# Qook Agency — sitio web
 
-Sitio de Bhyron, construido con
+Sitio de Qook, construido con
 **Astro 7 + TypeScript strict + Tailwind CSS 4**. Código
 mantenible, formularios que funcionan de verdad, headers de seguridad y SEO corregido.
 
@@ -40,7 +40,7 @@ con `astro:env` y el esquema está declarado en `astro.config.mjs`.
 
 | Variable                                             | Obligatoria       | Uso                                                                                                      |
 | ---------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| `SITE_URL`                                           | recomendada       | Origen canónico (canonical, Open Graph, sitemap). Default `https://bhyron.com`                           |
+| `SITE_URL`                                           | recomendada       | Origen canónico (canonical, Open Graph, sitemap). Default `https://qook.agency`                          |
 | `RESEND_API_KEY`                                     | sí, en producción | Envío de los formularios por email ([Resend](https://resend.com))                                        |
 | `CONTACT_TO_EMAIL`                                   | sí, en producción | Bandeja que recibe los leads                                                                             |
 | `CONTACT_FROM_EMAIL`                                 | sí, en producción | Remitente verificado en Resend                                                                           |
@@ -131,12 +131,12 @@ El sitio se despliega en Vercel con `@astrojs/vercel`: las páginas son estátic
    _Production_ y _Preview_: `SITE_URL`, `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` y,
    si usás Turnstile, `PUBLIC_TURNSTILE_SITE_KEY` y `TURNSTILE_SECRET_KEY`. `SITE_URL` y
    `PUBLIC_TURNSTILE_SITE_KEY` se leen al compilar: si cambian, hay que volver a desplegar.
-3. En **Settings → Domains** agregá `bhyron.com` y `www.bhyron.com` (uno redirige al otro).
+3. En **Settings → Domains** agregá `qook.agency` y `www.qook.agency` (uno redirige al otro).
 
 Qué hace cada pieza:
 
 - **`astro.config.mjs`**: adaptador, redirecciones de URLs viejas (301), `allowedDomains`
-  (`bhyron.com`, `www.bhyron.com`, `*.vercel.app`) y la CSP.
+  (`qook.agency`, `www.qook.agency`, `*.vercel.app`) y la CSP.
 - **`vercel.json`**: headers de seguridad para todas las respuestas, CSP de respaldo para la API y los
   archivos estáticos, caché (`/fonts/` un año, `/videos/` e íconos un día; `/_astro/` un año
   `immutable` lo pone el adaptador) y normalización de URLs: `cleanUrls` (`.html` e `/index` → URL
@@ -148,14 +148,14 @@ Para probar el build: `npm run build` genera `.vercel/output/` (la configuració
 queda en `.vercel/output/config.json`). `vercel build` hace lo mismo pero necesita el proyecto
 vinculado (`vercel link`) y, en Windows, permisos para crear symlinks (modo desarrollador).
 
-> ⚠️ El dominio canónico es `https://bhyron.com`. Registralo y apuntalo a Vercel antes de publicar;
+> ⚠️ El dominio canónico es `https://qook.agency`. Registralo y apuntalo a Vercel antes de publicar;
 > si no, Google no consolida el posicionamiento en ninguna URL.
 
 ## Pendientes que dependen de vos
 
 Contenido heredado del sitio original que es placeholder o requiere una decisión:
 
-- **Dominio**: registrar `bhyron.com` y apuntarlo a Vercel (`SITE_URL` ya lo usa).
+- **Dominio**: registrar `qook.agency` y apuntarlo a Vercel (`SITE_URL` ya lo usa).
 - **Email público**: `[EMAIL]` (en `src/data/site.ts` y en los textos legales) es un placeholder.
 - **Link de agenda**: los formularios ofrecen "Book a call" a `cal.com/your-studio/intro` (placeholder, en `src/content/contact/contact.yaml`).
 - **Live preview del demo admin**: abre `flux-theme.online` (sitio externo) en una pestaña nueva — decidir si se mantiene.

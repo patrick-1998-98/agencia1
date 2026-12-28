@@ -8,7 +8,7 @@ import { loadEnv } from 'vite';
  * Canonical origin used for <link rel="canonical">, Open Graph URLs and the sitemap.
  * Override with SITE_URL at build time (see .env.example).
  */
-const site = process.env.SITE_URL ?? 'https://bhyron.com';
+const site = process.env.SITE_URL ?? 'https://qook.agency';
 
 /**
  * Cloudflare Turnstile is opt-in: the CSP only allows challenges.cloudflare.com
@@ -56,8 +56,8 @@ export default defineConfig({
      * *.vercel.app covers the preview and production deployment URLs.
      */
     allowedDomains: [
-      { protocol: 'https', hostname: 'bhyron.com' },
-      { protocol: 'https', hostname: 'www.bhyron.com' },
+      { protocol: 'https', hostname: 'qook.agency' },
+      { protocol: 'https', hostname: 'www.qook.agency' },
       { protocol: 'https', hostname: '*.vercel.app' },
     ],
     csp: {

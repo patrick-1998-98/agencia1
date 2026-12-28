@@ -2,7 +2,7 @@
 import { site } from '@/data/site';
 
 export interface SeoProps {
-  /** Page title without the " | Bhyron Agency" suffix (also used for og:title). */
+  /** Page title without the " | Qook Agency" suffix (also used for og:title). */
   title: string;
   description: string;
   /** Absolute URL or site-relative path. Must be an image (not a video). */
@@ -13,12 +13,12 @@ export interface SeoProps {
 
 const { title, description, image = site.defaultOgImage, noindex = false } = Astro.props;
 
-const siteUrl = Astro.site ?? new URL('https://bhyron.com');
+const siteUrl = Astro.site ?? new URL('https://qook.agency');
 // Build output uses the "file" format (/terms.html); public URLs never carry the extension.
 const path = Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/\/$/, '') || '/';
 const canonical = new URL(path, siteUrl).href;
 const imageUrl = new URL(image, siteUrl).href;
-// Titles that already name the brand (e.g. the home page) skip the " | Bhyron Agency" suffix.
+// Titles that already name the brand (e.g. the home page) skip the " | Qook Agency" suffix.
 const fullTitle = title.includes(site.shortName) ? title : `${title}${site.titleSuffix}`;
 
 const organization = {
