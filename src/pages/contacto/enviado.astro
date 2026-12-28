@@ -17,9 +17,9 @@ const flow = params.get('flow');
 const error = params.get('error');
 
 const ERRORS: Record<string, string> = {
-  invalid: 'Faltan campos o hay datos inválidos. Vuelve y revisa el formulario.',
-  'rate-limited': 'Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.',
-  verification: 'No pudimos verificar el envío. Activa JavaScript e inténtalo de nuevo.',
+  invalid: 'Faltan campos o hay datos inválidos. Volvé y revisá el formulario.',
+  'rate-limited': 'Demasiados mensajes en poco tiempo. Intentalo de nuevo en unos minutos.',
+  verification: 'No pudimos verificar el envío. Activá JavaScript e intentalo de nuevo.',
 };
 const ok = Boolean(ticket) && !error;
 const title = ok
@@ -29,7 +29,7 @@ const title = ok
   : 'Algo salió mal';
 const description = ok
   ? 'Gracias. Una persona del equipo te responde en 24 horas hábiles.'
-  : ((error && ERRORS[error]) ?? 'Algo salió mal. Inténtalo de nuevo.');
+  : ((error && ERRORS[error]) ?? 'Algo salió mal. Intentalo de nuevo.');
 
 Astro.response.headers.set('Cache-Control', 'no-store');
 if (!ok) Astro.response.status = 400;

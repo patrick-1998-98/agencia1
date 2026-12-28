@@ -2,16 +2,16 @@ seo:
   title: Qook — Automatización con IA, software a medida y web para empresas
   description: Automatización de procesos con IA, software a medida y web para empresas. Entendemos cómo trabaja tu equipo y construimos las herramientas que lo simplifican.
 hero:
-  eyebrow: Procesos, software y diseño web
-  title: Sistemas para que tu empresa crezca
-  description: 'Primero entendemos tu negocio. Después construimos lo que necesita: auditoría de procesos, automatización, software a medida y sitios web que generan clientes.'
+  eyebrow: Procesos · Software · Web
+  title: Hacemos que tu empresa funcione mejor.
+  description: 'Primero entendemos cómo trabaja tu negocio. Después diseñamos y construimos los sistemas que necesita: mejores procesos, automatización, software a medida y sitios web.'
   background: ../../assets/images/hero-helmet-1.png
   mobileActions:
     primary: { label: Solicitar diagnóstico, href: /contacto }
     secondary: { label: Ver servicios, href: /servicios }
 cta:
-  eyebrow: Empieza con un diagnóstico
-  title: ¿Sientes que tu empresa podría funcionar mejor?
-  description: 'No hace falta que tengas claro qué necesitas: para eso está el diagnóstico. Cuéntanos cómo trabajan hoy y te decimos por dónde empezar.'
+  eyebrow: Empezá con un diagnóstico
+  title: Sentís que tu empresa podría funcionar mejor?
+  description: 'No hace falta que tengas claro qué necesitás: para eso está el diagnóstico. Contanos cómo trabajan hoy y te decimos por dónde empezar.'
   primary: { label: Solicitar diagnóstico, href: /contacto }
   secondary: { label: Ver proyectos, href: /portfolios }

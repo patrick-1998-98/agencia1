@@ -96,7 +96,7 @@ stack:
   items: [Next.js, Sanity, Supabase, Vercel, Claude, Odoo, Zoho]
 
 cta:
-  title: ¿Quieres algo así para tu empresa?
+  title: Querés algo así para tu empresa?
   text: Empezamos por un diagnóstico de cómo trabajan hoy.
   primary: { label: Solicitar diagnóstico, href: /contacto }
   secondary: { label: ← Ver todos los proyectos, href: /portfolios }

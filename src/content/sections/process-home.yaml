@@ -2,20 +2,21 @@ type: process
 header:
   eyebrow: Proceso
   title: Del diagnóstico al resultado
-  description: 'Todos los proyectos siguen el mismo camino: diagnóstico, construcción y seguimiento. Sabes desde el primer día qué haremos y qué resultado esperar.'
-discovery:
-  current: Diagnóstico
-  target: Fase 1
-  summary: Entrevistas con tu equipo, análisis de procesos y herramientas, e informe con lo que conviene ordenar, automatizar o dejar como está.
-design:
-  stat: '1'
-  unit: objetivo por fase
-  description: Construimos por fases, empezando por lo de mayor impacto. Cada una tiene un objetivo medible en horas ahorradas, errores o ventas.
-person: Consultor Senior
-status: { done: Diagnóstico entregado, active: Implementación en curso }
+  description: 'Todos los proyectos siguen el mismo camino: diagnóstico, construcción y seguimiento. Sabés desde el primer día qué haremos y qué resultado esperar.'
+phases:
+  - title: Diagnóstico
+    description: Entendemos el negocio, entrevistamos al equipo, analizamos los procesos y detectamos oportunidades de mejora.
+    result: mapa de oportunidades y prioridades
+  - title: Construcción
+    description: Diseñamos e implementamos las soluciones por fases, empezando por aquellas que generan mayor impacto.
+    result: sistemas funcionando
+  - title: Seguimiento
+    description: Medimos resultados, corregimos desviaciones y mejoramos las soluciones implementadas.
+    result: mejoras medibles y sostenibles
+person: Análisis empresarial
+status: { done: Diagnóstico entregado, active: Construcción en curso }
 delivery: { step: Seguimiento, duration: Semana 8–9 }
-reliability: { percent: 100, label: de los proyectos empiezan con un diagnóstico }
-pace: { value: Semana 1–2, label: duración del diagnóstico }
+reliability: { percent: 100, label: Objetivos medibles por fase. }
 stackTitle: Trabajamos con
 stack:
   - Odoo
@@ -31,15 +32,6 @@ stack:
   - Make
   - Vercel
 mobile:
-  steps:
-    - title: Diagnóstico
-      meta: 1–2 semanas
-      description: Analizamos procesos y herramientas, y te decimos qué ordenar, automatizar o dejar como está.
-    - title: Implementación
-      meta: por fases
-      description: Construimos empezando por lo de mayor impacto, con un objetivo medible en cada fase.
-    - title: Seguimiento
-      description: Medimos resultados y seguimos mejorando el sistema con tu equipo.
   facts:
-    - { value: 100%, label: de los proyectos empiezan con un diagnóstico }
+    - { value: 100%, label: Objetivos medibles por fase. }
     - { value: '1', label: único interlocutor de principio a fin }

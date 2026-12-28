@@ -1,0 +1,36 @@
+---
+/** One project phase in the process bento: progress, what we do and what the client gets. */
+interface Props {
+  title: string;
+  description: string;
+  result: string;
+  /** Position (1-based) and total number of phases. */
+  number: number;
+  total: number;
+}
+
+const { title, description, result, number, total } = Astro.props;
+---
+
+<div class="flex h-full min-h-[220px] flex-col justify-between gap-6 rounded-3xl border border-border bg-card p-6 md:p-7">
+  <div>
+    <div class="flex items-center gap-1.5">
+      {Array.from({ length: total }, (_, i) => (
+        <span
+          data-bar
+          class:list={['h-2 w-8 rounded-full', i < number ? 'bg-foreground' : 'bg-foreground/15']}
+        />
+      ))}
+      <span class="ml-auto text-xs tracking-eyebrow text-muted-foreground uppercase">
+        Fase {number}
+      </span>
+    </div>
+    <h3 class="mt-5 text-2xl leading-tight font-medium tracking-tight text-foreground lg:text-3xl">
+      {title}
+    </h3>
+    <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
+  </div>
+  <p class="border-t border-border pt-4 text-sm leading-snug text-muted-foreground">
+    Resultado: <span class="font-medium text-foreground">{result}</span>
+  </p>
+</div>

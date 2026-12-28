@@ -9,7 +9,7 @@ items:
     description: Cada propuesta parte de entender cómo trabaja tu empresa hoy, nunca de la tecnología de moda.
     stat: Primero entender
   - icon: bolt
-    title: Hablas con quien construye.
+    title: Hablás con quien construye.
     description: Quien analiza tu empresa es quien diseña y desarrolla la solución, sin intermediarios.
     stat: Trato directo
   - icon: layer-group
@@ -18,7 +18,7 @@ items:
     stat: Todo documentado
   - icon: clock
     title: Plazos claros.
-    description: Trabajamos por fases con objetivos y fechas definidos desde el inicio. Siempre sabes en qué punto está tu proyecto.
+    description: Trabajamos por fases con objetivos y fechas definidos desde el inicio. Siempre sabés en qué punto está tu proyecto.
     stat: Por fases
   - icon: globe
     title: Experiencia gestionando empresas.
@@ -26,5 +26,5 @@ items:
     stat: Visión de negocio
   - icon: shield
     title: Relación a largo plazo.
-    description: Después de la entrega seguimos midiendo y mejorando contigo.
+    description: Después de la entrega seguimos midiendo y mejorando con vos.
     stat: Acompañamiento

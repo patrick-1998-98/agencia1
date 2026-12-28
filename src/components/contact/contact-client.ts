@@ -8,11 +8,11 @@ import { PUBLIC_TURNSTILE_SITE_KEY } from 'astro:env/client';
 type SubmitResult =
   { ok: true; ticket: string } | { ok: false; message: string; fields?: string[] };
 
-const GENERIC_ERROR = 'Algo salió mal. Inténtalo de nuevo.';
+const GENERIC_ERROR = 'Algo salió mal. Intentalo de nuevo.';
 const ERRORS: Record<string, string> = {
-  invalid: 'Revisa los campos marcados e inténtalo de nuevo.',
-  'rate-limited': 'Demasiados mensajes en poco tiempo. Inténtalo de nuevo en unos minutos.',
-  verification: 'No pudimos verificar que seas una persona. Inténtalo de nuevo.',
+  invalid: 'Revisá los campos marcados e intentalo de nuevo.',
+  'rate-limited': 'Demasiados mensajes en poco tiempo. Intentalo de nuevo en unos minutos.',
+  verification: 'No pudimos verificar que seas una persona. Intentalo de nuevo.',
 };
 
 const $ = <T extends Element = HTMLElement>(root: ParentNode, sel: string) =>

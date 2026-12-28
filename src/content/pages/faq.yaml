@@ -4,12 +4,12 @@ seo:
 hero:
   eyebrow: FAQ
   title: Preguntas, respondidas
-  description: Todo lo que suelen preguntarnos antes de empezar un proyecto. Si no encuentras tu pregunta, escríbenos.
+  description: Todo lo que suelen preguntarnos antes de empezar un proyecto. Si no encontrás tu pregunta, escribinos.
   background: ../../assets/images/hero-helmet-3.png
   thumbnail: ../../assets/images/hero-helmet-2.png
 cta:
   eyebrow: ¿Te quedaron dudas?
-  title: Habla con una persona, no con un formulario
-  description: Respondemos todas las consultas en 24 horas hábiles. Si tu pregunta no está aquí, escríbenos directamente.
-  primary: { label: Contáctanos, href: /contacto }
+  title: Hablá con una persona, no con un formulario
+  description: Respondemos todas las consultas en 24 horas hábiles. Si tu pregunta no está aquí, escribinos directamente.
+  primary: { label: Contactanos, href: /contacto }
   secondary: { label: Ver servicios, href: /servicios }

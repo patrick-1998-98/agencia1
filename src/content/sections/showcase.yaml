@@ -10,8 +10,8 @@ cells:
       - { icon: desktop, label: Software }
       - { icon: globe, label: Web }
   brief:
-    title: Empieza con una conversación
-    description: Cuéntanos qué te frena. Antes de proponerte nada, analizamos cómo trabaja tu empresa y te decimos qué conviene hacer, y qué no.
+    title: Empezá con una conversación
+    description: Contanos qué te frena. Antes de proponerte nada, analizamos cómo trabaja tu empresa y te decimos qué conviene hacer, y qué no.
     studio: Qook
     status: Responde en un día
     request:
@@ -29,8 +29,8 @@ cells:
       time: Mar 9:58 · mismo día
     draft: ¡Perfecto! ¿Cuándo empezamos?
   handoff:
-    title: Una entrega que realmente sirve
-    description: 'Cada proyecto se cierra con todo documentado: procesos, manuales de uso para tu equipo, código accesible y un panel para medir resultados.'
+    title: La solución no termina cuando la implementamos.
+    description: 'Te dejamos todo documentado: procesos, manuales de uso para tu equipo, código accesible y un panel para medir resultados.'
     kit: Kit de entrega
     items:
       - { icon: file-text, label: Procesos y manuales }
@@ -50,7 +50,7 @@ cells:
       title: Panel de ventas
   stack:
     title: Se integra con tus herramientas
-    description: Trabajamos con lo que ya usas (tu ERP, tu correo, tu tienda online, tus hojas de cálculo) para que nada se pierda y tu equipo no tenga que empezar de cero.
+    description: Trabajamos con lo que ya usás (tu ERP, tu correo, tu tienda online, tus hojas de cálculo) para que nada se pierda y tu equipo no tenga que empezar de cero.
     tools:
       - { icon: layer-group, label: ERP }
       - { icon: envelope, label: Correo }

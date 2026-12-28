@@ -1,14 +1,14 @@
 seo:
   title: Contacto — Hablemos de tu empresa
-  description: Cuéntanos cómo trabaja tu equipo hoy y solicita un diagnóstico, o escríbenos directamente. Respondemos en 24 horas hábiles.
+  description: Contanos cómo trabaja tu equipo hoy y solicitá un diagnóstico, o escribinos directamente. Respondemos en 24 horas hábiles.
 hero:
   eyebrow: Contacto
   title: Hablemos de tu empresa
-  description: Cuéntanos cómo trabaja tu equipo hoy, aunque no tengas claro qué necesitas. Para eso está el diagnóstico.
+  description: Contanos cómo trabaja tu equipo hoy, aunque no tengas claro qué necesitás. Para eso está el diagnóstico.
   trust: Respondemos en 24 horas hábiles
   background: ../../assets/images/hero-helmet-1.png
   thumbnail: ../../assets/images/hero-helmet-2.png
 cta:
-  title: ¿Prefieres ver antes lo que hacemos?
-  description: Conoce nuestros proyectos y cómo trabajamos antes de escribirnos.
+  title: Preferís ver antes lo que hacemos?
+  description: Conocé nuestros proyectos y cómo trabajamos antes de escribirnos.
   primary: { label: Ver proyectos, href: /portfolios }

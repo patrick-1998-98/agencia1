@@ -1,8 +1,8 @@
 type: roi-calculator
 header:
   eyebrow: Cálculo de retorno
-  title: ¿Cuánto te cuesta hoy el trabajo manual?
-  description: Calcula en segundos cuánto pierde tu empresa en tareas repetitivas y en cuánto tiempo se recupera la inversión.
+  title: Cuánto te cuesta hoy el trabajo manual?
+  description: Calculá en segundos cuánto pierde tu empresa en tareas repetitivas y en cuánto tiempo se recupera la inversión.
 fields:
   - id: people
     label: Personas que hacen tareas repetitivas
@@ -25,8 +25,8 @@ results:
   yearlyCost: Costo anual del trabajo manual
   yearlyHours: Horas al año dedicadas a tareas repetitivas
 paybacks:
-  - label: Recuperas un proyecto Esencial (5.000 €) en
+  - label: Recuperás un proyecto Esencial (5.000 €) en
     price: 5000
-  - label: Recuperas un Proyecto (15.000 €) en
+  - label: Recuperás un Proyecto (15.000 €) en
     price: 15000
 note: Cálculo orientativo, suponiendo que se automatiza todo ese tiempo. El ahorro real se define en el diagnóstico.

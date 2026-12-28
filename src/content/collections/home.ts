@@ -27,32 +27,23 @@ const sections = defineCollection({
       z.object({
         type: z.literal('process'),
         header,
-        discovery: z.object({ current: z.string(), target: z.string(), summary: z.string() }),
-        design: z.object({
-          stat: z.string(),
-          /** Smaller text right after the big stat (e.g. "objetivo por fase"). */
-          unit: z.string().optional(),
-          /** Bold lead-in of the paragraph. */
-          label: z.string().optional(),
-          description: z.string(),
-        }),
+        /** The three project phases: what we do and what the client gets. */
+        phases: z
+          .array(z.object({ title: z.string(), description: z.string(), result: z.string() }))
+          .length(3),
         person: z.string().default('Diseñador senior'),
         status: z
           .object({ done: z.string(), active: z.string() })
           .default({ done: 'Assets entregados', active: 'Handoff del sistema' }),
         delivery: z.object({ step: z.string(), duration: z.string() }),
         reliability: z.object({ percent: z.number(), label: z.string() }),
-        pace: z.object({ value: z.string(), label: z.string() }),
         stack: z.array(z.string()),
         stackTitle: z.string().default('Nuestro stack'),
         /** Optional line under the tool pills. */
         stackNote: z.string().optional(),
-        /** Below 768 px the bento is replaced by these steps and facts. */
+        /** Below 768 px the bento is replaced by the phases as steps plus these facts. */
         mobile: z
           .object({
-            steps: z.array(
-              z.object({ title: z.string(), meta: z.string().optional(), description: z.string() }),
-            ),
             facts: z.array(z.object({ value: z.string(), label: z.string() })),
           })
           .optional(),

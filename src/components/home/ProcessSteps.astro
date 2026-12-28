@@ -2,13 +2,14 @@
 import Section from '@/components/ui/Section.astro';
 import type { Section as SectionData } from '@/lib/sections';
 import BrandMark from './BrandMark.astro';
+import PhaseCard from './PhaseCard.astro';
 
 interface Props {
   process: SectionData<'process'>;
 }
 
 const { process } = Astro.props;
-const { header, discovery, design, person, status, delivery, reliability, pace } = process;
+const { header, phases, person, status, delivery, reliability } = process;
 
 const ringRadius = 38;
 const ringLength = 2 * Math.PI * ringRadius;
@@ -25,7 +26,7 @@ const card = 'rounded-3xl border border-border bg-card';
   {process.mobile && (
     <div class="md:hidden">
       <ol class={`${card} px-5`} data-reveal data-reveal-y="24">
-        {process.mobile.steps.map((step, index) => (
+        {phases.map((step, index) => (
           <li class="flex gap-4 border-b border-border py-5 last:border-b-0">
             <span class="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-foreground text-sm font-semibold text-background tabular-nums">
               {index + 1}
@@ -33,11 +34,14 @@ const card = 'rounded-3xl border border-border bg-card';
             <div>
               <h3 class="text-lg leading-tight font-medium tracking-tight text-foreground">
                 {step.title}
-                {step.meta && (
-                  <span class="ml-1.5 text-xs font-medium text-muted-foreground">{step.meta}</span>
-                )}
+                <span class="ml-1.5 text-xs font-medium text-muted-foreground">
+                  Fase {index + 1}
+                </span>
               </h3>
               <p class="mt-1 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
+              <p class="mt-2 text-sm leading-snug text-muted-foreground">
+                Resultado: <span class="font-medium text-foreground">{step.result}</span>
+              </p>
             </div>
           </li>
         ))}
@@ -74,21 +78,10 @@ const card = 'rounded-3xl border border-border bg-card';
       </div>
     </div>
 
-    <!-- Discovery progress -->
-    <div class={`${card} flex min-h-[220px] flex-col justify-between gap-4 p-6 md:p-7`}>
-      <div class="flex items-center gap-3">
-        <span data-bar class="inline-block h-2 w-8 rounded-full bg-foreground/30"></span>
-        <span class="text-base font-semibold text-foreground">{discovery.current}</span>
-        <span class="ml-auto text-base font-semibold text-foreground/40">{discovery.target}</span>
-      </div>
-      <div class="flex items-center gap-3">
-        <span data-bar class="inline-block h-2 w-8 rounded-full bg-foreground/15"></span>
-        <span class="text-base font-semibold text-foreground/30">·</span>
-      </div>
-      <p class="text-sm leading-snug text-muted-foreground">{discovery.summary}</p>
-    </div>
+    <!-- Phase 1 -->
+    <PhaseCard {...phases[0]!} number={1} total={phases.length} />
 
-    <!-- Senior team member -->
+    <!-- Business analysis -->
     <div class="md:row-span-2">
       <div class="relative h-full overflow-hidden rounded-3xl bg-foreground">
         <div class="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,rgba(255,255,255,0.08),transparent_60%)]"></div>
@@ -111,20 +104,9 @@ const card = 'rounded-3xl border border-border bg-card';
       </div>
     </div>
 
-    <!-- Design time -->
+    <!-- Phase 2 -->
     <div class="md:row-span-2">
-      <div class={`${card} flex min-h-[300px] flex-col justify-between gap-6 p-6 md:p-8`}>
-        <p class="text-6xl leading-none font-medium tracking-tight text-foreground md:text-7xl">
-          {design.stat}
-          {design.unit && (
-            <span class="mt-3 block text-2xl tracking-tight md:text-3xl">{design.unit}</span>
-          )}
-        </p>
-        <p class="text-sm leading-relaxed text-muted-foreground">
-          {design.label && <span class="text-foreground">{design.label}.</span>}{' '}
-          {design.description}
-        </p>
-      </div>
+      <PhaseCard {...phases[1]!} number={2} total={phases.length} />
     </div>
 
     <!-- Wordmark with glow -->
@@ -197,19 +179,8 @@ const card = 'rounded-3xl border border-border bg-card';
       <p class="text-sm text-muted-foreground">{reliability.label}</p>
     </div>
 
-    <!-- Pace -->
-    <div class={`${card} flex h-full min-h-[220px] flex-col justify-between gap-4 p-6 md:p-7`}>
-      <span class="text-xs tracking-eyebrow text-muted-foreground uppercase">Ritmo</span>
-      <div>
-        <p class="text-4xl font-medium tracking-tight text-foreground md:text-5xl">{pace.value}</p>
-        <p class="mt-2 text-sm text-muted-foreground">{pace.label}</p>
-      </div>
-      <div class="flex gap-1.5">
-        {Array.from({ length: 10 }, () => (
-          <span data-bar class="h-1.5 flex-1 rounded-full bg-foreground/15" />
-        ))}
-      </div>
-    </div>
+    <!-- Phase 3 -->
+    <PhaseCard {...phases[2]!} number={3} total={phases.length} />
 
     <!-- Stack -->
     <div class={`${card} flex h-full min-h-[220px] flex-col justify-between gap-4 p-6 md:p-7`}>

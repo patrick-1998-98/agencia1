@@ -9,7 +9,7 @@ hero:
   thumbnail: ../../assets/images/hero-helmet-3.png
 cta:
   eyebrow: Trabajos nuevos, cada temporada
-  title: ¿Tu empresa podría ser el próximo caso?
-  description: Cuéntanos cómo trabajan hoy. Empezamos por entender tu negocio y te decimos con claridad si podemos ayudarte.
+  title: Tu empresa podría ser el próximo caso?
+  description: Contanos cómo trabajan hoy. Empezamos por entender tu negocio y te decimos con claridad si podemos ayudarte.
   primary: { label: Solicitar diagnóstico, href: /contacto }
   secondary: { label: Ver servicios, href: /servicios }

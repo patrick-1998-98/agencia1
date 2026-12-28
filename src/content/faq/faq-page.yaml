@@ -1,20 +1,20 @@
 section:
   eyebrow: Preguntas frecuentes
   title: Preguntas frecuentes
-  description: Todo lo que necesitas saber antes de empezar un proyecto con nosotros.
+  description: Todo lo que necesitás saber antes de empezar un proyecto con nosotros.
 groups:
   - title: Cómo trabajamos
     items:
       - question: ¿Cómo empieza un proyecto?
         answer: Con una llamada de 30 minutos para conocer tu empresa. Si vemos que podemos ayudarte, hacemos un diagnóstico de tus procesos y te entregamos un informe con lo que conviene hacer, en qué orden y cuánto cuesta.
       - question: ¿Y si después del diagnóstico no hace falta automatizar nada?
-        answer: Te lo diremos. A veces basta con ordenar un proceso o usar mejor las herramientas que ya tienes. Solo proponemos lo que tiene sentido para tu negocio.
+        answer: Te lo diremos. A veces basta con ordenar un proceso o usar mejor las herramientas que ya tenés. Solo proponemos lo que tiene sentido para tu negocio.
       - question: ¿Quién hace el trabajo?
         answer: El mismo equipo que hace el diagnóstico diseña y construye la solución. Tendrás un único responsable de proyecto de principio a fin.
       - question: ¿Tengo que cambiar las herramientas que ya uso?
-        answer: No necesariamente. Trabajamos con lo que ya tienes (tu ERP, tu correo, tus hojas de cálculo, tu tienda online) y solo proponemos cambios cuando aportan algo claro.
+        answer: No necesariamente. Trabajamos con lo que ya tenés (tu ERP, tu correo, tus hojas de cálculo, tu tienda online) y solo proponemos cambios cuando aportan algo claro.
       - question: ¿Qué pasa cuando termina el proyecto?
-        answer: Capacitamos a tu equipo, documentamos todo y te entregamos el acceso completo. Si quieres, seguimos con un acompañamiento mensual para mantener, medir y mejorar el sistema.
+        answer: Capacitamos a tu equipo, documentamos todo y te entregamos el acceso completo. Si querés, seguimos con un acompañamiento mensual para mantener, medir y mejorar el sistema.
   - title: Precios y plazos
     items:
       - question: ¿Cuánto cuesta?

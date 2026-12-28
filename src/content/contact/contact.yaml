@@ -1,7 +1,7 @@
 section:
   eyebrow: Contacto
-  title: Elige cómo empezar
-  description: Solicita un diagnóstico o escríbenos directamente. Cada mensaje lo lee una persona del equipo.
+  title: Elegí cómo empezar
+  description: Solicitá un diagnóstico o escribinos directamente. Cada mensaje lo lee una persona del equipo.
 tabs:
   - { id: project, label: Solicitar diagnóstico, shortLabel: Diagnóstico }
   - { id: message, label: Escribirnos, shortLabel: Escribirnos }

@@ -8,8 +8,8 @@ hero:
   background: ../../assets/images/hero-helmet-3.png
   thumbnail: ../../assets/images/hero-helmet-1.png
 cta:
-  eyebrow: Empieza con un diagnóstico
-  title: ¿Sientes que tu empresa podría funcionar mejor?
-  description: No hace falta que tengas claro qué necesitas. Cuéntanos cómo trabajan hoy y te decimos por dónde empezar.
+  eyebrow: Empezá con un diagnóstico
+  title: Sentís que tu empresa podría funcionar mejor?
+  description: No hace falta que tengas claro qué necesitás. Contanos cómo trabajan hoy y te decimos por dónde empezar.
   primary: { label: Solicitar diagnóstico, href: /contacto }
   secondary: { label: Ver proyectos, href: /portfolios }

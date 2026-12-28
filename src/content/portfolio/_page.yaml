@@ -17,7 +17,7 @@ tools:
 carousel:
   eyebrow: Casos de estudio
   title: Proyectos recientes
-  description: 'Abre cualquier proyecto para ver el caso completo: el problema, lo que hicimos y el resultado.'
+  description: 'Abrí cualquier proyecto para ver el caso completo: el problema, lo que hicimos y el resultado.'
 highlights:
   eyebrow: Más allá de lo visual
   title: Cada proyecto deja resultados
@@ -27,7 +27,7 @@ highlights:
       text: Todo lo que mostramos está funcionando y se usa a diario.
     - title: Alcance y precio cerrados antes de empezar.
       text: Facturación por fases, sin sorpresas al final.
-    - title: Hablas con quien lo construye.
+    - title: Hablás con quien lo construye.
       text: Las mismas personas del diagnóstico diseñan y desarrollan tu proyecto, sin traspasos.
     - title: Un solo equipo de principio a fin.
       text: Diagnóstico, procesos, software y web bajo el mismo techo.

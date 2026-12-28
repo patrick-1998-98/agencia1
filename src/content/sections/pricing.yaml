@@ -2,7 +2,7 @@ type: pricing
 header:
   eyebrow: Precios
   title: Formatos claros, precio cerrado antes de empezar
-  description: Cada proyecto empieza con un diagnóstico. Así sabes qué vamos a hacer y cuánto cuesta antes de comprometerte.
+  description: Cada proyecto empieza con un diagnóstico. Así sabés qué vamos a hacer y cuánto cuesta antes de comprometerte.
 plans:
   - name: Esencial
     description: Una mejora concreta, de principio a fin.

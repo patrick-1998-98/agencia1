@@ -10,7 +10,7 @@ export const site = {
   /** Organization description (JSON-LD). */
   description:
     'Qook automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
-  locale: 'es_ES',
+  locale: 'es_UY',
   lang: 'es',
   // TODO: replace the [EMAIL] / [TELÉFONO] placeholders with the real details
   // (also in src/content/legal/*.yaml) before publishing.
