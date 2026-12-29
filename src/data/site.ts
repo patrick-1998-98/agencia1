@@ -12,9 +12,8 @@ export const site = {
     'Qook automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
   locale: 'es_UY',
   lang: 'es',
-  // TODO: replace the [EMAIL] / [TELÉFONO] placeholders with the real details
-  // (also in src/content/legal/*.yaml) before publishing.
-  email: '[EMAIL]',
+  // TODO: replace the [TELÉFONO] placeholder with the real number before publishing.
+  email: 'hola@qook.agency',
   /** Shown as written; the WhatsApp link uses only its digits. */
   phone: '[TELÉFONO]',
   hours: 'Lunes a viernes · 09:00 – 18:00 (CET)',

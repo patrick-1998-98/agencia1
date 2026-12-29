@@ -156,7 +156,6 @@ vinculado (`vercel link`) y, en Windows, permisos para crear symlinks (modo desa
 Contenido heredado del sitio original que es placeholder o requiere una decisión:
 
 - **Dominio**: registrar `qook.agency` y apuntarlo a Vercel (`SITE_URL` ya lo usa).
-- **Email público**: `[EMAIL]` (en `src/data/site.ts` y en los textos legales) es un placeholder.
 - **Link de agenda**: los formularios ofrecen "Book a call" a `cal.com/your-studio/intro` (placeholder, en `src/content/contact/contact.yaml`).
 - **Live preview del demo admin**: abre `flux-theme.online` (sitio externo) en una pestaña nueva — decidir si se mantiene.
 - **Redes**: los links apuntan a `instagram.com`, `twitter.com` y `behance.net` genéricos, no a perfiles.
