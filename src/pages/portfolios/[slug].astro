@@ -28,6 +28,7 @@ const ogImage = await getImage({
 /** Keep hyphenated words ("E-commerce") from breaking at the hyphen. */
 const noHyphenBreak = (text: string) => text.split(/(\S*-\S*)/);
 const heading = data.heading ?? data.title;
+const [lead, ...paragraphs] = data.body ?? [data.description];
 const eyebrowClass = 'text-xs tracking-eyebrow text-muted-foreground uppercase';
 const h2Class = 'mt-3 text-3xl font-medium tracking-tight text-balance md:text-5xl';
 
@@ -68,9 +69,7 @@ const facts = [
           )}
         </div>
         {/* With a story section the long description is replaced by it. */}
-        {!data.story && (
-          <p class="max-w-2xl text-base text-muted-foreground md:text-lg">{data.description}</p>
-        )}
+        {!data.story && <p class="max-w-2xl text-base text-muted-foreground md:text-lg">{lead}</p>}
       </header>
 
       <dl class="mt-10 flex flex-wrap gap-x-16 gap-y-6 rounded-3xl border border-border bg-card px-6 py-5 text-sm">
@@ -102,6 +101,14 @@ const facts = [
           }
         />
       </div>
+
+      {!data.story && paragraphs.length > 0 && (
+        <div class="mt-10 max-w-2xl space-y-5 text-base leading-relaxed text-muted-foreground md:text-lg">
+          {paragraphs.map((text) => (
+            <p>{text}</p>
+          ))}
+        </div>
+      )}
 
       {data.story && <CaseStory {...data.story} />}
 

@@ -40,8 +40,15 @@ const projects = defineCollection({
       description: z.string(),
       /** One-line summary for compact cards (home on mobile). Falls back to description. */
       summary: z.string().optional(),
+      /**
+       * Page text, one string per paragraph: the first goes above the cover, the
+       * rest below it. Falls back to description, which is also the SEO description.
+       */
+      body: z.array(z.string()).min(1).optional(),
       /** Lead visual: shown in the carousel and at the top of the case study. */
       cover: media,
+      /** Vertical version (320:460) for the carousel cards. Falls back to cover. */
+      thumbnail: media.optional(),
       gallery: z.array(media).default([]),
 
       /*

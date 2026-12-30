@@ -120,7 +120,7 @@ const showDots = mobileDots && count > 1;
             draggable="false"
           >
             <MediaFrame
-              media={project.data.cover}
+              media={project.data.thumbnail ?? project.data.cover}
               alt=""
               widths={[320, 640]}
               sizes="320px"

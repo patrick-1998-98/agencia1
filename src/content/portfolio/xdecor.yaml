@@ -1,0 +1,18 @@
+order: 2
+title: 'X Decor — Sistema de gestión a medida'
+category: 'Software · Automatización'
+client: X Decor
+year: 2026
+role: 'Software de gestión a medida'
+description: 'Sistema de gestión a medida para X Decor, empresa de cielorrasos tensados en Montevideo: presupuestos, obras, compras e importación y stock en un solo lugar.'
+summary: 'Sistema de gestión a medida para cielorrasos tensados: del presupuesto al cobro.'
+body:
+  - 'Desarrollamos para X Decor, empresa de cielorrasos tensados en Montevideo, un sistema de gestión que reúne en un solo lugar lo que antes se manejaba por separado: presupuestos, obras, compras e importación y stock.'
+  - 'Desde el resumen se ven las ventas del mes, el margen, los cobros pendientes y las alertas que ordenan el día. Cada presupuesto tiene su estado, de borrador a enviado y cobrado. Cada obra muestra materiales, costo, margen y avance, paso a paso. Las compras a proveedores del exterior se siguen por etapa de embarque, con el costo real de la mercadería puesta en depósito. El stock distingue lo disponible, lo reservado para obras y lo que viene en camino.'
+  - 'El resultado es un panel único para dirigir el negocio, del presupuesto al cobro.'
+cover:
+  image: ../../assets/images/portfolio/xdecor-cover.png
+  video: /videos/xdecor.mp4
+thumbnail:
+  image: ../../assets/images/portfolio/xdecor-thumbnail.png
+  video: /videos/xdecor-vertical.mp4

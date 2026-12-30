@@ -33,6 +33,7 @@ export default defineConfig({
     '/services/brand': '/servicios/automatizacion-de-procesos-con-ia',
     '/benefits': '/beneficios',
     '/portfolios/axone-studio': '/portfolios/bamboostudio',
+    '/portfolios/liquid-brokers': '/portfolios/xdecor',
     '/contact': '/contacto',
     '/contact/sent': '/contacto/enviado',
   },
