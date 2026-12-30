@@ -12,10 +12,13 @@ export const site = {
     'Qook automatiza procesos con IA y desarrolla software a medida y sitios web para empresas de España y Latinoamérica.',
   locale: 'es_UY',
   lang: 'es',
-  // TODO: replace the [TELÉFONO] placeholder with the real number before publishing.
   email: 'hola@qook.agency',
-  /** Shown as written; the WhatsApp link uses only its digits. */
-  phone: '[TELÉFONO]',
+  /**
+   * Agency phone in international format, e.g. '+598 …'. Shown as written; the
+   * WhatsApp link uses only its digits. While empty it is hidden everywhere
+   * (contact card and JSON-LD).
+   */
+  phone: '' as string,
   hours: 'Lunes a viernes · 09:00 – 18:00 (CET)',
   location: {
     /** Legal seat: terms, privacy and the JSON-LD address. */
@@ -32,8 +35,9 @@ export const site = {
   sameAs: [] as string[],
 } as const;
 
-/** wa.me link for the studio phone (digits only, international format). */
-export const whatsappUrl = `https://wa.me/${site.phone.replace(/\D/g, '')}`;
+const phoneDigits = site.phone.replace(/\D/g, '');
+/** wa.me link for the studio phone (digits only); undefined while there is no number. */
+export const whatsappUrl = phoneDigits ? `https://wa.me/${phoneDigits}` : undefined;
 
 export interface NavLink {
   label: string;

@@ -1,5 +1,5 @@
 ---
-import { site } from '@/data/site';
+import { site, whatsappUrl } from '@/data/site';
 
 export interface SeoProps {
   /** Page title without the " | Qook Agency" suffix (also used for og:title). */
@@ -29,7 +29,7 @@ const organization = {
   logo: new URL('/favicon.svg', siteUrl).href,
   description: site.description,
   email: site.email,
-  telephone: site.phone,
+  ...(whatsappUrl && { telephone: site.phone }),
   // Legal seat in Montevideo; the team works from Barcelona.
   address: {
     '@type': 'PostalAddress',
